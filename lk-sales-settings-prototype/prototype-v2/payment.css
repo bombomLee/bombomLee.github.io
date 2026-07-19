@@ -1,0 +1,1090 @@
+/* ===== 판매 설정 탭 (settings/product/payment) — 콘텐츠 전용 =====
+   레이아웃/공용 셸(LNB·헤더·탭·dialog·toast)은 _shell.css. 여기는 이 탭 콘텐츠만.
+   [Structure 골격] 배치·크기·간격 + default 상태 정적 표현. 인터랙션은 State/Flow 단계.
+   타이포·색은 모두 디자인시스템 semantic 토큰 사용. */
+
+/* 콘텐츠 영역 — 유동, 독립 스크롤. block 컨테이너(flex+overflow는 sticky·padding-bottom 불안정) */
+.contents-panel {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  padding: 32px;
+  background: var(--semantic-background-base);
+}
+/* 페이지(콘텐츠 패널) 스크롤바만 노출, 내부 스크롤바(가로 포함)는 모두 숨김 */
+.contents-panel * { scrollbar-width: none; }
+.contents-panel *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* 2단 래퍼: 좌측 설정(유동) + 우측 미리보기(320 고정). 가운데 정렬 = margin auto */
+.pwrap {
+  width: 100%; max-width: 1064px; /* 설정 720(ver1 main-col과 동일) + gap 24 + 미리보기 320 */
+  margin: 0 auto;
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.pcol-main { flex: 1 1 auto; min-width: 552px; max-width: 720px; display: flex; flex-direction: column; gap: 24px; }
+
+/* ===== 공용 카드 (border 없음 · Resting/Sm 그림자) ===== */
+.pcard {
+  background: var(--semantic-background-surface);
+  border-radius: var(--primitive-radius-md);          /* 8 */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);          /* Resting/Sm */
+  padding: 24px;
+}
+
+/* 카드/섹션 헤더 = Title/Md/Normal (판매 유형 · 판매 조건 섹션 · 추가 구성 · 설정) */
+.saletype__label,
+.accordion__title,
+.psection__title {
+  font-size: var(--semantic-font-size-title-md-normal);       /* 15.5 */
+  line-height: var(--semantic-line-height-title-md-normal);   /* 22 */
+  font-weight: var(--semantic-font-weight-title-md-normal);   /* bold 650 */
+  color: var(--semantic-foreground-base);
+}
+
+/* ===== ① 판매 유형 카드 (py24 · px0 · gap24 · radius 8) ===== */
+.saletype { padding: 24px 0; display: flex; flex-direction: column; gap: 24px; }
+.saletype__main { display: flex; flex-direction: column; gap: 12px; padding: 0 24px; }   /* 라벨↔세그먼트 12 */
+.saletype__settings { border-top: 1px solid var(--semantic-border-base); }                /* 전체폭 구분선 */
+/* [State] 무료 선택 시 설정 영역 사라짐 (유형 variant) → 카드는 라벨+세그먼트만(p24·gap12 효과) */
+.saletype[data-type="무료"] .saletype__settings { display: none; }
+
+/* 세그먼트 토글 [유료 | 무료] = Button/Md Label */
+/* 트랙: fill/pale 배경 · padding 4 · gap 4 · radius/xs(4) */
+.segmented {
+  display: inline-flex; align-self: flex-start; gap: 4px;
+  padding: 4px; border-radius: var(--primitive-radius-xs);    /* 4 */
+  background: var(--semantic-fill-pale);                      /* #f1f1f1 */
+}
+/* 아이템: Button/Md — h32 · padding-x 8 · radius 6 · label body-md-accent */
+.segmented__item {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 32px; padding: 0 8px; border: 1px solid transparent;
+  border-radius: var(--primitive-radius-sm);                  /* 6 */
+  cursor: pointer; background: transparent;
+  font-size: var(--semantic-font-size-body-md-accent);        /* 14 */
+  line-height: var(--semantic-line-height-body-md-accent);    /* 20 */
+  font-weight: var(--semantic-font-weight-body-md-accent);    /* medium 525 */
+  color: var(--semantic-foreground-base);
+}
+/* 미선택 아이템 hover = Button ghost hovered (gray-50). 선택/disabled 제외 */
+.segmented__item:not(.is-selected):hover { background: var(--semantic-fill-transparent-hovered); }
+.segmented__item:not(.is-selected):active { background: var(--semantic-fill-transparent-pressed); }
+/* 선택(유료) = Button/Outlined: 흰 bg + #e4e4e4 테두리 (그림자 아님) */
+.segmented__item.is-selected {
+  background: var(--semantic-background-surface);
+  border-color: var(--semantic-border-base);
+}
+/* [State] 판매 시작 후(판매중·판매중단)엔 유형 변경 불가 → 미선택 옵션 disabled (ghost label:disabled #b2b2b2) */
+body[data-status="판매중"]   .segmented__item:not(.is-selected),
+body[data-status="판매중단"] .segmented__item:not(.is-selected) {
+  color: var(--semantic-foreground-disabled);   /* #b2b2b2 */
+  cursor: default;
+}
+body[data-status="판매중"]   .segmented__item:not(.is-selected):hover,
+body[data-status="판매중단"] .segmented__item:not(.is-selected):hover { background: transparent; }   /* disabled는 hover 없음 */
+
+/* 아코디언 헤더 (설정 / 추가 구성 — 접힘) */
+.accordion {
+  width: 100%; border: 0; background: transparent; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.saletype__settings .accordion { padding: 24px 24px 0; }   /* 설정 header: pt24 px24 (pb=카드 py24) */
+.accordion__chevron {                                      /* 셰브론 = LKA Button ghost md 32×32 (판매 유형 설정) */
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; flex: 0 0 auto;
+  border-radius: var(--primitive-radius-sm);               /* button md radius 6 */
+}
+.accordion__chevron--lg { width: 40px; height: 40px; border-radius: var(--primitive-radius-md); }  /* 추가 구성 = ghost lg 40×40 · radius 8 */
+/* ghost hover/pressed (행 hover 시 셰브론 버튼 강조) */
+.accordion:hover .accordion__chevron { background: var(--semantic-fill-transparent-hovered); }   /* gray-50 */
+.accordion:active .accordion__chevron { background: var(--semantic-fill-transparent-pressed); }  /* gray-100 */
+.accordion__icon { width: 16px; height: 16px; color: var(--semantic-foreground-base); transition: transform .15s ease; }
+.accordion__chevron--lg .accordion__icon { width: 18px; height: 18px; }
+
+/* ===== 설정 아코디언 펼침(Expanded) + 설정 행 ===== */
+.saletype__settings.is-open .accordion { padding-bottom: 24px; }   /* 펼침 시 헤더 pb24 */
+.saletype__settings.is-open .accordion__icon { transform: rotate(180deg); }
+
+.setup-body { display: none; flex-direction: column; gap: 24px; padding: 0 24px; }  /* px24·gap24 (bottom=카드 py24) */
+.saletype__settings.is-open .setup-body { display: flex; }
+
+/* 설정 행 = items-start · 라벨/설명 세로 stack (판매조건 토글과 다름) */
+.setup-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 42px; }
+.setup-row__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }  /* head↔extra 8 */
+.setup-row__head { display: flex; flex-direction: column; gap: 2px; }                                /* 라벨↔설명 2 */
+.setup-row__label {                                                  /* LKA Label/Md = Body/Md/Accent */
+  font-size: var(--semantic-font-size-body-md-accent);
+  line-height: var(--semantic-line-height-body-md-accent);
+  font-weight: var(--semantic-font-weight-body-md-accent);
+  color: var(--semantic-foreground-base);
+}
+.setup-row__desc {                                                  /* LKA HelperText/Lg = Body/Md/Normal · weak (14px!) */
+  font-size: var(--semantic-font-size-body-md-normal);
+  line-height: var(--semantic-line-height-body-md-normal);
+  font-weight: var(--semantic-font-weight-body-md-normal);
+  color: var(--semantic-foreground-weak);
+}
+.setup-row__extra { display: none; }                                /* ON 시 노출(라디오/셀렉트) */
+.setup-row.is-on .setup-row__extra { display: flex; }
+
+/* 라디오 그룹 (KRW/USD 노출 순서) */
+.radio-group { gap: 24px; }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }   /* LKA Radio gap8 */
+.radio__input {
+  width: 16px; height: 16px; flex: 0 0 auto; border-radius: 9999px;
+  border: 1px solid var(--semantic-border-base); background: var(--semantic-background-surface);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.radio.is-checked .radio__input { background: var(--semantic-fill-inverse-weak); border-color: transparent; }  /* #525252 */
+.radio.is-checked .radio__input::after { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: #fff; }
+.radio__label {
+  font-size: var(--semantic-font-size-body-md-normal);
+  line-height: var(--semantic-line-height-body-md-normal);
+  font-weight: var(--semantic-font-weight-body-md-normal);
+  color: var(--semantic-foreground-base);
+}
+
+/* select (월 할부 개월) = LKA Select Md */
+.lselect { position: relative; width: 280px; max-width: 100%; }
+.lselect__trigger {
+  display: flex; align-items: center; gap: 4px; width: 100%; height: 32px; padding: 0 8px;
+  border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-background-surface); cursor: pointer; font-family: inherit;
+  font-size: var(--semantic-font-size-body-md-normal); line-height: var(--semantic-line-height-body-md-normal);
+  color: var(--semantic-foreground-base);
+}
+.lselect.is-open .lselect__trigger { border-color: var(--semantic-foreground-base); }   /* focused #242424 */
+.lselect__value { flex: 1 1 auto; text-align: left; }
+.lselect__icon { width: 16px; height: 16px; flex: 0 0 auto; color: var(--semantic-foreground-weak); transition: transform .15s ease; }
+.lselect.is-open .lselect__icon { transform: rotate(180deg); }
+.lselect__dropdown {
+  display: none; position: absolute; left: -1px; right: -1px; top: 37px; z-index: 10;
+  max-height: 280px; overflow-y: auto; padding: 5px;
+  background: var(--semantic-background-surface);
+  border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-sm);
+  box-shadow: 0 1px 0.5px rgba(0,0,0,.02), 0 4px 4px rgba(0,0,0,.04), 0 16px 12px rgba(0,0,0,.06);  /* Floating/Md */
+}
+.lselect.is-open .lselect__dropdown { display: block; }
+.lselect__opt {
+  display: flex; align-items: center; gap: 4px; width: 100%; padding: 6px 4px;
+  border: 0; background: transparent; cursor: pointer; border-radius: var(--primitive-radius-xs); font-family: inherit;
+  font-size: var(--semantic-font-size-body-md-normal); line-height: var(--semantic-line-height-body-md-normal);
+  color: var(--semantic-foreground-base); text-align: left;
+}
+.lselect__opt:hover { background: var(--semantic-fill-pale); }
+.lselect__check { width: 16px; height: 16px; flex: 0 0 auto; color: var(--semantic-foreground-base); visibility: hidden; }
+.lselect__opt.is-selected .lselect__check { visibility: visible; }
+
+/* 비활성 스위치 (대기자 모집 disabled) + 안내 툴팁 */
+.switch[aria-disabled="true"] { background: rgba(0, 0, 0, 0.05); cursor: default; }   /* track:disabled */
+.switch[aria-disabled="true"] .switch__thumb { background: var(--semantic-foreground-disabled); }  /* #b2b2b2 */
+.switch-wrap { position: relative; display: inline-flex; flex: 0 0 auto; }
+.switch-wrap[data-tip]::after {
+  content: attr(data-tip); position: absolute; right: 0; top: calc(100% + 6px); z-index: 20;
+  display: none; width: max-content; max-width: 280px; padding: 3px 6px; border-radius: var(--primitive-radius-md);
+  background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);   /* Floating/Sm */
+}
+.setup-row.is-disabled .switch-wrap[data-tip]:hover::after { display: block; }   /* disabled일 때만 hover 툴팁 */
+
+/* ===== 무료 전용 '설정' 섹션 + 유료/무료 섹션 전환 ===== */
+/* 유료=판매조건 노출·무료설정 숨김 / 무료=판매조건 숨김·무료설정 노출 */
+.pcol-main[data-saletype="무료"] .psection { display: none; }
+.pcol-main[data-saletype="유료"] .free-setup { display: none; }
+
+.free-setup { display: flex; flex-direction: column; gap: 24px; }   /* .pcard가 surface/radius8/shadow/p24 제공 */
+.free-setup .accordion { padding: 0; }                              /* 헤더 패딩은 카드 p24가 담당 */
+.free-setup__body { display: none; flex-direction: column; gap: 24px; }
+.free-setup.is-open .free-setup__body { display: flex; }
+.free-setup.is-open .accordion__icon { transform: rotate(180deg); }
+
+/* 무료 설정 행 (수량 제한 / 판매 기간 / 수강 기간) */
+.fset { display: flex; flex-direction: column; gap: 12px; }         /* 토글↔확장 12 */
+.fset__toggle { display: flex; align-items: center; justify-content: space-between; }
+.fset__label {                                                      /* LKA Label/Md = body-md-accent */
+  font-size: var(--semantic-font-size-body-md-accent);
+  line-height: var(--semantic-line-height-body-md-accent);
+  font-weight: var(--semantic-font-weight-body-md-accent);
+  color: var(--semantic-foreground-base);
+}
+.fset__extra { display: none; flex-direction: column; gap: 12px; }
+.fset.is-on .fset__extra { display: flex; }
+
+/* 소제목 (최대 수량 / 오픈일 / 마감일) = body-sm-accent 12.5 */
+.field-sm { display: flex; flex-direction: column; gap: 4px; }
+/* 최대 수량 필수 에러 */
+.field-sm.is-error .input { border-color: var(--semantic-border-critical-strong); }
+.field-sm__error {
+  display: none; color: var(--semantic-foreground-critical);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.field-sm.is-error .field-sm__error { display: block; }
+.sublabel {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: var(--semantic-font-size-body-sm-accent);
+  line-height: var(--semantic-line-height-body-sm-accent);
+  font-weight: var(--semantic-font-weight-body-sm-accent);
+  color: var(--semantic-foreground-base);
+}
+.sublabel .opt {                                                    /* (선택) = body-xs-normal 11 weak */
+  font-size: var(--semantic-font-size-body-xs-normal);
+  line-height: var(--semantic-line-height-body-xs-normal);
+  font-weight: var(--semantic-font-weight-body-xs-normal);
+  color: var(--semantic-foreground-weak);
+}
+
+/* date/time 행 */
+.dt-row { display: flex; gap: 8px; align-items: flex-start; }
+.dt-row > .input { flex: 1 1 auto; }
+.input--icon { gap: 4px; }
+.input__ic { width: 16px; height: 16px; flex: 0 0 auto; color: var(--semantic-foreground-weak); }
+.dt-row .tfield-time { width: 200px; flex: 0 0 200px; }
+.input.input--disabled { background: rgba(0, 0, 0, 0.05); pointer-events: none; }   /* LKA TextField:disabled (특이도↑ — 뒤 .input 덮어쓰기 방지) */
+.input.input--disabled .input__ic, .input.input--disabled .input__el { color: var(--semantic-foreground-disabled); }   /* #b2b2b2 */
+.input.input--disabled .input__el::placeholder { color: var(--semantic-foreground-disabled); }
+
+/* ===== 시간 선택 (timepicker) — LKA TextField + Combobox 드롭다운 ===== */
+.tfield-time .input__el { cursor: text; }
+/* 드롭다운 = body 직속 fixed (좌측 컬럼 overflow 클리핑 회피). 위치는 JS 계산 */
+.tp-dd {
+  position: fixed; z-index: 1000; display: flex; flex-direction: column;
+  max-height: 240px; overflow-y: auto; padding: 5px;
+  background: var(--semantic-background-surface);
+  border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-sm);
+  box-shadow: 0 1px 0.5px rgba(0,0,0,.02), 0 4px 4px rgba(0,0,0,.04), 0 16px 12px rgba(0,0,0,.06);  /* Floating/Md */
+  scrollbar-width: none;
+}
+.tp-dd::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.tp-dd[hidden] { display: none; }
+.tp-opt {
+  display: flex; align-items: center; padding: 6px 8px; border: 0; background: transparent;
+  cursor: pointer; border-radius: var(--primitive-radius-xs); text-align: left; font-family: inherit;
+  font-size: var(--semantic-font-size-body-md-normal); line-height: var(--semantic-line-height-body-md-normal);
+  color: var(--semantic-foreground-base);
+}
+.tp-opt:hover { background: var(--semantic-fill-pale); }
+.tp-opt.is-selected { background: var(--semantic-fill-pale); font-weight: var(--semantic-font-weight-body-md-accent); }
+
+/* 대기자 모집 체크박스 (라벨+설명 stack) */
+.fcheck { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.fcheck__text { display: flex; flex-direction: column; gap: 2px; }
+.fcheck__label {
+  font-size: var(--semantic-font-size-body-md-normal);
+  line-height: var(--semantic-line-height-body-md-normal);
+  color: var(--semantic-foreground-base);
+}
+.fcheck__desc {
+  font-size: var(--semantic-font-size-body-sm-normal);
+  line-height: var(--semantic-line-height-body-sm-normal);
+  color: var(--semantic-foreground-weak);
+}
+
+/* 수강 기간 프리셋 버튼 (LKA Button sm · pill) */
+.preset-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.preset {
+  height: 24px; padding: 0 9px; border-radius: var(--primitive-radius-full); cursor: pointer;
+  border: 1px solid var(--semantic-border-base); background: var(--semantic-background-surface);
+  font-size: var(--semantic-font-size-body-sm-normal);
+  line-height: var(--semantic-line-height-body-sm-normal);
+  color: var(--semantic-foreground-base);
+}
+.preset.is-selected { border-color: var(--semantic-border-strong); }   /* #242424 */
+
+/* 수강 시작일 설명 행 */
+.duration-desc { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.duration-desc__txt {
+  font-size: var(--semantic-font-size-body-sm-normal);
+  line-height: var(--semantic-line-height-body-sm-normal);
+  color: var(--semantic-foreground-base);
+}
+.duration-desc .lselect { width: auto; min-width: 88px; }
+
+/* 수강 기간 프리셋 모드: period(30~150일) / days(직접 입력=일수) / enddate(종료일 지정) */
+.duration-days, .duration-enddate { display: none; }
+.fset__extra[data-dmode="days"] .duration-days { display: flex; }
+.fset__extra[data-dmode="enddate"] .duration-enddate { display: flex; }
+.duration-days .input { width: 100px; }                 /* 기간 textfield (figma w100) */
+.duration-days .input__affix { font-size: 11px; }       /* "일" 유닛 (body-xs-accent) */
+/* desc: period/days = "N일간" 배지 / enddate = "...까지" 텍스트 */
+.fset__extra .duration-until { display: none; }   /* .pbadge(inline-flex)보다 명시도 높게 — 기본 숨김 */
+.fset__extra[data-dmode="enddate"] .duration-badge { display: none; }
+.fset__extra[data-dmode="enddate"] .duration-until { display: inline-flex; }
+/* 지정일 선택 시에만 지정일 datepicker 노출 (모든 모드 공통) */
+.duration-startdate { display: none; }
+.fset__extra[data-startmode="지정일"] .duration-startdate { display: flex; }
+
+/* ===== 무료 설정 — 판매중·판매중단 잠금(읽기전용) ===== */
+.fset__labelwrap { display: flex; align-items: center; gap: 8px; }
+/* OFF 안내문 (설정중·미사용 시) = body-sm-normal weak — ON이면 숨김, 판매중이면 잠금문구로 대체 */
+.fset__hint {
+  font-size: var(--semantic-font-size-body-sm-normal);
+  line-height: var(--semantic-line-height-body-sm-normal);
+  color: var(--semantic-foreground-weak);
+}
+.fset.is-on .fset__hint { display: none; }
+/* ↓ .fset 컴포넌트(무료설정 + 유료 판매조건 공통)의 판매중·판매중단 잠금 규칙
+   — 판매 시작 후 추가한 판매조건(.cond[data-born="selling"])은 예외(잠금 미적용 = 편집 가능) */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset__hint,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset__hint { display: none; }
+.fset__lock {
+  display: none;   /* 설정중엔 숨김 */
+  font-size: var(--semantic-font-size-body-sm-normal);
+  line-height: var(--semantic-line-height-body-sm-normal);
+  color: var(--semantic-foreground-weak);
+}
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset__lock,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset__lock { display: inline; }
+/* 스위치 잠금 (thumb 위치는 aria-checked 유지, 색만 비활성) */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .switch,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .switch { pointer-events: none; background: rgba(0, 0, 0, 0.05); }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .switch .switch__thumb,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .switch .switch__thumb { background: var(--semantic-foreground-disabled); }
+/* 인풋 잠금 (수량/판매기간) */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .input,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .input { background: rgba(0, 0, 0, 0.05); pointer-events: none; }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .input .input__el,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .input .input__el,
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .input__ic,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .input__ic { color: var(--semantic-foreground-disabled); }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .input__el::placeholder,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .input__el::placeholder { color: var(--semantic-foreground-disabled); }
+/* 필수(*)/선택 표식 제거 */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .req, body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .req,
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .opt, body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .opt { display: none; }
+/* 대기자 체크박스 잠금 */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .fcheck,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .fcheck { pointer-events: none; }
+/* 수강 기간: 프리셋 숨김 · select 평문화 → "구매일부터 30일간 수강 가능합니다." 요약만 */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .preset-row,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .preset-row { display: none; }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect__trigger,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect__trigger { border-color: transparent; background: transparent; padding: 0; height: auto; pointer-events: none; }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect__icon,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect__icon { display: none; }
+/* 판매중 "구매일부터/지정일부터" = 옆 plain text와 동일 스펙(body-sm-normal 12.5) · 너비 자동 · 밀착 */
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc { gap: 0; }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect { width: auto; min-width: 0; }
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect__value,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .lselect__value {
+  font-size: var(--semantic-font-size-body-sm-normal);
+  line-height: var(--semantic-line-height-body-sm-normal);
+}
+body[data-status="판매중"]   :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .pbadge,
+body[data-status="판매중단"] :is(.cond:not([data-born="selling"]),.free-setup) .fset .duration-desc .pbadge { margin: 0 4px; }   /* badge 좌우 간격만 4 */
+
+/* ===== ② 판매 조건 섹션 = 외곽 카드 (border 없음 · Resting/Sm 그림자) ===== */
+/* 타이틀 + 중첩 아코디언 카드 + 구매 옵션 버튼을 한 카드 안에 담는다 */
+.psection {
+  display: flex; flex-direction: column; gap: 24px;   /* 타이틀↔카드↔버튼 24 */
+  background: var(--semantic-background-surface);
+  border-radius: var(--primitive-radius-md);          /* 8 */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);          /* Resting/Sm */
+  padding: 24px;
+}
+
+/* 판매 조건 카드 = 섹션 안에 중첩된 아코디언 카드 (테두리 있음) */
+.cond {
+  background: var(--semantic-background-surface);
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-md);          /* 8 */
+}
+.cond__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px;                                 /* 카드 헤더: px 24 · py 12 */
+  border-bottom: 1px solid var(--semantic-border-base);
+}
+/* 카드 헤더 "판매 조건" = Title/Sm/Normal · 이름 input 값 반영 · 말줄임(max 300) */
+.cond__titlewrap { position: relative; display: inline-flex; min-width: 0; max-width: 300px; }
+.cond__title {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--semantic-font-size-title-sm-normal);       /* 14 */
+  line-height: var(--semantic-line-height-title-sm-normal);   /* 20 */
+  font-weight: var(--semantic-font-weight-title-sm-normal);   /* bold 650 */
+  color: var(--semantic-foreground-base);
+}
+.cond__actions { display: flex; align-items: center; gap: 0; }   /* 복사·접기 인접(gap 0) */
+.iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 0; background: transparent;
+  border-radius: var(--primitive-radius-sm); cursor: pointer;
+  color: var(--semantic-foreground-base);
+}
+.iconbtn .ic { width: 16px; height: 16px; }   /* button/md/icon/size */
+.iconbtn:hover { background: var(--semantic-fill-transparent-hovered); }   /* LKA Button ghost: hovered = gray-50 */
+.iconbtn:active { background: var(--semantic-fill-transparent-pressed); }  /* pressed = gray-100 */
+.iconbtn--tip { position: relative; }
+
+/* 헤더 hover 툴팁 (타이틀 전체값 / 복사) — 다크, 아래쪽 */
+.cond__titlewrap[data-tip]::after,
+.iconbtn--tip[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 6px); z-index: 20;
+  display: none; width: max-content; max-width: 280px; padding: 3px 6px;
+  border-radius: var(--primitive-radius-md);
+  background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);   /* Floating/Sm */
+}
+.cond__titlewrap[data-tip]:hover::after,
+.iconbtn--tip[data-tip]:hover::after { display: block; }
+
+/* 접기/펼치기: 접힘 시 본문 숨김 + badge 요약 노출, 셰브론 회전(펼침=▲) */
+.cond[data-open="false"] .cond__body { display: none; }
+.cond__collapse .ic { transition: transform .15s ease; }
+.cond[data-open="true"] .cond__collapse .ic { transform: rotate(180deg); }   /* chevron-down → ▲ */
+/* 접힘 시 설정값 badge 요약 (헤더 하단선 유지) */
+.cond__summary { display: none; flex-wrap: wrap; gap: 8px; padding: 16px 24px; }
+.cond[data-open="false"] .cond__summary { display: flex; }
+.pbadge__disc { margin-left: 2px; color: var(--semantic-foreground-critical); }   /* | 20% ↓ */
+
+/* 카드 푸터: ID(판매 시작 이후) + 삭제(2개 이상) */
+.cond__footer { display: none; align-items: center; justify-content: space-between; padding: 0 24px 16px; }
+body[data-status="판매중"]   .cond__footer,
+body[data-status="판매중단"] .cond__footer,
+.cond--multi .cond__footer { display: flex; }
+.cond[data-open="false"] .cond__footer { display: none; }   /* 접힘 시 header+badge까지만 (푸터 숨김) */
+.cond__id {
+  display: none; align-items: center; gap: 4px; margin: 0;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: var(--semantic-foreground-weak);
+  font-size: var(--semantic-font-size-body-xs-normal); line-height: var(--semantic-line-height-body-xs-normal);
+}
+.cond__id .ic { width: 12px; height: 12px; }
+body[data-status="판매중"]   .cond__id,
+body[data-status="판매중단"] .cond__id { display: inline-flex; }
+.cond__delete {
+  display: none; align-items: center; margin-left: auto; margin-right: -6px; padding: 2px 6px;
+  border: 0; background: transparent; cursor: pointer; border-radius: var(--primitive-radius-sm);
+  color: var(--semantic-foreground-critical);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.cond--multi .cond__delete { display: inline-flex; }
+.cond__delete:hover { background: var(--semantic-fill-transparent-hovered); }   /* critical-ghost hovered */
+.cond__delete:active { background: var(--semantic-fill-transparent-pressed); }
+body[data-status="판매중"]   .cond__delete,
+body[data-status="판매중단"] .cond__delete { display: none; }   /* 판매 시작 후엔 조건 삭제 불가 (추가·공개/비공개는 가능) */
+
+/* ===== 2개 이상 판매조건: 섹션 모두접기 / 헤더 핸들·공개비공개 / 삭제 ===== */
+/* "모두 접기/열기" — 타이틀 아래 별도 행, 우측 정렬 (2개 이상 시) */
+.psection__collapseall {
+  display: none; align-self: flex-end; align-items: center; gap: 2px; margin-top: -12px; margin-right: -6px;
+  padding: 2px 6px; border: 0; background: transparent; cursor: pointer; border-radius: var(--primitive-radius-sm);
+  color: var(--semantic-foreground-weak);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.psection__collapseall:hover { background: var(--semantic-fill-transparent-hovered); }   /* ghost hovered */
+.psection__collapseall:active { background: var(--semantic-fill-transparent-pressed); }
+.psection__collapseall .ic { width: 16px; height: 16px; }
+/* 2개 이상 + 하나라도 열림일 때만 노출 (모두 접히면 숨김) */
+.psection.is-multi.is-anyopen .psection__collapseall { display: inline-flex; }
+
+.cond__head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cond__handle { display: none; align-items: center; cursor: grab; flex: 0 0 auto; color: var(--semantic-foreground-weak); }
+.cond__handle .ic { width: 16px; height: 16px; }
+.cond--multi .cond__handle { display: inline-flex; }
+.cond[draggable="true"] .cond__handle { cursor: grabbing; }
+.cond.dragging { opacity: 0.5; }   /* 드래그 중 카드 반투명 */
+/* 공개/비공개 버튼 (ghost md, icon+label) */
+.cond__vis {
+  display: none; align-items: center; gap: 4px; height: 32px; padding: 0 9px; flex: 0 0 auto;
+  border: 0; background: transparent; border-radius: var(--primitive-radius-sm); cursor: pointer;
+  color: var(--semantic-foreground-base); font-size: 14px; line-height: 20px;
+}
+.cond--multi .cond__vis { display: inline-flex; }
+.cond__vis:hover { background: var(--semantic-fill-transparent-hovered); }
+.cond__vis .ic { width: 16px; height: 16px; }
+/* 비공개 상태: 헤더 회색 */
+.cond[data-vis="private"] .cond__head { background: var(--semantic-fill-weak); }
+
+.cond__body {
+  display: flex; flex-direction: column; gap: 24px;   /* 그룹 간 24 */
+  padding: 24px;
+}
+
+/* 필드 (라벨 + 인풋) */
+.field { display: flex; flex-direction: column; gap: 4px; }   /* 라벨↔인풋(↔helper) 4 */
+.field--name { display: flex; flex-direction: column; gap: 6px; }   /* 이름 그룹: [필드]↔체크박스 6 */
+/* 기준 가격: KRW(+USD). "KRW,USD 사용" ON → 12 간격으로 KRW/USD 2필드 */
+.price { display: flex; flex-direction: column; gap: 12px; }
+.price__usd { display: none; }                                /* USD 사용 OFF 기본 숨김 */
+.price[data-usd="true"] .price__usd { display: flex; }
+/* 필드 라벨 = Label/Md (Body/Md/Accent) */
+.field__label {
+  font-size: var(--semantic-font-size-body-md-accent);        /* 14 */
+  line-height: var(--semantic-line-height-body-md-accent);    /* 20 */
+  font-weight: var(--semantic-font-weight-body-md-accent);    /* medium 525 */
+  color: var(--semantic-foreground-base);
+}
+.req { color: var(--semantic-foreground-critical); }          /* #bc0b28 */
+
+/* 유효성 검사 에러 (이름·기준가격·할인) — 빨간 테두리 + helper */
+.field__error {
+  display: none; color: var(--semantic-foreground-critical);   /* #bc0b28 */
+  font-size: var(--semantic-font-size-body-sm-normal);          /* 12.5 */
+  line-height: var(--semantic-line-height-body-sm-normal);      /* 18 */
+}
+.field.is-error .input { border-color: var(--semantic-border-critical-strong); }   /* #fd253d */
+.field.is-error .field__error { display: block; }
+.field.is-error .input__count { color: var(--semantic-foreground-critical); }      /* 초과 시 카운트도 빨강 */
+
+/* 인풋 = TextField/Md: h32 · padding-x 8 · radius 6 · gap 4 · min-w 88 · 값 Body/Md/Normal */
+.input {
+  display: flex; align-items: center; gap: 4px;
+  height: 32px; padding: 0 8px; min-width: 88px;
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-sm);          /* 6 */
+  background: var(--semantic-background-surface);
+}
+.input:not(.input--disabled):hover { background: var(--semantic-fill-base-hovered); }   /* LKA TextField hover */
+.cond .fset[data-setting="qty"] .fcheck { display: none; }   /* 유료 판매조건 수량제한엔 대기자 체크박스 미노출(인라인 설정에서 관리) */
+
+/* 오픈일 clear 버튼 (값 있을 때 노출) */
+.date-clear {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--primitive-radius-full); background: var(--semantic-fill-pale);
+  color: var(--semantic-foreground-base);
+}
+.date-clear .ic { width: 10px; height: 10px; }
+.date-clear[hidden] { display: none; }
+.input__affix,
+.input__el {
+  font-size: var(--semantic-font-size-body-md-normal);        /* 14 */
+  line-height: var(--semantic-line-height-body-md-normal);    /* 20 */
+  font-weight: var(--semantic-font-weight-body-md-normal);    /* 400 */
+}
+.input__affix { color: var(--semantic-foreground-weak); }
+.input__el {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--semantic-foreground-base); font-family: inherit;
+}
+.input__el::placeholder { color: var(--semantic-foreground-weak); }
+/* 글자수 = TextField/Md Count (Body/Xs/Normal) */
+.input__count {
+  flex: 0 0 auto; color: var(--semantic-foreground-weak);
+  font-size: var(--semantic-font-size-body-xs-normal);        /* 11 */
+  line-height: var(--semantic-line-height-body-xs-normal);    /* 15 */
+  font-weight: var(--semantic-font-weight-body-xs-normal);
+}
+
+/* 체크 행 = Checkbox/Md Label (Body/Md/Normal) */
+.checkrow { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.checkrow__label {
+  font-size: var(--semantic-font-size-body-md-normal);        /* 14 */
+  line-height: var(--semantic-line-height-body-md-normal);    /* 20 */
+  font-weight: var(--semantic-font-weight-body-md-normal);    /* 400 */
+  color: var(--semantic-foreground-base);
+}
+.checkbox {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 16px; height: 16px;
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-xs);
+  background: var(--semantic-background-surface);
+}
+.checkbox--checked {
+  background: var(--semantic-fill-inverse-weak); border-color: transparent;   /* #525252 */
+}
+.checkbox__tick { width: 12px; height: 12px; color: #fff; }
+.checkbox:not(.checkbox--checked) .checkbox__tick { visibility: hidden; }
+
+/* ===== 판매중·판매중단: 판매조건 카드(기준가격·이름) 잠금 + required(*) 제거
+   — 판매 시작 후 추가한 판매조건(.cond[data-born="selling"])은 예외(편집 가능) ===== */
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .input,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .input { background: rgba(0, 0, 0, 0.05); pointer-events: none; }
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .input__el,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .input__el,
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .input__affix,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .input__affix,
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .input__count,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .input__count { color: var(--semantic-foreground-disabled); }   /* #b2b2b2 */
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .input__el::placeholder,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .input__el::placeholder { color: var(--semantic-foreground-disabled); }
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .req,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .req { display: none; }
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .checkrow,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .checkrow { pointer-events: none; }
+/* 할인: 판매중엔 모드 토글 숨김 + 설명 항상 노출(ON이어도) */
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .optrow--discount .dtoggle,
+body[data-status="판매중단"] .cond:not([data-born="selling"]) .optrow--discount .dtoggle { display: none; }
+body[data-status="판매중"]   .optrow--discount .optrow__desc,
+body[data-status="판매중단"] .optrow--discount .optrow__desc { display: block; }
+
+/* 토글 옵션 행 = 판매 설정 Toggle: [라벨+설명 inline] ↔ 스위치 (justify-between) */
+.optrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.optrow__text { display: flex; align-items: center; gap: 8px; min-width: 0; }  /* 라벨+설명 inline gap 8 */
+/* 라벨 = LKA Label/Md (Body/Md/Accent) — 스위치 자체 라벨이 아니라 별도 LKA Label */
+.optrow__label {
+  flex: 0 0 auto;
+  font-size: var(--semantic-font-size-body-md-accent);        /* 14 */
+  line-height: var(--semantic-line-height-body-md-accent);    /* 20 */
+  font-weight: var(--semantic-font-weight-body-md-accent);    /* medium 525 */
+  color: var(--semantic-foreground-base);
+}
+/* 설명 = Switch/Md Description = Helper Text (Body/Sm/Normal) */
+.optrow__desc {
+  min-width: 0;
+  font-size: var(--semantic-font-size-body-sm-normal);        /* 12.5 */
+  line-height: var(--semantic-line-height-body-sm-normal);    /* 18 */
+  font-weight: var(--semantic-font-weight-body-sm-normal);
+  color: var(--semantic-foreground-weak);
+}
+
+/* 스위치 (default OFF / 쿠폰만 ON) — ON 전환은 State 단계 */
+.switch {
+  flex: 0 0 auto; position: relative; width: 32px; height: 16px;
+  border: 0; border-radius: 9999px; padding: 0; cursor: pointer;
+  background: var(--semantic-fill-pale);              /* off #f1f1f1 */
+}
+.switch__thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 12px; height: 12px; border-radius: 9999px; background: #fff;
+  transition: left .15s ease;
+}
+.switch[aria-checked="true"] { background: var(--semantic-fill-inverse-weak); } /* on #525252 */
+.switch[aria-checked="true"] .switch__thumb { left: 18px; }                     /* 32-2-12 */
+/* disabled (체크 여부 무관) = 디자인시스템: track fill/base/disabled · thumb foreground/disabled */
+.switch[aria-disabled="true"],
+.switch[aria-disabled="true"][aria-checked="true"] { background: var(--semantic-fill-base-disabled); cursor: default; }
+.switch[aria-disabled="true"] .switch__thumb { background: var(--semantic-foreground-disabled); }
+
+/* ===== 할인 (펼침형 optrow) ===== */
+.optrow--discount { flex-direction: column; align-items: stretch; gap: 12px; }
+.optrow--discount .optrow__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.discount-body { display: none; flex-direction: column; gap: 12px; }
+.optrow--discount.is-on .discount-body { display: flex; }        /* 스위치 ON 시 펼침 */
+.optrow--discount.is-on .optrow__desc { display: none; }         /* ON이면 라벨만 */
+.optrow--discount .dfield--usd { display: none; }                 /* 기본 숨김 (.dfield 보다 우선) */
+.optrow--discount.is-usd .dfield--usd { display: flex; }          /* KRW,USD 사용 시 USD 필드 */
+
+/* 할인 필드: 라벨 + [인풋+토글] + error/요약 */
+.dfield { display: flex; flex-direction: column; gap: 4px; }
+.dfield .field__label,
+.dname .field__label {                                            /* 할인 라벨 = Body/Sm/Accent 12.5/18 */
+  font-size: var(--semantic-font-size-body-sm-accent);
+  line-height: var(--semantic-line-height-body-sm-accent);
+  font-weight: var(--semantic-font-weight-body-sm-accent);
+}
+.dfield__row { display: flex; align-items: flex-start; gap: 8px; }
+.dfield__row .input { flex: 1 1 auto; }
+.dfield__error {
+  display: none; color: var(--semantic-foreground-critical);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.dfield.is-error .input { border-color: var(--semantic-border-critical-strong); }   /* #fd253d */
+.dfield.is-error .dfield__error { display: block; }
+
+/* 원/$ ↔ % 토글 = SegmentedButton (track fill/pale · sm 24 버튼 · radius 4) */
+.dtoggle { display: flex; gap: 4px; padding: 4px; flex: 0 0 auto; align-self: flex-start;
+  background: var(--semantic-fill-pale); border-radius: var(--primitive-radius-xs); }
+.dtoggle__btn {
+  position: relative; width: 24px; height: 24px; padding: 0; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  border: 1px solid transparent; border-radius: var(--primitive-radius-xs); background: transparent;
+  color: var(--semantic-foreground-base);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: 18px;     /* 12.5 */
+}
+.dtoggle__btn.is-selected { background: var(--semantic-background-surface); border-color: var(--semantic-border-base); }   /* outlined */
+.dtoggle__btn:not(.is-selected):hover { background: var(--semantic-fill-transparent-hovered); }
+/* 토글 버튼 hover tooltip (버튼 중앙 정렬 · 아래) — 원/$=할인 가격, %=할인율 */
+.dtoggle__btn[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(100% + 6px); z-index: 20; display: none; width: max-content; padding: 3px 6px;
+  border-radius: var(--primitive-radius-md); background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);
+}
+.dtoggle__btn[data-tip]:hover::after { display: block; }
+
+/* 안내 요약 박스 (fill/weak · radius 4 · p12 · h40) */
+.dfield__summary { display: flex; align-items: center; gap: 4px; height: 40px; padding: 12px;
+  background: var(--semantic-fill-weak); border-radius: var(--primitive-radius-xs); }
+.dfield__summary[hidden] { display: none; }
+.dsum__label, .dsum__detail {
+  font-size: var(--semantic-font-size-body-xs-normal); line-height: var(--semantic-line-height-body-xs-normal);   /* 11 */
+}
+.dsum__label { color: var(--semantic-foreground-base); }
+.dsum__detail { color: var(--semantic-foreground-weak); }
+.dsum__price {
+  font-size: var(--semantic-font-size-title-sm-subtle); line-height: var(--semantic-line-height-title-sm-subtle);  /* 14 */
+  color: var(--semantic-foreground-base);
+}
+.dsum__badge { display: inline-flex; align-items: center; gap: 2px; min-height: 20px; padding: 0 6px;
+  border-radius: var(--primitive-radius-xs);
+  background: var(--component-badge-danger-subtle-container-bg-color);   /* #fcedec */
+  color: var(--component-badge-danger-subtle-label-color);               /* #bc0b28 */
+  font-size: 12.5px; line-height: 18px;
+}
+.dsum__arrow { font-size: 11px; line-height: 1; }
+
+/* (할인 토글 판매중 잠금 표시는 공용 .switch[aria-disabled] 규칙이 처리) */
+
+/* 할인 이름 (선택) — 인풋 + X클리어 + 빠른 입력 칩 */
+.dname { display: flex; flex-direction: column; gap: 8px; }     /* 라벨↔인풋↔칩 8 */
+.dname__opt { margin-left: 4px; color: var(--semantic-foreground-weak); font-weight: 400;
+  font-size: var(--semantic-font-size-body-xs-normal); line-height: var(--semantic-line-height-body-xs-normal); }   /* (선택) 11 */
+.dname__clear {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--primitive-radius-full); background: var(--semantic-fill-pale);
+  color: var(--semantic-foreground-base);
+}
+.dname__clear .ic { width: 10px; height: 10px; }
+.dname__clear[hidden] { display: none; }
+.dname__chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.dchip {                                                          /* LKA Button Sm outlined: h24 · px9 · radius4 */
+  height: 24px; padding: 0 9px; cursor: pointer;
+  border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-xs);
+  background: var(--semantic-background-surface); color: var(--semantic-foreground-base);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: 18px;     /* 12.5 */
+}
+.dchip:hover { background: var(--semantic-fill-transparent-hovered); }
+/* 판매중·판매중단: 할인 이름 칩·X·(선택) 숨김 (인풋은 .cond .input 잠금이 처리) */
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .dname__chips, body[data-status="판매중단"] .cond:not([data-born="selling"]) .dname__chips,
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .dname__clear, body[data-status="판매중단"] .cond:not([data-born="selling"]) .dname__clear,
+body[data-status="판매중"]   .cond:not([data-born="selling"]) .dname__opt,   body[data-status="판매중단"] .cond:not([data-born="selling"]) .dname__opt { display: none; }
+
+/* + 구매 옵션 = Button/Md (secondary, full): h32 · padding-x 8 · radius 6 · icon 16 */
+.addopt {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; height: 32px; padding: 0 8px; border: 0; cursor: pointer;
+  border-radius: var(--primitive-radius-sm);          /* 6 */
+  background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-md-accent);        /* 14 */
+  line-height: var(--semantic-line-height-body-md-accent);    /* 20 */
+  font-weight: var(--semantic-font-weight-body-md-accent);    /* medium 525 */
+}
+.addopt .ic { width: 16px; height: 16px; }
+.addopt:hover { background: var(--semantic-fill-inverse-hovered); }   /* secondary hovered = gray-750 */
+.addopt:active { background: var(--semantic-fill-inverse-pressed); }  /* pressed = gray-700 */
+
+/* ===== 우측 미리보기 패널 (Figma 14631:55814 스펙)
+   기본: 높이 = 콘텐츠 자동, 내부 스크롤 없음 → 페이지와 함께 배치
+   뷰포트 높이 도달 시: 상단 32px 고정(sticky) + 상·하 각 32px 마진 유지 + 내부 스크롤 ===== */
+.ppv {
+  flex: 0 0 320px; width: 320px;
+  position: sticky; top: 32px;
+  max-height: calc(100vh - 64px);   /* 상 32 + 하 32 마진 */
+  background: var(--semantic-background-surface);
+  border-radius: var(--primitive-radius-xl, 16px);
+  box-shadow: 0 1px 0.5px rgba(0,0,0,.02), 0 8px 8px rgba(0,0,0,.04), 0 24px 16px rgba(0,0,0,.06);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+/* 헤더 (항상) */
+.ppv__head { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-bottom: 1px solid var(--semantic-border-base); }
+.ppv__caption {
+  display: flex; align-items: center; gap: 2px;
+  font-size: var(--semantic-font-size-title-sm-slim); line-height: var(--semantic-line-height-title-sm-slim);
+  font-weight: var(--semantic-font-weight-title-sm-slim); color: var(--semantic-foreground-weak);
+}
+.ppv__info { position: relative; display: inline-flex; }
+.ppv__info .ic { width: 14px; height: 14px; color: var(--semantic-foreground-weak); }
+/* 원본 텍스트는 항상 숨김 — JS가 내용을 읽어 body로 포탈(.ppv__tip-pop)해서 표시.
+   .ppv가 overflow:hidden이라 내부에 두면 패널 밖으로 잘림 */
+.ppv__tip { display: none; }
+.ppv__tip-pop {
+  position: fixed; z-index: 1000; pointer-events: none; width: max-content; max-width: 220px;
+  padding: 3px 6px; border-radius: var(--primitive-radius-md); background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);
+}
+.ppv__product {
+  font-size: var(--semantic-font-size-title-lg-normal); line-height: var(--semantic-line-height-title-lg-normal);
+  font-weight: var(--semantic-font-weight-title-lg-normal); color: var(--semantic-foreground-base);
+}
+/* 가운데 스크롤 (offer + 추가구성) */
+.ppv__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+/* 스크롤 그림자 — 가려진 영역 어포던스 (테이블 가로스크롤과 동일 스펙: 16px · rgba(0,0,0,0.05)→0 · opacity .15s).
+   head/buy(비스크롤)를 앵커로 스크롤 영역 위/아래 경계에 오버레이 → z-index로 스크롤 콘텐츠 위에 표시 */
+.ppv__head, .ppv__buy { position: relative; z-index: 2; }
+.ppv__head::after, .ppv__buy::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 16px; z-index: 2; pointer-events: none;
+  opacity: 0; transition: opacity .15s ease;
+}
+.ppv__head::after { top: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0)); }   /* 위쪽 가려짐 */
+.ppv__buy::before { bottom: 100%; background: linear-gradient(to top, rgba(0,0,0,0.05), rgba(0,0,0,0)); }    /* 아래쪽 가려짐 */
+.ppv.is-scroll-up .ppv__head::after { opacity: 1; }
+.ppv.is-scroll-down .ppv__buy::before { opacity: 1; }
+
+/* offer */
+.ppv__offer { display: flex; flex-direction: column; gap: 8px; padding: 16px 16px 0; }
+.ppv__offer:empty { display: none; }
+.pvoffer { display: flex; flex-direction: column; gap: 8px; }
+/* 2개+ 선택 카드 */
+.pvcard { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-md); cursor: pointer; }
+.pvcard.is-selected { border-color: var(--primitive-brand-600); box-shadow: 0 1px 0.5px rgba(0,0,0,.02), 0 4px 4px rgba(0,0,0,.04), 0 16px 12px rgba(0,0,0,.06); }   /* Floating/Md */
+/* 할인 이름 (info-subtle 뱃지) */
+.pvbadge-disc {
+  display: inline-flex; align-items: center; align-self: flex-start; min-height: 20px; padding: 0 6px;
+  border-radius: var(--primitive-radius-xs);
+  background: var(--component-badge-info-subtle-container-bg-color); color: var(--component-badge-info-subtle-label-color);
+  font-size: 12.5px; line-height: 18px;
+}
+/* 조건 이름 = Title/Lg/Subtle */
+.pvoffer__name {
+  font-size: var(--semantic-font-size-title-lg-subtle); line-height: var(--semantic-line-height-title-lg-subtle);
+  font-weight: var(--semantic-font-weight-title-lg-subtle); color: var(--semantic-foreground-base);
+}
+.pvoffer__price { display: flex; flex-direction: column; }
+.pvoffer__orig { font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal); color: var(--semantic-foreground-weak); text-decoration: line-through; }
+.pvoffer__pricerow { display: flex; align-items: center; gap: 4px; color: var(--semantic-foreground-base); }
+.pvoffer__rate { font-size: var(--semantic-font-size-title-md-normal); line-height: var(--semantic-line-height-title-md-normal); font-weight: var(--semantic-font-weight-title-md-normal); color: var(--semantic-foreground-critical); }
+.pvoffer__amt { font-size: var(--semantic-font-size-title-lg-normal); line-height: var(--semantic-line-height-title-lg-normal); font-weight: var(--semantic-font-weight-title-lg-normal); }
+.pvoffer__unit { font-size: var(--semantic-font-size-title-sm-normal); line-height: var(--semantic-line-height-title-sm-normal); font-weight: var(--semantic-font-weight-title-sm-normal); }
+.pvoffer__badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.pvoffer__dur { font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal); color: var(--semantic-foreground-weak); }
+/* 월 할부 표시 */
+.pvoffer__inst, .pvoffer__total { font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal); color: var(--semantic-foreground-weak); }
+.pvoffer__inst s { text-decoration: line-through; }
+/* 뱃지 (수량/판매기간) = Badge/Sm Subtle */
+.pbadge {
+  display: inline-flex; align-items: center; gap: 3px; min-height: 20px; padding: 0 6px;
+  border-radius: var(--primitive-radius-xs); border: 1px solid transparent;
+  background: var(--semantic-fill-pale); color: var(--semantic-foreground-base);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  font-weight: var(--semantic-font-weight-body-sm-normal);
+}
+.pbadge__ic { width: 12px; height: 12px; }
+.pbadge-break { flex: 0 0 100%; height: 0; }   /* 판매기간 뱃지(시간 포함) 줄바꿈용 spacer */
+
+/* 추가구성 영역 (있을 때만). margin-top 16 = 판매조건(offer)↔구분선 간격(단일·다중 공통) / 하단 패딩 0 */
+.ppv__more { display: flex; flex-direction: column; gap: 16px; padding: 16px 16px 0; margin-top: 16px; border-top: 1px solid var(--semantic-border-base); }
+.ppv__more:empty { display: none; }
+.pvselect { display: flex; flex-direction: column; gap: 4px; position: relative; }
+.pvselect__label { font-size: var(--semantic-font-size-body-md-accent); line-height: var(--semantic-line-height-body-md-accent); font-weight: var(--semantic-font-weight-body-md-accent); color: var(--semantic-foreground-base); }
+.pvselect__box { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 9px; border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-sm); background: var(--semantic-background-surface); cursor: pointer; }
+.pvselect__box:hover { background: var(--semantic-fill-base-hovered); }   /* LKA Select hover */
+.pvselect__ph { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--semantic-font-size-body-md-normal); line-height: var(--semantic-line-height-body-md-normal); color: var(--semantic-foreground-weak); }
+.pvselect__box .ic { width: 16px; height: 16px; flex: 0 0 auto; color: var(--semantic-foreground-weak); }
+.pvselect__help { font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal); color: var(--semantic-foreground-weak); }
+/* 드롭다운 (node 6275:448948) */
+.pvselect__dd {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20;
+  display: flex; flex-direction: column; padding: 5px;
+  background: var(--semantic-background-surface); border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-md); box-shadow: var(--semantic-shadow-floating-md, 0 4px 16px rgba(0,0,0,.12));
+  max-height: 240px; overflow-y: auto;
+}
+.pvselect__dd[hidden] { display: none; }
+.pvopt { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border-radius: var(--primitive-radius-sm); cursor: pointer; }
+.pvopt:hover { background: var(--semantic-fill-base-hovered); }
+.pvopt--empty { cursor: default; color: var(--semantic-foreground-disabled); font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal); }
+.pvopt--empty:hover { background: transparent; }
+.pvopt__name { font-size: var(--semantic-font-size-title-sm-slim); line-height: var(--semantic-line-height-title-sm-slim); font-weight: var(--semantic-font-weight-title-sm-slim); color: var(--semantic-foreground-base); }
+.pvopt__detail { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pvopt__price { font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal); color: var(--semantic-foreground-weak); }
+.pvopt__qty { font-size: var(--semantic-font-size-title-sm-slim); line-height: var(--semantic-line-height-title-sm-slim); font-weight: var(--semantic-font-weight-title-sm-slim); color: var(--semantic-foreground-weak); }
+
+/* buy (항상) */
+.ppv__buy { flex: 0 0 auto; padding: 16px; }
+/* CTA "수강 신청하기" = Button/Lg Label (Body/Lg/Accent) */
+.cta {
+  width: 100%; height: 40px; border: 0; cursor: pointer;
+  border-radius: var(--primitive-radius-md, 8px);
+  background: var(--primitive-brand-600); color: #fff;
+  font-size: var(--semantic-font-size-body-lg-accent);        /* 15.5 */
+  line-height: var(--semantic-line-height-body-lg-accent);    /* 22 */
+  font-weight: var(--semantic-font-weight-body-lg-accent);    /* medium */
+}
+.cta:hover { background: var(--semantic-fill-brand-hovered); }   /* primary solid hover */
+
+/* ============================================================
+   추가 구성 (moresetup) — 카드(mcard) + 아이템 테이블(mtable/mitem)
+   ============================================================ */
+.moresetup { display: flex; flex-direction: column; }
+.moresetup .accordion { padding: 0; }
+.moresetup__body { display: none; flex-direction: column; gap: 12px; padding-top: 24px; }
+.moresetup.is-open .moresetup__body { display: flex; }
+.moresetup.is-open .accordion__icon { transform: rotate(180deg); }
+.moresetup__cards { display: flex; flex-direction: column; gap: 12px; }
+.moresetup__cards:empty { display: none; }
+/* 빈 상태 안내 */
+.moresetup__empty {
+  display: none; align-items: center; gap: 8px; padding: 16px;
+  background: var(--semantic-fill-weak); border-radius: var(--primitive-radius-sm);
+  color: var(--semantic-foreground-weak);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.moresetup.is-empty .moresetup__empty { display: flex; }
+.moresetup__empty .ic { width: 16px; height: 16px; flex: 0 0 auto; }
+
+/* 추가 구성 카드 */
+.mcard { border: 1px solid var(--semantic-border-base); border-radius: var(--primitive-radius-md); background: var(--semantic-background-surface); }
+.mcard__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--semantic-border-base); }
+.mcard[data-vis="private"] .mcard__head { background: var(--semantic-fill-weak); }   /* 비공개 = 헤더 회색 (판매조건과 동일) */
+.mcard__head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mcard__handle { display: inline-flex; align-items: center; cursor: grab; flex: 0 0 auto; color: var(--semantic-foreground-weak); }
+.mcard__handle .ic { width: 16px; height: 16px; }
+.mcard[draggable="true"] .mcard__handle { cursor: grabbing; }
+.mcard.dragging { opacity: 0.5; }
+.mcard__titlewrap { position: relative; display: inline-flex; min-width: 0; max-width: 300px; }
+.mcard__title {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--semantic-font-size-title-sm-normal); line-height: var(--semantic-line-height-title-sm-normal);
+  font-weight: var(--semantic-font-weight-title-sm-normal); color: var(--semantic-foreground-base);
+}
+.mcard__titlewrap[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 6px); z-index: 20;
+  display: none; width: max-content; max-width: 280px; padding: 3px 6px; border-radius: var(--primitive-radius-md);
+  background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);
+}
+.mcard__titlewrap[data-tip]:hover::after { display: block; }
+.mcard__actions { display: flex; align-items: center; gap: 4px; }
+.mcard__vis { display: inline-flex; }   /* mcard에선 항상 노출 (.cond__vis display:none 덮어쓰기) */
+.mcard__collapse .ic { transition: transform .15s ease; }
+.mcard[data-open="true"] .mcard__collapse .ic { transform: rotate(180deg); }
+
+/* 필수/선택 세그먼트 */
+.mseg { display: flex; gap: 4px; padding: 4px; flex: 0 0 auto; background: var(--semantic-fill-pale); border-radius: var(--primitive-radius-xs); }
+.mseg__btn {
+  height: 24px; padding: 0 9px; border: 1px solid transparent; border-radius: var(--primitive-radius-xs);
+  background: transparent; cursor: pointer; color: var(--semantic-foreground-base);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: 18px;
+}
+.mseg__btn.is-selected { background: var(--semantic-background-surface); border-color: var(--semantic-border-base); }
+.mseg__btn:not(.is-selected):hover { background: var(--semantic-fill-transparent-hovered); }
+
+/* 접힘 시 아이템 이름 badge 요약 */
+.mcard__summary { display: none; flex-wrap: wrap; gap: 8px; padding: 16px 24px; }
+.mcard[data-open="false"] .mcard__summary { display: flex; }
+.mcard[data-open="false"] .mcard__body { display: none; }
+
+/* 카드 본문 */
+.mcard__body { display: flex; flex-direction: column; gap: 24px; padding: 24px 0; }
+.mcard__namefield { padding: 0 24px; }
+
+/* 아이템 테이블 — [핸들 고정] [셀×3 가로 스크롤] [눈·케밥 고정] */
+.mtable { border-top: 1px solid var(--semantic-border-base); }
+.mtable__head, .mitem { display: flex; align-items: stretch; }
+.mtable__head { background: var(--semantic-fill-weak); min-height: 40px; align-items: center; }
+.mtable__body .mitem { border-top: 1px solid var(--semantic-border-base); min-height: 56px; align-items: center; }
+/* 핸들 (고정 좌, 36) */
+.mtable__th--handle, .mitem__handle { flex: 0 0 36px; display: inline-flex; align-items: center; justify-content: center; }
+.mitem__handle { cursor: grab; color: var(--semantic-foreground-base); }
+.mitem__handle .ic { width: 16px; height: 16px; }
+.mitem[draggable="true"] .mitem__handle { cursor: grabbing; }
+.mitem.dragging { opacity: 0.5; }
+/* 가로 스크롤 영역 (input 셀들만) */
+.mtable__scroll { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+/* 셀 합계 = max(스크롤폭, 260×3) — 콘텐츠 무관, 헤더=바디 동일. 좁아지면 780 유지하며 스크롤 */
+.mtable__cells { display: flex; width: max(100%, 780px); }
+.mtable__th--cell, .mitem__cell { flex: 1 1 0; min-width: 260px; }   /* 셀 최소 260, 균등 분배 */
+/* USD 사용 시: 가격 컬럼이 KRW/USD 2개로 → 총 4컬럼(1040) */
+/* 헤더 USD th는 mtable__th--cell(display:flex)도 가지므로 특이도를 올려 기본 숨김 보장 (body는 mitem__cell에 display 미지정이라 불필요) */
+.mtable .mtable__th--usd, .mitem__cell--usd { display: none; }
+.mtable.is-usd .mtable__th--usd { display: flex; }
+.mtable.is-usd .mitem__cell--usd { display: block; }
+.mtable.is-usd .mtable__cells { width: max(100%, 1040px); }
+.mtable__th--cell {
+  display: flex; align-items: center; gap: 4px; padding: 4px 12px;
+  font-size: 14px; line-height: 20px; color: var(--semantic-foreground-base);
+}
+.mitem__cell { padding: 12px; }
+.mitem__cell .input { width: 100%; }
+/* 아이템 이름 필수 에러 */
+.mitem__cell.is-error .input { border-color: var(--semantic-border-critical-strong); }
+.mitem__err {
+  display: none; margin-top: 4px; color: var(--semantic-foreground-critical);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.mitem__cell.is-error .mitem__err { display: block; }
+/* 액션 (고정 우): 눈·케밥 (72 = 36+36) */
+.mtable__headact { flex: 0 0 72px; }
+.mitem__actions { flex: 0 0 72px; display: flex; align-items: center; justify-content: space-around; }
+/* 가로 스크롤 그림자 — 가려진 내용 알림 (스크롤 가능 방향에만) */
+.mtable__head, .mitem { position: relative; }
+.mtable__head::after, .mitem::after,
+.mtable__head::before, .mitem::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 16px; z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity .15s ease;
+}
+.mtable__head::after, .mitem::after {   /* 우측: 오른쪽에 가려진 내용 */
+  right: 72px; background: linear-gradient(to left, rgba(0,0,0,0.05), rgba(0,0,0,0));
+}
+.mtable__head::before, .mitem::before { /* 좌측: 왼쪽에 가려진 내용 */
+  left: 36px; background: linear-gradient(to right, rgba(0,0,0,0.05), rgba(0,0,0,0));
+}
+.mtable.is-scroll-right .mtable__head::after, .mtable.is-scroll-right .mitem::after { opacity: 1; }
+.mtable.is-scroll-left .mtable__head::before, .mtable.is-scroll-left .mitem::before { opacity: 1; }
+.mitem__vis, .mitem__kebabbtn { width: 24px; height: 24px; }
+.mitem__vis { position: relative; }
+.mitem__vis .ic, .mitem__kebabbtn .ic { width: 14px; height: 14px; }
+.mitem__kebab { position: relative; }
+/* eye 툴팁 (버튼 중앙 정렬·아래) */
+.mitem__vis[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; transform: translateX(-50%); top: calc(100% + 6px); z-index: 30;
+  display: none; width: max-content; padding: 3px 6px; border-radius: var(--primitive-radius-md);
+  background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);
+}
+.mitem__vis[data-tip]:hover::after { display: block; }
+/* 케밥 메뉴 (복사/삭제/ID 복사) */
+.mitem__menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 120px; padding: 4px;
+  background: var(--semantic-background-surface); border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-sm); box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);
+  display: flex; flex-direction: column;
+}
+.mitem__menu[hidden] { display: none; }
+.mitem__mi {
+  display: flex; align-items: center; padding: 6px 8px; border: 0; background: transparent; cursor: pointer;
+  text-align: left; border-radius: var(--primitive-radius-xs); color: var(--semantic-foreground-base);
+  font-size: var(--semantic-font-size-body-md-normal); line-height: var(--semantic-line-height-body-md-normal);
+}
+.mitem__mi:hover { background: var(--semantic-fill-transparent-hovered); }
+/* 헤더 ⓘ 툴팁 (가격/수량) — overflow 밖으로(body fixed) 띄워 잘림 방지 */
+.mhint { display: inline-flex; align-items: center; }
+.mhint .ic { width: 14px; height: 14px; color: var(--semantic-foreground-base); }
+.mhint-pop {
+  position: fixed; z-index: 1000; pointer-events: none; white-space: nowrap;
+  padding: 3px 6px; border-radius: var(--primitive-radius-md);
+  background: var(--semantic-foreground-base); color: #fff;
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px rgba(0,0,0,.04);
+}
+/* 아이템 추가 버튼 (ghost, 회색) */
+.mtable__additem {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 40px;
+  border: 0; border-top: 1px solid var(--semantic-border-base); background: transparent; cursor: pointer;
+  color: var(--semantic-foreground-weak);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: 18px;
+}
+.mtable__additem .ic { width: 14px; height: 14px; }
+.mtable__additem:hover { background: var(--semantic-fill-transparent-hovered); }
+
+/* 카드 푸터 */
+.mcard__footer { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; min-height: 32px; }
+/* 카드 ID는 저장 시점부터 노출 (저장 시 JS가 .mcard[data-saved="true"] 부여) */
+.mcard__id {
+  display: none; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: var(--semantic-foreground-weak);
+  font-size: var(--semantic-font-size-body-xs-normal); line-height: var(--semantic-line-height-body-xs-normal);
+}
+.mcard[data-saved="true"] .mcard__id { display: inline-flex; }
+.mcard__id .ic { width: 14px; height: 14px; }
+.mcard__delete {
+  display: inline-flex; align-items: center; margin-left: auto; margin-right: -6px; padding: 2px 6px; border: 0; background: transparent; cursor: pointer;
+  border-radius: var(--primitive-radius-sm); color: var(--semantic-foreground-critical);
+  font-size: var(--semantic-font-size-body-sm-normal); line-height: var(--semantic-line-height-body-sm-normal);
+}
+.mcard__delete:hover { background: var(--semantic-fill-transparent-hovered); }
+.mcard__delete:active { background: var(--semantic-fill-transparent-pressed); }
+/* 판매중·판매중단: 카드 삭제 불가 (단, 카드 추가·복사·아이템 추가·공개/비공개는 가능) */
+body[data-status="판매중"]   .mcard__delete, body[data-status="판매중단"] .mcard__delete { display: none; }
+/* 판매중·판매중단: 기존 아이템(setup) 입력 잠금 — 새 아이템(selling)은 편집 가능 */
+body[data-status="판매중"]   .mitem[data-born="setup"] .input,
+body[data-status="판매중단"] .mitem[data-born="setup"] .input { background: rgba(0, 0, 0, 0.05); pointer-events: none; }
+body[data-status="판매중"]   .mitem[data-born="setup"] .input__el,
+body[data-status="판매중단"] .mitem[data-born="setup"] .input__el,
+body[data-status="판매중"]   .mitem[data-born="setup"] .input__affix,
+body[data-status="판매중단"] .mitem[data-born="setup"] .input__affix,
+body[data-status="판매중"]   .mitem[data-born="setup"] .input__count,
+body[data-status="판매중단"] .mitem[data-born="setup"] .input__count { color: var(--semantic-foreground-disabled); }
+body[data-status="판매중"]   .mitem[data-born="setup"] .input__el::placeholder,
+body[data-status="판매중단"] .mitem[data-born="setup"] .input__el::placeholder { color: var(--semantic-foreground-disabled); }
+/* 기존 아이템만 삭제 숨김 (새 아이템은 삭제 가능) */
+body[data-status="판매중"]   .mitem[data-born="setup"] .mitem__mi--del,
+body[data-status="판매중단"] .mitem[data-born="setup"] .mitem__mi--del { display: none; }

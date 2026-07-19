@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>판매 설정 — 단독 프로토타입</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/variable/pretendardvariable.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="_shell.css" />
+  <link rel="stylesheet" href="payment.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <style>
+    /* standalone 레이아웃 보정: 셸(.app/.body) 없이 contents-panel이 바로 body 자식 */
+    html, body { height: 100%; }
+    body {
+      font-family: var(--primitive-font-family-sans), -apple-system, "Noto Sans KR", sans-serif;
+      color: var(--semantic-foreground-base);
+      background: var(--semantic-fill-base);
+      -webkit-font-smoothing: antialiased;
+    }
+    /* overflow는 visible로 — auto면 sticky(.ppv 상단 고정)의 기준 스크롤 컨텍스트가
+       실제 스크롤 주체(body)가 아닌 contents-panel로 잡혀 고정이 동작하지 않는다 */
+    .contents-panel { min-height: 100vh; overflow-y: visible; flex: none; }
+  </style>
+</head>
+<body data-tab="payment" data-status="설정중">
+
+  <!-- 아이콘 스프라이트 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!--ICONS:START--><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-sort-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></symbol>
+<symbol id="i-sort-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-sort-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 11-5-5-5 5" /><path d="m17 18-5-5-5 5" /></symbol>
+<symbol id="i-sort-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6 5 5 5-5" /><path d="m7 13 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-page-first" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5" /><path d="m18 17-5-5 5-5" /></symbol>
+<symbol id="i-page-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-page-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-page-last" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5" /><path d="m13 17 5-5-5-5" /></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /><circle cx="9" cy="5" r="1" /><circle cx="9" cy="19" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="15" cy="5" r="1" /><circle cx="15" cy="19" r="1" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="5" r="1" /><circle cx="12" cy="19" r="1" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 16 16" fill="none"><g clip-path="url(#clip0_0_1987)"><path d="M14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14C11.3137 14 14 11.3137 14 8ZM15.3333 8C15.3333 12.0501 12.0501 15.3333 8 15.3333C3.94991 15.3333 0.666667 12.0501 0.666667 8C0.666667 3.94991 3.94991 0.666667 8 0.666667C12.0501 0.666667 15.3333 3.94991 15.3333 8Z" fill="currentColor"/><path d="M7.33333 8V5.33333C7.33333 4.96514 7.63181 4.66667 8 4.66667C8.36819 4.66667 8.66667 4.96514 8.66667 5.33333V8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8Z" fill="currentColor"/><path d="M8.00651 10L8.07487 10.0033C8.41103 10.0374 8.67318 10.3215 8.67318 10.6667C8.67318 11.0118 8.41103 11.2959 8.07487 11.3301L8.00651 11.3333H8C7.63181 11.3333 7.33333 11.0349 7.33333 10.6667C7.33333 10.2985 7.63181 10 8 10H8.00651Z" fill="currentColor"/></g><defs><clipPath id="clip0_0_1987"><rect width="16" height="16" fill="currentColor"/></clipPath></defs></symbol>
+<symbol id="i-circle-check" viewBox="0 0 16 16" fill="none"><g clip-path="url(#clip0_0_1923)"><path d="M14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14C11.3137 14 14 11.3137 14 8ZM15.3333 8C15.3333 12.0501 12.0501 15.3333 8 15.3333C3.94991 15.3333 0.666667 12.0501 0.666667 8C0.666667 3.94991 3.94991 0.666667 8 0.666667C12.0501 0.666667 15.3333 3.94991 15.3333 8Z" fill="currentColor"/><path d="M9.57943 6.14974C9.84128 5.93617 10.2273 5.95124 10.4714 6.19531C10.7154 6.43939 10.7305 6.82539 10.5169 7.08724L10.4714 7.13802L7.80469 9.80469C7.56061 10.0488 7.17461 10.0638 6.91276 9.85026L6.86198 9.80469L5.52865 8.47135L5.48307 8.42057C5.26951 8.15872 5.28457 7.77272 5.52865 7.52865C5.77272 7.28457 6.15872 7.26951 6.42057 7.48307L6.47135 7.52865L7.33333 8.39063L9.52865 6.19531L9.57943 6.14974Z" fill="currentColor"/></g><defs><clipPath id="clip0_0_1923"><rect width="16" height="16" fill="currentColor"/></clipPath></defs></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-chevrons-down-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20 5-5 5 5" /><path d="m7 4 5 5 5-5" /></symbol>
+<!--ICONS:END--></defs></svg>
+
+  <!-- 판매 설정 전용 콘텐츠 -->
+  <section class="contents-panel">
+    <div class="pwrap">
+
+      <!-- ===== 좌측 설정 컬럼 ===== -->
+      <div class="pcol-main" data-saletype="유료">
+
+        <!-- ① 판매 유형 카드 (유료/무료 + 설정 아코디언) -->
+        <div class="pcard saletype" data-type="유료">
+          <div class="saletype__main">
+            <span class="saletype__label">판매 유형</span>
+            <div class="segmented" role="tablist" aria-label="판매 유형">
+              <button type="button" class="segmented__item is-selected" data-value="유료" aria-selected="true">유료</button>
+              <button type="button" class="segmented__item" data-value="무료" aria-selected="false">무료</button>
+            </div>
+          </div>
+          <div class="saletype__settings">
+            <button type="button" class="accordion" aria-expanded="false">
+              <span class="accordion__title">설정</span>
+              <span class="accordion__chevron"><svg class="accordion__icon ic"><use href="#i-chevron"/></svg></span>
+            </button>
+
+            <div class="setup-body">
+              <!-- KRW, USD 사용 (ON 시 노출 순서 라디오) -->
+              <div class="setup-row" data-setting="krwusd">
+                <div class="setup-row__text">
+                  <div class="setup-row__head">
+                    <span class="setup-row__label">KRW, USD 사용</span>
+                    <span class="setup-row__desc">KRW · USD 가격을 동시에 사용합니다.</span>
+                  </div>
+                  <div class="setup-row__extra radio-group">
+                    <label class="radio is-checked"><span class="radio__input"></span><span class="radio__label">KRW 가격 먼저 노출</span></label>
+                    <label class="radio"><span class="radio__input"></span><span class="radio__label">USD 가격 먼저 노출</span></label>
+                  </div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+              </div>
+
+              <!-- 대기자 모집 (판매 수량 무제한이면 disabled) -->
+              <div class="setup-row" data-setting="waitlist">
+                <div class="setup-row__text">
+                  <div class="setup-row__head">
+                    <span class="setup-row__label">대기자 모집</span>
+                    <span class="setup-row__desc">총 판매수량 소진 후 대기자 신청을 받습니다.</span>
+                  </div>
+                </div>
+                <span class="switch-wrap" data-tip="판매 수량이 무제한이면 대기자 모집을 사용할 수 없습니다.">
+                  <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+                </span>
+              </div>
+
+              <!-- 월 할부 금액 표시 (ON 시 개월 select) -->
+              <div class="setup-row" data-setting="installment">
+                <div class="setup-row__text">
+                  <div class="setup-row__head">
+                    <span class="setup-row__label">월 할부 금액 표시</span>
+                    <span class="setup-row__desc">상세페이지에 월 할부 금액으로 표시됩니다. 실제 결제는 전체 금액으로 청구됩니다.</span>
+                  </div>
+                  <div class="setup-row__extra">
+                    <div class="lselect" data-value="2개월">
+                      <button type="button" class="lselect__trigger" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="lselect__value">2개월</span>
+                        <svg class="lselect__icon ic"><use href="#i-chevron"/></svg>
+                      </button>
+                      <div class="lselect__dropdown" role="listbox">
+                        <button type="button" class="lselect__opt is-selected" role="option" data-value="2개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>2개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="3개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>3개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="4개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>4개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="5개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>5개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="6개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>6개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="7개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>7개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="8개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>8개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="9개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>9개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="10개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>10개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="11개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>11개월</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="12개월"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>12개월</span></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+              </div>
+
+              <!-- 면세 상품 설정 (단순 on/off) -->
+              <div class="setup-row" data-setting="taxfree">
+                <div class="setup-row__text">
+                  <div class="setup-row__head">
+                    <span class="setup-row__label">면세 상품 설정</span>
+                    <span class="setup-row__desc">면세 적용 시 상품에 과세되지 않습니다.</span>
+                  </div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 판매 조건 섹션 -->
+        <section class="psection">
+          <h2 class="psection__title">판매 조건</h2>
+          <button type="button" class="psection__collapseall"><svg class="ic"><use href="#i-chevrons-down-up"/></svg><span class="psection__collapseall-label">모두 접기</span></button>
+
+          <!-- 판매 조건 카드 (펼침) -->
+          <div class="cond" data-open="true">
+            <div class="cond__head">
+              <div class="cond__head-left">
+                <span class="cond__handle" aria-hidden="true"><svg class="ic"><use href="#i-drag"/></svg></span>
+                <span class="cond__titlewrap" data-tip="판매 조건">
+                  <span class="cond__title">판매 조건</span>
+                </span>
+              </div>
+              <div class="cond__actions">
+                <button type="button" class="cond__vis iconbtn--tip" data-vis="public" data-tip="비공개로 전환"><svg class="ic"><use href="#i-eye"/></svg><span class="cond__vis-label">공개</span></button>
+                <button type="button" class="iconbtn iconbtn--tip cond__copy" data-tip="복사" aria-label="복사"><svg class="ic"><use href="#i-copy"/></svg></button>
+                <button type="button" class="iconbtn cond__collapse" aria-label="접기" aria-expanded="true"><svg class="ic"><use href="#i-chevron"/></svg></button>
+              </div>
+            </div>
+
+            <!-- 접힘 시 설정값 badge 요약 (JS가 채움) -->
+            <div class="cond__summary"></div>
+
+            <div class="cond__body">
+              <!-- 기준 가격 -->
+              <div class="price" data-usd="false">
+                <div class="field">
+                  <label class="field__label"><span class="price__krwlabel">기준 가격</span> <span class="req">*</span></label>
+                  <div class="input input--prefix">
+                    <span class="input__affix">₩</span>
+                    <input type="text" class="input__el" data-base="krw" value="" inputmode="numeric" />
+                  </div>
+                  <p class="field__error">999,999,999원까지 입력 가능합니다.</p>
+                </div>
+                <!-- USD (KRW,USD 사용 ON 시 노출) -->
+                <div class="field price__usd">
+                  <label class="field__label">기준 가격 USD <span class="req">*</span></label>
+                  <div class="input input--prefix">
+                    <span class="input__affix">$</span>
+                    <input type="text" class="input__el" data-base="usd" value="" inputmode="numeric" />
+                  </div>
+                  <p class="field__error">$999,999,999까지 입력 가능합니다.</p>
+                </div>
+              </div>
+
+              <!-- 이름 그룹 -->
+              <div class="field--name">
+                <div class="field">
+                  <label class="field__label">이름 <span class="req">*</span></label>
+                  <div class="input input--count">
+                    <input type="text" class="input__el" data-cond-name placeholder="예시) 30일 수강권, 60일 수강권" maxlength="70" />
+                    <span class="input__count">0/70</span>
+                  </div>
+                  <p class="field__error">이름을 입력해 주세요.</p>
+                </div>
+                <label class="checkrow">
+                  <span class="checkbox checkbox--checked"><svg class="checkbox__tick"><use href="#i-check"/></svg></span>
+                  <span class="checkrow__label">가격 영역에 이름 표시</span>
+                </label>
+              </div>
+
+              <!-- 할인 (ON 시 할인 가격/율 필드 펼침) -->
+              <div class="optrow optrow--discount" data-setting="discount" data-mode="price">
+                <div class="optrow__top">
+                  <div class="optrow__text">
+                    <span class="optrow__label">할인</span>
+                    <span class="optrow__desc">기준 가격에 할인을 적용합니다.</span>
+                  </div>
+                  <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+                </div>
+
+                <div class="discount-body">
+                  <!-- KRW 할인 -->
+                  <div class="dfield" data-cur="krw">
+                    <label class="field__label"><span class="dlabel">할인 가격</span> <span class="req">*</span></label>
+                    <div class="dfield__row">
+                      <div class="input input--prefix">
+                        <span class="input__affix daffix">₩</span>
+                        <input type="text" class="input__el dinput" placeholder="할인 가격을 입력해 주세요." inputmode="numeric" />
+                      </div>
+                      <div class="dtoggle" role="group" aria-label="할인 입력 유형">
+                        <button type="button" class="dtoggle__btn is-selected" data-mode="price" data-tip="할인 가격">원</button>
+                        <button type="button" class="dtoggle__btn" data-mode="rate" data-tip="할인율">%</button>
+                      </div>
+                    </div>
+                    <p class="dfield__error"></p>
+                    <div class="dfield__summary" hidden>
+                      <span class="dsum__label">판매 가격</span>
+                      <span class="dsum__price"></span>
+                      <span class="dsum__badge"><span class="dsum__rate"></span><span class="dsum__arrow">↓</span></span>
+                      <span class="dsum__detail"></span>
+                    </div>
+                  </div>
+
+                  <!-- USD 할인 (KRW,USD 사용 시 노출) -->
+                  <div class="dfield dfield--usd" data-cur="usd">
+                    <label class="field__label"><span class="dlabel">USD 할인 가격</span> <span class="req">*</span></label>
+                    <div class="dfield__row">
+                      <div class="input input--prefix">
+                        <span class="input__affix daffix">$</span>
+                        <input type="text" class="input__el dinput" placeholder="할인 가격을 입력해 주세요." inputmode="numeric" />
+                      </div>
+                      <div class="dtoggle" role="group" aria-label="할인 입력 유형">
+                        <button type="button" class="dtoggle__btn is-selected" data-mode="price" data-tip="할인 가격">$</button>
+                        <button type="button" class="dtoggle__btn" data-mode="rate" data-tip="할인율">%</button>
+                      </div>
+                    </div>
+                    <p class="dfield__error"></p>
+                    <div class="dfield__summary" hidden>
+                      <span class="dsum__label">판매 가격</span>
+                      <span class="dsum__price"></span>
+                      <span class="dsum__badge"><span class="dsum__rate"></span><span class="dsum__arrow">↓</span></span>
+                      <span class="dsum__detail"></span>
+                    </div>
+                  </div>
+
+                  <!-- 할인 이름 (선택) -->
+                  <div class="dname">
+                    <label class="field__label">할인 이름 <span class="dname__opt">(선택)</span></label>
+                    <div class="input input--count">
+                      <input type="text" class="input__el dname__input" placeholder="예시) 시즌 프로모션 할인가" maxlength="20" />
+                      <span class="input__count">0/20</span>
+                      <button type="button" class="dname__clear" aria-label="지우기" hidden><svg class="ic"><use href="#i-x"/></svg></button>
+                    </div>
+                    <div class="dname__chips">
+                      <button type="button" class="dchip">울트라 얼리버드</button>
+                      <button type="button" class="dchip">슈퍼 얼리버드</button>
+                      <button type="button" class="dchip">얼리버드</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 판매 기간 -->
+              <div class="fset" data-setting="period">
+                <div class="fset__toggle">
+                  <div class="fset__labelwrap">
+                    <span class="fset__label">판매 기간</span>
+                    <span class="fset__hint">판매 기간 제한이 없습니다.</span>
+                    <span class="fset__lock">설정된 판매 기간은 변경할 수 없습니다.</span>
+                  </div>
+                  <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+                </div>
+                <div class="fset__extra">
+                  <div class="field-sm">
+                    <label class="sublabel">오픈일 <span class="opt">(선택)</span></label>
+                    <div class="dt-row">
+                      <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="open" placeholder="시작일을 지정하지 않으면 판매 시작 즉시 판매됩니다." readonly /><button type="button" class="date-clear" aria-label="지우기" hidden><svg class="ic"><use href="#i-x"/></svg></button></div>
+                      <div class="input input--icon input--disabled tfield-time" data-opentime><svg class="input__ic"><use href="#i-clock"/></svg><input type="text" class="input__el" value="00:00" maxlength="5" inputmode="numeric" aria-label="오픈 시각" /></div>
+                    </div>
+                  </div>
+                  <div class="field-sm">
+                    <label class="sublabel">마감일 <span class="req">*</span></label>
+                    <div class="dt-row">
+                      <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="due" value="2026.05.30" readonly /></div>
+                      <div class="input input--icon tfield-time"><svg class="input__ic"><use href="#i-clock"/></svg><input type="text" class="input__el" value="23:59" maxlength="5" inputmode="numeric" aria-label="마감 시각" /></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 수량 제한 -->
+              <div class="fset" data-setting="qty">
+                <div class="fset__toggle">
+                  <div class="fset__labelwrap">
+                    <span class="fset__label">수량 제한</span>
+                    <span class="fset__hint">판매 수량 제한이 없습니다.</span>
+                    <span class="fset__lock">설정된 판매 수량은 변경할 수 없습니다.</span>
+                  </div>
+                  <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+                </div>
+                <div class="fset__extra">
+                  <div class="field-sm">
+                    <label class="sublabel">최대 수량 <span class="req">*</span></label>
+                    <div class="input"><input type="text" class="input__el" placeholder="최대 판매 수량을 입력해 주세요." inputmode="numeric" /></div><p class="field-sm__error">판매 수량을 입력해 주세요.</p>
+                  </div>
+                  <label class="fcheck">
+                    <span class="checkbox"><svg class="checkbox__tick"><use href="#i-check"/></svg></span>
+                    <span class="fcheck__text">
+                      <span class="fcheck__label">대기자 모집</span>
+                      <span class="fcheck__desc">총 판매수량 소진 후 대기자 신청을 받습니다.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 수강 기간 -->
+              <div class="fset" data-setting="duration">
+                <div class="fset__toggle">
+                  <div class="fset__labelwrap">
+                    <span class="fset__label">수강 기간</span>
+                    <span class="fset__hint">수강 기간 제한이 없습니다.</span>
+                    <span class="fset__lock">설정된 수강 기간은 변경할 수 없습니다.</span>
+                  </div>
+                  <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+                </div>
+                <div class="fset__extra" data-dmode="period" data-startmode="구매일">
+                  <div class="preset-row" role="group" aria-label="수강 기간 프리셋">
+                    <button type="button" class="preset is-selected">30일</button>
+                    <button type="button" class="preset">60일</button>
+                    <button type="button" class="preset">90일</button>
+                    <button type="button" class="preset">120일</button>
+                    <button type="button" class="preset">150일</button>
+                    <button type="button" class="preset">무제한</button>
+                    <button type="button" class="preset">직접 입력</button>
+                    <button type="button" class="preset">종료일 지정</button>
+                  </div>
+                  <div class="field-sm duration-days">
+                    <label class="sublabel">기간 <span class="req">*</span></label>
+                    <div class="input input--suffix"><input type="text" class="input__el duration-days__input" inputmode="numeric" value="7" /><span class="input__affix">일</span></div>
+                    <p class="field-sm__error"></p>
+                  </div>
+                  <div class="field-sm duration-enddate">
+                    <label class="sublabel">종료일 <span class="req">*</span></label>
+                    <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="duration-end" value="2026.07.24" readonly /></div>
+                  </div>
+                  <div class="duration-desc">
+                    <div class="lselect duration-from" data-value="구매일">
+                      <button type="button" class="lselect__trigger" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="lselect__value">구매일</span>
+                        <svg class="lselect__icon ic"><use href="#i-chevron"/></svg>
+                      </button>
+                      <div class="lselect__dropdown" role="listbox">
+                        <button type="button" class="lselect__opt is-selected" role="option" data-value="구매일"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>구매일</span></button>
+                        <button type="button" class="lselect__opt" role="option" data-value="지정일"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>지정일</span></button>
+                      </div>
+                    </div>
+                    <span class="duration-desc__txt">부터</span>
+                    <span class="pbadge duration-badge">30일간</span>
+                    <span class="pbadge duration-until">2026.07.24까지</span>
+                    <span class="duration-desc__txt">수강 가능합니다.</span>
+                  </div>
+                  <div class="field-sm duration-startdate">
+                    <label class="sublabel">지정일 <span class="req">*</span></label>
+                    <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="designated" value="2026.05.30" readonly /></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 쿠폰 (단순 on/off) -->
+              <div class="optrow" data-setting="coupon">
+                <div class="optrow__text">
+                  <span class="optrow__label">쿠폰</span>
+                  <span class="optrow__desc">결제 시 쿠폰 사용을 허용합니다.</span>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true"><span class="switch__thumb"></span></button>
+              </div>
+            </div>
+
+            <!-- 카드 푸터 -->
+            <div class="cond__footer">
+              <button type="button" class="cond__id">ID: <span class="cond__id-val"></span><svg class="ic"><use href="#i-copy"/></svg></button>
+              <button type="button" class="cond__delete">삭제</button>
+            </div>
+          </div>
+
+          <!-- + 판매 조건 -->
+          <button type="button" class="addopt">
+            <svg class="ic"><use href="#i-plus"/></svg>
+            <span>판매 조건</span>
+          </button>
+        </section>
+
+        <!-- ②' 무료 전용 '제한 설정' 섹션 -->
+        <section class="pcard free-setup">
+          <button type="button" class="accordion" aria-expanded="false">
+            <span class="accordion__title">제한 설정</span>
+            <span class="accordion__chevron"><svg class="accordion__icon ic"><use href="#i-chevron"/></svg></span>
+          </button>
+
+          <div class="free-setup__body">
+            <!-- 수량 제한 -->
+            <div class="fset" data-setting="qty">
+              <div class="fset__toggle">
+                <div class="fset__labelwrap">
+                  <span class="fset__label">수량 제한</span>
+                  <span class="fset__hint">판매 수량 제한이 없습니다.</span>
+                  <span class="fset__lock">설정된 판매 수량은 변경할 수 없습니다.</span>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+              </div>
+              <div class="fset__extra">
+                <div class="field-sm">
+                  <label class="sublabel">최대 수량 <span class="req">*</span></label>
+                  <div class="input"><input type="text" class="input__el" placeholder="최대 판매 수량을 입력해 주세요." inputmode="numeric" /></div><p class="field-sm__error">판매 수량을 입력해 주세요.</p>
+                </div>
+                <label class="fcheck">
+                  <span class="checkbox"><svg class="checkbox__tick"><use href="#i-check"/></svg></span>
+                  <span class="fcheck__text">
+                    <span class="fcheck__label">대기자 모집</span>
+                    <span class="fcheck__desc">총 판매수량 소진 후 대기자 신청을 받습니다.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 판매 기간 -->
+            <div class="fset" data-setting="period">
+              <div class="fset__toggle">
+                <div class="fset__labelwrap">
+                  <span class="fset__label">판매 기간</span>
+                  <span class="fset__hint">판매 기간 제한이 없습니다.</span>
+                  <span class="fset__lock">설정된 판매 기간은 변경할 수 없습니다.</span>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+              </div>
+              <div class="fset__extra">
+                <div class="field-sm">
+                  <label class="sublabel">오픈일 <span class="opt">(선택)</span></label>
+                  <div class="dt-row">
+                    <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="open" placeholder="시작일을 지정하지 않으면 판매 시작 즉시 판매됩니다." readonly /><button type="button" class="date-clear" aria-label="지우기" hidden><svg class="ic"><use href="#i-x"/></svg></button></div>
+                    <div class="input input--icon input--disabled tfield-time" data-opentime><svg class="input__ic"><use href="#i-clock"/></svg><input type="text" class="input__el" value="00:00" maxlength="5" inputmode="numeric" aria-label="오픈 시각" /></div>
+                  </div>
+                </div>
+                <div class="field-sm">
+                  <label class="sublabel">마감일 <span class="req">*</span></label>
+                  <div class="dt-row">
+                    <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="due" value="2026.05.30" readonly /></div>
+                    <div class="input input--icon tfield-time"><svg class="input__ic"><use href="#i-clock"/></svg><input type="text" class="input__el" value="23:59" maxlength="5" inputmode="numeric" aria-label="마감 시각" /></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 수강 기간 -->
+            <div class="fset" data-setting="duration">
+              <div class="fset__toggle">
+                <div class="fset__labelwrap">
+                  <span class="fset__label">수강 기간</span>
+                  <span class="fset__hint">수강 기간 제한이 없습니다.</span>
+                  <span class="fset__lock">설정된 수강 기간은 변경할 수 없습니다.</span>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false"><span class="switch__thumb"></span></button>
+              </div>
+              <div class="fset__extra" data-dmode="period" data-startmode="구매일">
+                <div class="preset-row" role="group" aria-label="수강 기간 프리셋">
+                  <button type="button" class="preset is-selected">30일</button>
+                  <button type="button" class="preset">60일</button>
+                  <button type="button" class="preset">90일</button>
+                  <button type="button" class="preset">120일</button>
+                  <button type="button" class="preset">150일</button>
+                  <button type="button" class="preset">무제한</button>
+                  <button type="button" class="preset">직접 입력</button>
+                  <button type="button" class="preset">종료일 지정</button>
+                </div>
+                <div class="field-sm duration-days">
+                  <label class="sublabel">기간 <span class="req">*</span></label>
+                  <div class="input input--suffix"><input type="text" class="input__el duration-days__input" inputmode="numeric" value="7" /><span class="input__affix">일</span></div>
+                  <p class="field-sm__error"></p>
+                </div>
+                <div class="field-sm duration-enddate">
+                  <label class="sublabel">종료일 <span class="req">*</span></label>
+                  <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="duration-end" value="2026.07.24" readonly /></div>
+                </div>
+                <div class="duration-desc">
+                  <div class="lselect duration-from" data-value="구매일">
+                    <button type="button" class="lselect__trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="lselect__value">구매일</span>
+                      <svg class="lselect__icon ic"><use href="#i-chevron"/></svg>
+                    </button>
+                    <div class="lselect__dropdown" role="listbox">
+                      <button type="button" class="lselect__opt is-selected" role="option" data-value="구매일"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>구매일</span></button>
+                      <button type="button" class="lselect__opt" role="option" data-value="지정일"><svg class="lselect__check ic"><use href="#i-check"/></svg><span>지정일</span></button>
+                    </div>
+                  </div>
+                  <span class="duration-desc__txt">부터</span>
+                  <span class="pbadge duration-badge">30일간</span>
+                  <span class="pbadge duration-until">2026.07.24까지</span>
+                  <span class="duration-desc__txt">수강 가능합니다.</span>
+                </div>
+                <div class="field-sm duration-startdate">
+                  <label class="sublabel">지정일 <span class="req">*</span></label>
+                  <div class="input input--icon"><svg class="input__ic"><use href="#i-calendar"/></svg><input type="text" class="input__el" data-d="designated" value="2026.05.30" readonly /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ 추가 구성 섹션 (아코디언 카드, 기본 접힘) -->
+        <div class="pcard moresetup">
+          <button type="button" class="accordion" aria-expanded="false">
+            <span class="accordion__title">추가 구성</span>
+            <span class="accordion__chevron accordion__chevron--lg"><svg class="accordion__icon ic"><use href="#i-chevron"/></svg></span>
+          </button>
+          <div class="moresetup__body">
+            <div class="moresetup__cards"><!-- 추가 구성 카드(mcard) 삽입 위치 --></div>
+            <div class="moresetup__empty">
+              <svg class="ic"><use href="#i-info"/></svg>
+              <span>추가 구성이 없습니다. 아래 버튼을 눌러 추가해 보세요.</span>
+            </div>
+            <button type="button" class="addopt moresetup__add">
+              <svg class="ic"><use href="#i-plus"/></svg><span>추가 구성</span>
+            </button>
+          </div>
+
+          <!-- 추가 구성 카드 템플릿 -->
+          <template class="mcard-template">
+            <div class="mcard" data-open="true" data-vis="public" data-req="optional">
+              <div class="mcard__head">
+                <div class="mcard__head-left">
+                  <span class="mcard__handle" aria-hidden="true"><svg class="ic"><use href="#i-drag"/></svg></span>
+                  <span class="mcard__titlewrap" data-tip="추가 구성"><span class="mcard__title">추가 구성</span></span>
+                </div>
+                <div class="mcard__actions">
+                  <div class="mseg" role="group" aria-label="필수/선택">
+                    <button type="button" class="mseg__btn" data-req="required">필수</button>
+                    <button type="button" class="mseg__btn is-selected" data-req="optional">선택</button>
+                  </div>
+                  <button type="button" class="cond__vis iconbtn--tip mcard__vis" data-tip="비공개로 전환"><svg class="ic"><use href="#i-eye"/></svg><span class="cond__vis-label">공개</span></button>
+                  <button type="button" class="iconbtn iconbtn--tip mcard__copy" data-tip="복사" aria-label="복사"><svg class="ic"><use href="#i-copy"/></svg></button>
+                  <button type="button" class="iconbtn mcard__collapse" aria-label="접기" aria-expanded="true"><svg class="ic"><use href="#i-chevron"/></svg></button>
+                </div>
+              </div>
+              <div class="mcard__summary"></div>
+              <div class="mcard__body">
+                <div class="mcard__namefield field">
+                  <label class="field__label">이름 <span class="req">*</span></label>
+                  <div class="input input--count">
+                    <input type="text" class="input__el mcard__name" placeholder="예시) 추가 상품" maxlength="70" />
+                    <span class="input__count">0/70</span>
+                  </div>
+                  <p class="field__error">이름을 입력해 주세요.</p>
+                </div>
+                <div class="mtable">
+                  <div class="mtable__head">
+                    <span class="mtable__th--handle"></span>
+                    <div class="mtable__scroll mtable__headscroll">
+                      <div class="mtable__cells">
+                        <span class="mtable__th mtable__th--cell">아이템 이름 <span class="req">*</span></span>
+                        <span class="mtable__th mtable__th--cell mtable__th--krw"><span class="mtable__th-label">가격</span> <span class="mhint" data-tip="입력하지 않으면 무료로 표시됩니다."><svg class="ic"><use href="#i-info"/></svg></span></span>
+                        <span class="mtable__th mtable__th--cell mtable__th--usd">USD 가격 <span class="mhint" data-tip="입력하지 않으면 무료로 표시됩니다."><svg class="ic"><use href="#i-info"/></svg></span></span>
+                        <span class="mtable__th mtable__th--cell">수량 <span class="mhint" data-tip="입력하지 않으면 수량 제한 없이 판매됩니다."><svg class="ic"><use href="#i-info"/></svg></span></span>
+                      </div>
+                    </div>
+                    <div class="mtable__headact"></div>
+                  </div>
+                  <div class="mtable__body"><!-- 아이템 행 삽입 --></div>
+                  <button type="button" class="mtable__additem"><svg class="ic"><use href="#i-plus"/></svg><span>추가 구성 아이템</span></button>
+                </div>
+                <div class="mcard__footer">
+                  <button type="button" class="mcard__id">ID: <span class="mcard__id-val"></span><svg class="ic"><use href="#i-copy"/></svg></button>
+                  <button type="button" class="mcard__delete">삭제</button>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- 추가 구성 아이템 행 템플릿 -->
+          <template class="mitem-template">
+            <div class="mitem" data-vis="public">
+              <span class="mitem__handle" aria-hidden="true"><svg class="ic"><use href="#i-drag"/></svg></span>
+              <div class="mtable__scroll mitem__scroll">
+                <div class="mtable__cells">
+                  <div class="mitem__cell mitem__cell--name">
+                    <div class="input input--count"><input type="text" class="input__el mitem__name" placeholder="아이템 이름" maxlength="70" /><span class="input__count">0/70</span></div>
+                    <p class="mitem__err">이름을 입력해 주세요.</p>
+                  </div>
+                  <div class="mitem__cell">
+                    <div class="input input--prefix"><span class="input__affix">₩</span><input type="text" class="input__el mitem__price" placeholder="가격" inputmode="numeric" /></div>
+                  </div>
+                  <div class="mitem__cell mitem__cell--usd">
+                    <div class="input input--prefix"><span class="input__affix">$</span><input type="text" class="input__el mitem__priceusd" placeholder="가격" inputmode="numeric" /></div>
+                  </div>
+                  <div class="mitem__cell">
+                    <div class="input"><input type="text" class="input__el mitem__qty" placeholder="수량" inputmode="numeric" /></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mitem__actions">
+                <button type="button" class="mitem__vis iconbtn" data-vis="public" data-tip="비공개로 전환" aria-label="공개"><svg class="ic"><use href="#i-eye"/></svg></button>
+                <div class="mitem__kebab">
+                  <button type="button" class="mitem__kebabbtn iconbtn" aria-label="더보기"><svg class="ic"><use href="#i-more"/></svg></button>
+                  <div class="mitem__menu" hidden>
+                    <button type="button" class="mitem__mi" data-act="copy">복사</button>
+                    <button type="button" class="mitem__mi mitem__mi--del" data-act="delete">삭제</button>
+                    <button type="button" class="mitem__mi" data-act="idcopy">ID 복사</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+
+      </div>
+
+      <!-- ===== 우측 미리보기 패널 ===== -->
+      <aside class="ppv">
+        <div class="ppv__head">
+          <div class="ppv__caption">
+            <span>판매 설정 미리 보기</span>
+            <span class="ppv__info" aria-label="안내">
+              <svg class="ic"><use href="#i-info"/></svg>
+              <span class="ppv__tip">실제 노출 화면과 다를 수 있습니다.<br/>정확한 확인은 상단 메뉴의 미리보기를 이용하세요.</span>
+            </span>
+          </div>
+          <div class="ppv__product">돈이 되는 '비밀창고', 쿠팡에서 수익내는 상위 1% 비법</div>
+        </div>
+
+        <div class="ppv__scroll">
+          <div class="ppv__offer"><!-- JS renderPaymentPreview 가 채움 --></div>
+          <div class="ppv__more"><!-- JS renderPaymentPreview 가 채움 --></div>
+        </div>
+
+        <div class="ppv__buy">
+          <button type="button" class="cta">수강 신청하기</button>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <script>
+    window.PRODUCT_SHELL = {
+      activeTab: "payment",
+      product: { type: "강의", status: "설정중", title: "돈이 되는 '비밀창고', 쿠팡에서 수익내는 상위 1% 비법" }
+    };
+    // 셸 없이 독립 실행: ProductShell 최소 스텁
+    window.ProductShell = {
+      showToast: function (msg) {
+        var prev = document.querySelector(".lka-toast");
+        if (prev) prev.remove();
+        var t = document.createElement("div");
+        t.className = "lka-toast";
+        t.innerHTML = '<svg class="lka-toast__icon ic ic-18"><use href="#i-circle-check"/></svg><span class="lka-toast__msg">' + msg + '</span>';
+        document.body.appendChild(t);
+        requestAnimationFrame(function () { t.classList.add("lka-toast--in"); });
+        var timer = setTimeout(function () { t.classList.remove("lka-toast--in"); setTimeout(function () { if (t.parentNode) t.remove(); }, 300); }, 2500);
+        t.addEventListener("click", function () { clearTimeout(timer); t.remove(); });
+      },
+      setCompletion: function () {},
+      getProductName: function () {
+        return window.PRODUCT_SHELL.product.title || "";
+      },
+      registerSave: function () {}
+    };
+  </script>
+  <script src="payment.js"></script>
+
+  <!-- datePicker: Flatpickr (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    (function () {
+      if (!window.flatpickr) { console.error('flatpickr 로드 실패'); return; }
+      function addDays(disp, n) {
+        var p = disp.split('.').map(Number);
+        var d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() + n);
+        return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+      }
+      function onPick(input) {
+        var key = input.dataset.d;
+        var fset = input.closest('.fset');
+        if (key === 'open') {
+          var wrap = input.closest('.input');
+          var clear = wrap && wrap.querySelector('.date-clear');
+          if (clear) clear.hidden = !input.value;
+          var ot = fset && fset.querySelector('[data-opentime]');
+          if (ot) ot.classList.toggle('input--disabled', !input.value);
+        }
+        if (key === 'duration-end' && fset) {
+          var ex = fset.querySelector('.fset__extra');
+          var until = ex && ex.querySelector('.duration-until');
+          if (until) until.textContent = (input.value || '') + '까지';
+        }
+      }
+      window.lkInitDates = function (scope) {
+        (scope || document).querySelectorAll('input[data-d]').forEach(function (input) {
+          if (input._flatpickr) return;
+          flatpickr(input, {
+            dateFormat: 'Y.m.d',
+            defaultDate: input.value || null,
+            disableMobile: true,
+            onChange: function (sel, dateStr) { input.value = dateStr; onPick(input); }
+          });
+        });
+      };
+      window.lkInitDates(document);
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.date-clear');
+        if (!btn) return;
+        e.stopPropagation();
+        var wrap = btn.closest('.input');
+        var input = wrap && wrap.querySelector('input[data-d="open"]');
+        if (!input) return;
+        if (input._flatpickr) input._flatpickr.clear();
+        input.value = '';
+        btn.hidden = true;
+        var fset = input.closest('.fset');
+        var ot = fset && fset.querySelector('[data-opentime]');
+        if (ot) ot.classList.add('input--disabled');
+      });
+    })();
+  </script>
+
+  <!-- timepicker: LKA TextField + Combobox 드롭다운 -->
+  <script>
+    (function () {
+      var RE = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+      function normalize(v) {
+        var m = RE.exec(String(v).trim());
+        return m ? String(+m[1]).padStart(2, "0") + ":" + m[2] : null;
+      }
+      var OPTS = [];
+      for (var h = 0; h < 24; h++) for (var mm = 0; mm < 60; mm += 15) {
+        OPTS.push(String(h).padStart(2, "0") + ":" + String(mm).padStart(2, "0"));
+      }
+      var dd = document.createElement("div");
+      dd.className = "tp-dd"; dd.hidden = true;
+      dd.innerHTML = OPTS.map(function (t) { return '<button type="button" class="tp-opt" data-v="' + t + '">' + t + "</button>"; }).join("");
+      document.body.appendChild(dd);
+
+      var active = null;
+      function close() { dd.hidden = true; active = null; }
+      function isTime(el) {
+        return el && el.tagName === "INPUT" && el.classList.contains("input__el") && el.closest && el.closest(".tfield-time");
+      }
+      function open(input) {
+        active = input;
+        var sel = -1;
+        dd.querySelectorAll(".tp-opt").forEach(function (o, i) {
+          var on = o.dataset.v === input.value.trim();
+          o.classList.toggle("is-selected", on);
+          if (on) sel = i;
+        });
+        var r = (input.closest(".input") || input).getBoundingClientRect();
+        dd.hidden = false;
+        dd.style.left = r.left + "px";
+        dd.style.width = r.width + "px";
+        var below = window.innerHeight - r.bottom - 8;
+        var dh = dd.offsetHeight;
+        if (below < dh && r.top - 8 > below) {
+          var up = Math.min(dh, r.top - 12);
+          dd.style.maxHeight = up + "px";
+          dd.style.top = (r.top - 4 - up) + "px";
+        } else {
+          dd.style.maxHeight = Math.min(240, below) + "px";
+          dd.style.top = (r.bottom + 4) + "px";
+        }
+        if (sel >= 0) { var o2 = dd.children[sel]; dd.scrollTop = Math.max(0, o2.offsetTop - dd.clientHeight / 2 + o2.offsetHeight / 2); }
+      }
+      document.addEventListener("focusin", function (e) {
+        if (!isTime(e.target)) return;
+        e.target._prev = e.target.value;
+        open(e.target);
+      });
+      document.addEventListener("click", function (e) {
+        var wrap = e.target.closest && e.target.closest(".tfield-time");
+        if (!wrap) return;
+        var el = wrap.querySelector("input.input__el");
+        if (el && active !== el) { el.focus(); open(el); }
+      });
+      dd.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      dd.addEventListener("click", function (e) {
+        var opt = e.target.closest(".tp-opt");
+        if (!opt || !active) return;
+        active.value = opt.dataset.v;
+        active._prev = active.value;
+        active.dispatchEvent(new Event("input", { bubbles: true }));
+        active.dispatchEvent(new Event("change", { bubbles: true }));
+        close();
+      });
+      document.addEventListener("focusout", function (e) {
+        if (!isTime(e.target)) return;
+        var n = normalize(e.target.value);
+        e.target.value = n != null ? n : (e.target._prev != null ? e.target._prev : "");
+        e.target.dispatchEvent(new Event("input", { bubbles: true }));
+        e.target.dispatchEvent(new Event("change", { bubbles: true }));
+        close();
+      });
+      document.addEventListener("click", function (e) {
+        if (active && !dd.contains(e.target) && !(e.target.closest && e.target.closest(".tfield-time"))) close();
+      });
+      window.addEventListener("scroll", function (e) { if (active && e.target !== dd) close(); }, true);
+      window.addEventListener("resize", function () { if (active) close(); });
+      document.addEventListener("keydown", function (e) {
+        if (!isTime(e.target)) return;
+        if (e.key === "Enter") e.target.blur();
+        else if (e.key === "Escape") { if (e.target._prev != null) e.target.value = e.target._prev; e.target.blur(); }
+      });
+    })();
+  </script>
+  <script src="preset.js"></script>
+</body>
+</html>

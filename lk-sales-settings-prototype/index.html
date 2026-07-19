@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>판매 설정 UX — 개선 전/후 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<script>
+  if (new URLSearchParams(window.location.search).get("view") === "full") {
+    document.documentElement.classList.add("is-prototype-full");
+  }
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Noto Sans KR", sans-serif;
+    display: flex; flex-direction: column;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .portfolio-wrap {
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .prototype-case-wrap {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .portfolio-header {
+    flex: none;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 96px;
+    padding-top: 16px;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  .portfolio-header__inner {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .portfolio-logo {
+    width: 60px;
+    height: 60px;
+    display: block;
+    overflow: hidden;
+  }
+  .portfolio-logo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .portfolio-nav {
+    display: flex;
+    gap: 20px;
+    font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 600;
+    color: #0d0e10;
+  }
+  .portfolio-nav a {
+    display: inline-block;
+    transition: transform 150ms ease;
+  }
+  .portfolio-nav a:first-child:hover,
+  .portfolio-nav a:first-child:focus-visible {
+    transform: rotate(-8deg);
+  }
+  .portfolio-nav a:nth-child(2):hover,
+  .portfolio-nav a:nth-child(2):focus-visible {
+    transform: rotate(8deg);
+  }
+  .portfolio-footer {
+    flex: none;
+    padding: 80px 0;
+    color: #959595;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 400;
+    background: #fff;
+  }
+  .prototype-project-header {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 40px;
+    padding-bottom: 24px;
+    background: #fff;
+  }
+  .prototype-project-title {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #0d0e10;
+  }
+  .prototype-project-date {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: rgba(13, 14, 16, 0.7);
+  }
+  .prototype-info {
+    flex: none;
+    padding-top: 0;
+    padding-bottom: 24px;
+    background: #fff;
+  }
+  .prototype-info__inner {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #fff31b;
+    border-radius: 4px;
+  }
+  .prototype-info__text {
+    flex: 1 1 auto;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: #0d0e10;
+  }
+  .prototype-info__button {
+    flex: 0 0 auto;
+    width: 116px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 2px solid #0d0e10;
+    border-radius: 100px;
+    font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 600;
+    color: #0d0e10;
+    background: transparent;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .prototype-info__button:hover,
+  .prototype-info__button:focus-visible,
+  .prototype-info__button:active {
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+  .prototype-info__button-icon {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+  }
+  .prototype-page {
+    flex: none;
+    position: relative;
+    min-height: max(720px, calc(100svh - 276px));
+    display: flex;
+    flex-direction: column;
+    background: #f4f5f6;
+  }
+  .is-prototype-full body {
+    height: 100svh;
+    overflow: hidden;
+    background: #f4f5f6;
+  }
+  .is-prototype-full .portfolio-header,
+  .is-prototype-full .prototype-project-header,
+  .is-prototype-full .prototype-info,
+  .is-prototype-full .portfolio-footer {
+    display: none;
+  }
+  .is-prototype-full .prototype-page {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+  .ic--fill { stroke: none; fill: currentColor; }   /* Figma 에셋(아웃라인화된 fill 패스)용 */
+
+  /* ── 헤더 (Figma 2523:58381) ── */
+  .bar {
+    flex: none; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 24px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    position: relative; z-index: 10;
+  }
+  .bar__title { font-size: 14px; line-height: 1.6; font-weight: 500; color: #373737; }
+
+  /* ── 가운데 개선 전/후 토글 (세그먼트 + 슬라이딩 필) ── */
+  .toggle {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 4px;
+    background: #ebebeb; border-radius: 8px;
+  }
+  .toggle::before {                             /* 선택 필 — 토글처럼 좌우로 슬라이드 */
+    content: ""; position: absolute;
+    top: 4px; left: 4px; width: 70px; height: 30px;
+    border-radius: 8px; background: #3182f6;
+    transition: transform .2s ease;
+  }
+  .toggle[data-side="after"]::before { transform: translateX(74px); }
+  .toggle__btn {
+    position: relative; z-index: 1;
+    width: 70px; height: 30px;
+    border: none; background: transparent; cursor: pointer;
+    border-radius: 8px;
+    font-family: inherit; font-size: 14px; line-height: 1.6; font-weight: 500;
+    color: #707070; transition: color .2s ease;
+  }
+  .toggle__btn.is-selected { color: #fff; }
+
+  /* ── 우측 컨트롤 (Figma 2523:58471 / 2523:58472) ── */
+  .controls { display: flex; align-items: center; gap: 2px; padding: 0 12px; }
+  .modebtn {
+    display: flex; align-items: center; justify-content: center; gap: 2px;
+    padding: 4px 8px; border: none; border-radius: 8px;
+    background: transparent; cursor: pointer;
+    font-family: inherit; font-size: 12px; line-height: 1.6; font-weight: 500;
+    color: #707070;
+  }
+  .modebtn:hover { background: rgba(49, 130, 246, 0.04); }
+  .modebtn.is-selected { background: rgba(49, 130, 246, 0.12); color: #3182f6; }
+  .refreshbtn {
+    display: flex; align-items: center; justify-content: center;
+    width: 27px; height: 27px;
+    border: none; border-radius: 8px;
+    background: transparent; cursor: pointer;
+    color: #3182f6;
+  }
+  .refreshbtn:hover { background: rgba(49, 130, 246, 0.04); }
+  .refreshbtn:disabled {
+    background: rgba(112, 112, 112, 0.04);
+    color: rgba(112, 112, 112, 0.3);
+    cursor: not-allowed;
+  }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%) translateY(-8px);
+    display: flex; align-items: center; gap: 6px;
+    padding: 9px 14px;
+    background: #fff; border: 1px solid #ebebeb; border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    font-size: 13px; line-height: 1.5; font-weight: 500; color: #373737;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 100;
+  }
+  .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast .ic { color: #3182f6; }
+
+  /* ── 시나리오 스트립 ── */
+  .strip {
+    flex: none; min-height: 40px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 8px 24px;
+    background: #f9fafb; border-top: 1px solid #eceef0; border-bottom: 1px solid #e5e7ea;
+    font-size: 13px; color: #5b6470;
+  }
+  .strip__scenario { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #374151; }
+  .strip__divider { width: 1px; height: 14px; background: #dfe2e6; margin: 0 4px; }
+  .strip__caption { color: #6b7280; }
+  .strip__caption strong { color: #2563eb; font-weight: 700; }
+  .strip__mission { color: #6b7280; }
+
+  /* ── 프로토타입 영역 ── */
+  .frames { flex: 1; min-height: 0; position: relative; }
+  .frames iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .frames iframe[hidden] { display: none; }
+
+  /* ── 좁은 화면 안내 (모바일 / 좁은 iframe 임베드) ──
+     어드민 프로토타입이 데스크톱 폭 기준이라, 뷰포트가 좁으면 비교 뷰 대신 안내만 노출 */
+  .mobile-guard { display: none; }
+  @media (max-width: 899px) {
+    .portfolio-header { height: 88px; }
+    .portfolio-header__inner { height: 72px; }
+    .portfolio-logo { width: 48px; height: 48px; }
+    .portfolio-nav { font-size: 16px; gap: 16px; }
+    .prototype-project-header { padding-top: 28px; padding-bottom: 24px; }
+    .prototype-info { padding-bottom: 24px; }
+    .prototype-info__inner { flex-direction: column; align-items: flex-start; }
+    .prototype-page { min-height: max(640px, calc(100svh - 248px)); }
+    .bar, .strip, .frames, .toast { display: none; }
+    .mobile-guard {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 32px 24px; text-align: center;
+      background: #fff31b;
+    }
+    .mobile-guard__character {
+      color: #111;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.1;
+      white-space: pre;
+    }
+    .mobile-guard__title { font-size: 17px; line-height: 1.5; font-weight: 700; color: #111; }
+    .mobile-guard__desc { max-width: 300px; font-size: 14px; line-height: 1.6; font-weight: 500; color: #111; word-break: keep-all; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portfolio-header">
+  <div class="portfolio-wrap portfolio-header__inner">
+    <a class="portfolio-logo" href="../index.html#about" aria-label="Saebom Lee home">
+      <img src="../assets/logo.png" alt="" aria-hidden="true" />
+    </a>
+    <nav class="portfolio-nav" aria-label="Primary navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<header class="prototype-project-header prototype-case-wrap">
+  <h1 class="prototype-project-title">LK2.0 판매 설정 프로토타입 - 개선 전후 흐름 직접 비교해보기</h1>
+  <time class="prototype-project-date" datetime="">YY.MM.DD</time>
+</header>
+
+<aside class="prototype-info prototype-case-wrap" aria-label="크게 보기 안내">
+  <div class="prototype-info__inner">
+    <p class="prototype-info__text">작게 보여서 답답하다면 새 탭에서 넓게 볼 수 있습니다.</p>
+    <a class="prototype-info__button" href="./index.html?view=full" target="_blank" rel="noreferrer">
+      <span>크게 보기</span>
+      <svg class="prototype-info__button-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 17 17 7m-8 0h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+</aside>
+
+<section class="prototype-page" aria-label="판매 설정 UX 개선 프로토타입">
+<header class="bar">
+  <span class="bar__title">판매 설정 UX 개선</span>
+
+  <div class="toggle" data-side="after" role="tablist" aria-label="개선 전/후 전환">
+    <button type="button" class="toggle__btn" data-value="before" role="tab" aria-selected="false">개선 전</button>
+    <button type="button" class="toggle__btn is-selected" data-value="after" role="tab" aria-selected="true">개선 후</button>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="modebtn is-selected" data-mode="preset">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 8.1 7.31 5 12 5s8.58 3.1 9.94 6.65a1 1 0 0 1 0 .7C20.58 15.9 16.69 19 12 19s-8.58-3.1-9.94-6.65Z"/><circle cx="12" cy="12" r="3"/></svg>
+      예시 보기
+    </button>
+    <button type="button" class="modebtn" data-mode="blank">
+      <svg class="ic ic--fill" viewBox="0 0 14 14"><path d="M9.91667 6.41667V3.5C9.91667 3.34529 9.85516 3.19696 9.74577 3.08757C9.65002 2.99181 9.52445 2.93275 9.39087 2.91951L9.33333 2.91667C9.17862 2.91667 9.03029 2.97817 8.9209 3.08757C8.8115 3.19696 8.75 3.34529 8.75 3.5C8.75 3.82217 8.48883 4.08333 8.16667 4.08333C7.8445 4.08333 7.58333 3.82217 7.58333 3.5C7.58333 3.03587 7.76784 2.59088 8.09603 2.2627C8.42422 1.93451 8.8692 1.75 9.33333 1.75L9.50651 1.75854C9.90705 1.79836 10.2835 1.97558 10.5706 2.2627C10.8988 2.59088 11.0833 3.03587 11.0833 3.5V6.41667C11.0833 6.73883 10.8222 7 10.5 7C10.1778 7 9.91667 6.73883 9.91667 6.41667Z"/><path d="M7.58333 5.83333V2.33333C7.58333 2.17862 7.52183 2.03029 7.41243 1.9209C7.31668 1.82515 7.19112 1.76608 7.05754 1.75285L7 1.75C6.84529 1.75 6.69696 1.8115 6.58757 1.9209C6.47817 2.03029 6.41667 2.17862 6.41667 2.33333V3.5C6.41667 3.82217 6.1555 4.08333 5.83333 4.08333C5.51117 4.08333 5.25 3.82217 5.25 3.5V2.33333C5.25 1.8692 5.43451 1.42422 5.7627 1.09603C6.09088 0.76784 6.53587 0.583333 7 0.583333L7.17318 0.591878C7.57372 0.631696 7.95019 0.808913 8.2373 1.09603C8.56549 1.42422 8.75 1.8692 8.75 2.33333V5.83333C8.75 6.1555 8.48883 6.41667 8.16667 6.41667C7.8445 6.41667 7.58333 6.1555 7.58333 5.83333Z"/><path d="M5.25 6.125V3.5C5.25 3.34529 5.1885 3.19696 5.0791 3.08757C4.98335 2.99181 4.85779 2.93275 4.7242 2.91951L4.66667 2.91667C4.51196 2.91667 4.36363 2.97817 4.25423 3.08757C4.14484 3.19696 4.08333 3.34529 4.08333 3.5V8.16667C4.08333 8.48883 3.82217 8.75 3.5 8.75C3.17783 8.75 2.91667 8.48883 2.91667 8.16667V3.5C2.91667 3.03587 3.10117 2.59088 3.42936 2.2627C3.75755 1.93451 4.20254 1.75 4.66667 1.75L4.83984 1.75854C5.24038 1.79836 5.61686 1.97558 5.90397 2.2627C6.23216 2.59088 6.41667 3.03587 6.41667 3.5V6.125C6.41667 6.44717 6.1555 6.70833 5.83333 6.70833C5.51117 6.70833 5.25 6.44717 5.25 6.125Z"/><path d="M2.23187 6.83708C2.62487 6.82812 3.0077 6.95159 3.31993 7.18514L3.44924 7.29167L3.46918 7.31104L4.49571 8.33756L4.53558 8.382C4.72248 8.61112 4.70928 8.94886 4.49571 9.16243C4.28213 9.37598 3.94438 9.3892 3.71527 9.20231L3.67084 9.16243L2.65798 8.14958C2.54804 8.05239 2.40554 7.99987 2.25865 8.00317C2.10894 8.00659 1.96596 8.06781 1.85988 8.1735C1.75392 8.27918 1.69236 8.42152 1.68842 8.57113C1.68455 8.71808 1.73683 8.8607 1.83368 8.97103L3.91636 11.0543H3.91693C4.67879 11.811 5.52345 12.25 6.99994 12.25H8.16661L8.36941 12.2449C9.37854 12.1947 10.3364 11.7721 11.0542 11.0543C11.7722 10.3363 12.1948 9.37823 12.2448 8.3689L12.2499 8.16667V4.66667C12.2499 4.51196 12.1884 4.36363 12.079 4.25423C11.9696 4.14485 11.8213 4.08333 11.6666 4.08333C11.5119 4.08335 11.3636 4.14485 11.2542 4.25423C11.1448 4.36363 11.0833 4.51197 11.0833 4.66667C11.0833 4.98883 10.8221 5.25 10.4999 5.25C10.1778 5.24997 9.91661 4.98881 9.91661 4.66667C9.91661 4.20255 10.1011 3.75755 10.4293 3.42936C10.7575 3.10119 11.2025 2.91668 11.6666 2.91667C12.1307 2.91667 12.5757 3.10119 12.9039 3.42936C13.2321 3.75755 13.4166 4.20254 13.4166 4.66667V8.16667L13.4103 8.427C13.346 9.72461 12.8021 10.9561 11.8791 11.8792C10.956 12.8022 9.72456 13.346 8.42694 13.4104L8.16661 13.4167H6.99994C5.20984 13.4167 4.07136 12.8519 3.09491 11.882L3.0932 11.8809L0.993429 9.78109C0.98646 9.77412 0.979529 9.76675 0.972922 9.75944C0.671872 9.42602 0.510483 8.98943 0.522319 8.54036C0.534164 8.09129 0.718509 7.66401 1.03672 7.34692C1.35493 7.02988 1.7828 6.84733 2.23187 6.83708Z"/></svg>
+      직접 해보기
+    </button>
+    <button type="button" class="refreshbtn" aria-label="새로고침" title="현재 화면을 처음 상태로 되돌립니다" disabled>
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="strip">
+  <span class="strip__scenario">📋 2주간 30명 한정 판매하는 얼리버드 20% 할인 · 30일 수강권 + PDF 요약본 추가 구성</span>
+  <span class="strip__divider"></span>
+  <span class="strip__caption" data-strip="preset"></span>
+  <span class="strip__mission" data-strip="blank" hidden>왼쪽 시나리오를 직접 만들어보세요. 완성에 필요한 단계 수를 비교해볼 수 있습니다.</span>
+</div>
+
+<main class="frames">
+  <iframe title="개선 전 — 판매 설정 프로토타입" hidden></iframe>
+  <iframe title="개선 후 — 판매 설정 프로토타입"></iframe>
+</main>
+
+<div class="mobile-guard">
+  <pre class="mobile-guard__character" aria-hidden="true">      .n------n_______
+      |  6  6         \
+   .--'               \
+  |"     |             )
+  |-----'    sorry    |*
+  .------+ __  _  __  |
+         |_| |_| |_| |_|</pre>
+  <div class="mobile-guard__title">넓은 화면에서 확인해 주세요.</div>
+  <div class="mobile-guard__desc">실제 어드민 화면에 가깝습니다.<br />데스크톱에서 열어야 버튼과 패널이 제자리를 찾습니다.</div>
+</div>
+
+<div class="toast" role="status" aria-live="polite">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+  새로고침 되었습니다.
+</div>
+</section>
+
+<footer class="portfolio-footer">
+  <div class="portfolio-wrap">© 2026 Saebom Lee.</div>
+</footer>
+
+<script>
+  // 단계 수는 프리셋 스크립트(각 프로토타입 preset.js)가 재현하는 사용자 조작 횟수 실측값.
+  // 세는 기준: 클릭·필드 입력 1회 = 1단계 (스크롤·드롭다운 열기 등 중간 동작 제외)
+  var META = {
+    before: { src: "prototype/sales-settings.html", move: "탭 3곳 이동", steps: 24 },
+    after:  { src: "prototype-v2/index.html",       move: "한 화면",     steps: 16 }
+  };
+  var PRESET_PARAM = "?preset=earlybird";
+
+  var toggleEl = document.querySelector(".toggle");
+  var toggleBtns = document.querySelectorAll(".toggle__btn");
+  var frames = document.querySelectorAll(".frames iframe");   // [before, after]
+  var modeBtns = document.querySelectorAll(".modebtn");
+  var refreshBtn = document.querySelector(".refreshbtn");
+  var toastEl = document.querySelector(".toast");
+  var capPreset = document.querySelector('[data-strip="preset"]');
+  var capBlank = document.querySelector('[data-strip="blank"]');
+
+  var side = "after";      // before | after — 기본 진입: 개선 후
+  var mode = "preset";     // preset(예시 보기) | blank(직접 해보기)
+
+  function srcOf(key) { return META[key].src + (mode === "preset" ? PRESET_PARAM : ""); }
+  function frameOf(key) { return frames[key === "before" ? 0 : 1]; }
+
+  function updateStrip() {
+    capPreset.hidden = mode !== "preset";
+    capBlank.hidden = mode !== "blank";
+    if (mode === "preset") {
+      var m = META[side];
+      capPreset.innerHTML = "같은 판매 전략을 완성하기까지 — <strong>" + m.move + " · " + m.steps + "단계</strong>";
+    }
+  }
+
+  function setSide(next) {
+    side = next;
+    var isAfter = side === "after";
+    toggleEl.dataset.side = side;
+    toggleBtns.forEach(function (b) {
+      var sel = b.dataset.value === side;
+      b.classList.toggle("is-selected", sel);
+      b.setAttribute("aria-selected", String(sel));
+    });
+    frames[0].hidden = isAfter;
+    frames[1].hidden = !isAfter;
+    updateStrip();
+  }
+
+  function setMode(next) {
+    if (mode === next) return;
+    mode = next;
+    modeBtns.forEach(function (b) { b.classList.toggle("is-selected", b.dataset.mode === mode); });
+    refreshBtn.disabled = mode === "preset";   // 예시 보기 선택 중에는 새로고침 사용 불가
+    frames[0].src = srcOf("before");           // 모드 전환 = 양쪽 모두 새 상태로 로드
+    frames[1].src = srcOf("after");
+    updateStrip();
+  }
+
+  var toastTimer = null;
+  function showToast() {
+    toastEl.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2500);
+  }
+
+  toggleBtns.forEach(function (b) { b.addEventListener("click", function () { setSide(b.dataset.value); }); });
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+  refreshBtn.addEventListener("click", function () {
+    var f = frameOf(side);
+    f.src = srcOf(side);   // 현재 보이는 쪽만 다시 로드 = 초기화
+    showToast();
+  });
+
+  frames[0].src = srcOf("before");
+  frames[1].src = srcOf("after");
+  refreshBtn.disabled = mode === "preset";
+  updateStrip();
+</script>
+
+</body>
+</html>

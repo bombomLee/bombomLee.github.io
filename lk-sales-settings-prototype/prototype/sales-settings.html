@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>판매 설정 프로토타입</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+<link rel="stylesheet" href="styles/tokens.css" />
+<link rel="stylesheet" href="sales-settings.css" />
+<link rel="stylesheet" href="price-preview.css" />
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <!--ICONS:START-->
+<symbol id="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></symbol>
+<symbol id="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" /></symbol>
+<symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></symbol>
+<symbol id="trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="grip-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" />
+  <circle cx="9" cy="5" r="1" />
+  <circle cx="9" cy="19" r="1" />
+  <circle cx="15" cy="12" r="1" />
+  <circle cx="15" cy="5" r="1" />
+  <circle cx="15" cy="19" r="1" /></symbol>
+<symbol id="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></symbol>
+<symbol id="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="arrow-left-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4" />
+  <path d="M4 7h16" />
+  <path d="m16 21 4-4-4-4" />
+  <path d="M20 17H4" /></symbol>
+<symbol id="alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol>
+<!--ICONS:END-->
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="content-panel">
+
+    <div class="main-col">
+      <nav class="hub" role="tablist" aria-label="판매 설정 스텝">
+        <button class="hub-tab active" data-step="basic" role="tab" aria-selected="true">기본 설정</button>
+        <button class="hub-tab" data-step="pricing" role="tab" aria-selected="false">가격 및 할인(오퍼)</button>
+        <button class="hub-tab" data-step="option" role="tab" aria-selected="false">옵션</button>
+      </nav>
+
+      <!-- ════ STEP: 기본 설정 ════ -->
+      <section class="step-panel" id="step-basic">
+        <h2 class="step-title">기본 설정</h2>
+
+        <div class="setting-card">
+
+          <div class="setting-section" id="paidTypeSection">
+            <div class="field">
+              <div class="field-label">판매 유형</div>
+              <div class="field-help">판매 전환 이후에는 판매 유형(유료/무료)을 변경할 수 없습니다.</div>
+            </div>
+            <div class="toggle-group" data-toggle-group="paidType">
+              <button class="toggle-btn selected" data-value="paid">유료</button>
+              <button class="toggle-btn" data-value="free">무료</button>
+            </div>
+            <div class="alert alert-info content-switch hidden" id="freeAlert" data-content-for="paidType" data-content-value="free">
+              <svg class="ic alert-icon"><use href="#info" /></svg>
+              <div class="alert-desc">무료 선택 시 정가는 0원으로 자동 설정되며, 화폐 설정·가격 표시 방법·할인 설정은 사용할 수 없습니다.</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="setting-section" id="enrollmentSection">
+            <div class="field">
+              <div class="field-label">수강 기간</div>
+              <div class="field-help">직접 설정 시 전체 상품에 동일한 수강 기간이 적용됩니다. 수강 기간에 따라 가격을 달리한 옵션으로 판매하려면 옵션 설정을 선택하세요.</div>
+            </div>
+            <div class="toggle-group" data-toggle-group="periodMode">
+              <button class="toggle-btn selected" data-value="direct">직접 설정</button>
+              <button class="toggle-btn" data-value="option">옵션 설정</button>
+            </div>
+
+            <!-- 수강 기간 = 직접 설정 -->
+            <div class="content-switch stack" data-content-for="periodMode" data-content-value="direct">
+              <div class="subsection" id="periodDetailSection">
+                <div class="field-label">전체 수강 기간 세부 설정</div>
+                <div class="toggle-group" data-toggle-group="periodType">
+                  <button class="toggle-btn selected" data-value="unlimited">무제한</button>
+                  <button class="toggle-btn" data-value="preset">기간 단위형</button>
+                  <button class="toggle-btn" data-value="range">날짜 구간형</button>
+                </div>
+
+                <div class="content-switch stack" data-content-for="periodType" data-content-value="unlimited">
+                  <div class="field-help">기간 제한 없이 수강합니다.</div>
+                </div>
+
+                <div class="content-switch stack hidden" data-content-for="periodType" data-content-value="preset">
+                  <div class="field-help">구매일로부터 설정한 기간 동안 수강합니다.</div>
+                  <div class="field-block">
+                    <div class="field-label">수강 기간 선택</div>
+                    <div class="select-field" data-select-type="period" tabindex="0"><span>30일</span><svg class="ic"><use href="#chevron-down" /></svg></div>
+                  </div>
+                </div>
+
+                <div class="content-switch stack hidden" data-content-for="periodType" data-content-value="range">
+                  <div class="field-help">지정한 시작일부터 종료일까지 수강합니다.</div>
+                  <div class="field-row">
+                    <div class="field-block">
+                      <div class="field-label">수강 기간 시작일</div>
+                      <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" readonly placeholder="시작일을 선택해 주세요." data-autofill-start /></div>
+                    </div>
+                    <div class="field-block">
+                      <div class="field-label">수강 기간 종료일</div>
+                      <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" readonly placeholder="종료일을 선택해 주세요." /></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection" id="startDateSection">
+                <div class="field-label">수강 시작일</div>
+                <div class="toggle-group" data-toggle-group="startDateMode">
+                  <button class="toggle-btn selected" data-value="purchase">구매일</button>
+                  <button class="toggle-btn" data-value="fixed">날짜 지정</button>
+                </div>
+
+                <div class="content-switch stack" data-content-for="startDateMode" data-content-value="purchase">
+                  <div class="field-help">구매자가 결제한 날부터 수강이 시작됩니다.</div>
+                </div>
+
+                <div class="content-switch stack hidden" data-content-for="startDateMode" data-content-value="fixed">
+                  <div class="field-help">지정한 날짜부터 모든 수강생이 동시에 수강을 시작합니다.</div>
+                  <div class="field-block" style="width: 208px;">
+                    <div class="field-label">시작일</div>
+                    <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" readonly placeholder="시작일을 선택해 주세요." data-autofill-start /></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 수강 기간 = 옵션 설정 -->
+            <div class="content-switch stack hidden" data-content-for="periodMode" data-content-value="option">
+              <div class="alert alert-info">
+                <svg class="ic alert-icon"><use href="#info" /></svg>
+                <div class="alert-desc">구매자가 옵션을 선택할 때 수강 기간이 결정됩니다.<br />수강 기간은 [옵션 설정] 탭의 택1형 옵션 아이템별로 설정할 수 있습니다.</div>
+                <button class="btn-outline-sm" id="goToOptionSettingsBtn">옵션 설정 이동<svg class="ic"><use href="#arrow-up-right" /></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="setting-section" id="operatorApprovalSection">
+            <div class="field">
+              <div class="field-label">운영자 선정 적용</div>
+              <div class="field-help">상품 결제 후 운영자 승인을 통해 참여가 확정됩니다.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="operatorApprovalToggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">OFF</span>
+            </label>
+          </div>
+
+          <!-- 판매 유형 = 유료 일 때만 노출 -->
+          <div class="divider content-switch" data-content-for="paidType" data-content-value="paid"></div>
+
+          <div class="setting-section content-switch" id="currencySection" data-content-for="paidType" data-content-value="paid">
+            <div class="field-label">화폐 설정</div>
+            <label class="checkbox"><input type="checkbox" id="currencyMultiToggle" /><span class="checkbox-box"></span><span class="checkbox-label">두 종류 이상의 화폐로 결제합니다.</span></label>
+            <div class="currency-order-box hidden" id="currencyOrderBox">
+              <div class="field-label">상세페이지 노출 순서</div>
+              <div class="radio-group">
+                <label class="radio"><input type="radio" name="currencyOrder" checked /><span class="radio-dot"></span><span class="radio-label">KRW 가격 먼저 노출</span></label>
+                <label class="radio"><input type="radio" name="currencyOrder" /><span class="radio-dot"></span><span class="radio-label">USD 가격 먼저 노출</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider content-switch" data-content-for="paidType" data-content-value="paid"></div>
+
+          <div class="setting-section content-switch" id="priceDisplaySection" data-content-for="paidType" data-content-value="paid">
+            <div class="field-label">가격 표시 방법</div>
+            <div class="toggle-group" data-toggle-group="priceDisplay">
+              <button class="toggle-btn selected" data-value="full">전체 금액 표시</button>
+              <button class="toggle-btn" data-value="installment">월 할부 금액 표시</button>
+            </div>
+            <div class="content-switch stack hidden" data-content-for="priceDisplay" data-content-value="installment">
+              <div class="field-block">
+                <div class="field-label">할부 개월 수 선택</div>
+                <div class="select-field" data-select-type="installment" tabindex="0"><span>2개월</span><svg class="ic"><use href="#chevron-down" /></svg></div>
+              </div>
+              <div class="alert alert-info">
+                <svg class="ic alert-icon"><use href="#info" /></svg>
+                <div class="alert-desc">상세페이지에 월 할부 금액으로 표시되지만, 실제 결제는 전체 금액으로 청구됩니다.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ════ STEP: 가격 및 할인(오퍼) ════ -->
+      <section class="step-panel hidden" id="step-pricing">
+
+        <div class="accordion" id="qtyLimitAccordion">
+          <div class="accordion-header" data-accordion-toggle>
+            <div class="accordion-header-title">판매 수량 설정</div>
+            <div class="accordion-header-summary">
+              <span class="summary-line"><span class="summary-key">판매 수량</span><span class="summary-val" id="qtyLimitSummaryVal">제한 없음</span></span>
+            </div>
+            <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="field-block">
+              <div class="field-label">판매 수량 제한</div>
+              <div class="field-help">판매 가능한 총 수강 인원을 설정합니다. 수량 제한 시 대기자 모집 기능을 함께 사용할 수 있습니다.</div>
+            </div>
+            <div class="toggle-group" data-toggle-group="qtyLimit">
+              <button class="toggle-btn selected" data-value="unlimited">제한 없음</button>
+              <button class="toggle-btn" data-value="limited">제한 있음</button>
+            </div>
+
+            <div class="content-switch stack hidden" data-content-for="qtyLimit" data-content-value="limited">
+              <label class="radio-option-box selected">
+                <div class="radio">
+                  <input type="radio" name="qtyLimitMode" checked data-radio-group="qtyLimitMode" value="separate" />
+                  <span class="radio-dot"></span>
+                  <span class="radio-content">
+                    <span class="radio-label">분리 설정</span>
+                    <span class="radio-desc">정가와 할인가(오퍼)의 판매 수량을 각각 설정합니다. 전체 판매 수량은 각 수량의 합산으로 표시됩니다.</span>
+                  </span>
+                </div>
+              </label>
+              <label class="radio-option-box">
+                <div class="radio">
+                  <input type="radio" name="qtyLimitMode" data-radio-group="qtyLimitMode" value="unified" />
+                  <span class="radio-dot"></span>
+                  <span class="radio-content">
+                    <span class="radio-label">통합 설정</span>
+                    <span class="radio-desc">정가와 할인가(오퍼)가 하나의 수량을 함께 사용합니다. 정가와 할인가(오퍼) 중 어느 것으로 구매하든 동일한 수량에서 차감됩니다.</span>
+                  </span>
+                </div>
+                <div class="content-switch stack hidden radio-option-detail" data-content-for="qtyLimitMode" data-content-value="unified">
+                  <div class="field-block">
+                    <div class="field-label">전체 판매 수량</div>
+                    <div class="text-field" id="totalQtyField"><input class="text-field-input" id="totalQtyInput" placeholder="전체 판매 수량을 입력해 주세요." inputmode="numeric" data-numeric-only data-required-field /></div>
+                    <div class="field-error hidden" id="totalQtyError">전체 판매 수량을 입력해 주세요.</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-warning hidden" id="periodGapAlert">
+          <svg class="ic alert-icon"><use href="#alert-triangle" /></svg>
+          <div class="alert-desc">설정한 판매 기간 사이에 비어 있는 구간이 있습니다. 해당 구간에는 적용 가능한 가격이 없어 상품을 판매할 수 없으니, 의도한 설정이 맞는지 확인해 주세요.</div>
+        </div>
+
+        <div class="price-section">
+          <h3 class="price-section-title">정가 설정</h3>
+          <div class="accordion" id="baseAccordion">
+            <div class="accordion-header" data-accordion-toggle>
+              <div class="accordion-header-title" id="baseNameDisplay">-</div>
+              <div class="accordion-header-summary">
+                <span class="summary-line">
+                  <span class="summary-key hidden" id="baseSummaryPriceKey">가격</span><span class="summary-val hidden" id="baseSummaryPriceVal"></span>
+                  <span class="summary-key" id="baseSummaryQtyKey">판매 수량</span><span class="summary-val" id="baseSummaryQtyVal">-</span>
+                </span>
+                <span class="summary-line"><span class="summary-key">판매 기간</span><span class="summary-val" id="baseSummaryPeriodVal">-</span></span>
+              </div>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" id="baseNameInput" placeholder="이름을 입력해 주세요." /><span class="text-field-count" id="baseNameCount">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="field-row" id="basePriceRow">
+                <div class="field-block">
+                  <div class="field-label">KRW 가격 (원)</div>
+                  <div class="text-field"><input class="text-field-input" id="baseKrwPriceInput" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+                <div class="field-block hidden" id="baseUsdBlock">
+                  <div class="field-label">USD 가격 ($)</div>
+                  <div class="text-field"><input class="text-field-input" id="baseUsdPriceInput" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+              </div>
+
+              <div class="period-box">
+                <div class="field-label">판매 기간</div>
+                <div class="field-block">
+                  <div class="field-label">시작일</div>
+                  <div class="field-row">
+                    <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" id="baseStartDateInput" readonly placeholder="시작일을 선택해 주세요." data-date-required data-empty-message="시작일을 선택해 주세요." /></div>
+                    <div class="text-field with-icon fixed-w hidden" id="baseStartTimeField"><svg class="ic"><use href="#clock" /></svg><input class="text-field-input" id="baseStartTimeInput" value="00:00" /></div>
+                  </div>
+                  <div class="field-error hidden">시작일을 선택해 주세요.</div>
+                </div>
+                <div class="field-block">
+                  <div class="field-label-row">
+                    <span class="field-label">종료일</span>
+                    <label class="checkbox"><input type="checkbox" id="baseEndUnlimCheckbox" /><span class="checkbox-box"></span><span class="checkbox-label">종료일 없음</span></label>
+                  </div>
+                  <div class="field-row">
+                    <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" id="baseEndDateInput" readonly placeholder="종료일을 선택해 주세요." data-date-required data-empty-message="종료일을 선택해 주세요." /></div>
+                    <div class="text-field with-icon fixed-w hidden" id="baseEndTimeField"><svg class="ic"><use href="#clock" /></svg><input class="text-field-input" id="baseEndTimeInput" value="23:59" /></div>
+                  </div>
+                  <div class="field-error hidden">종료일을 선택해 주세요.</div>
+                </div>
+                <label class="switch" id="baseTimeToggleSwitch"><input type="checkbox" id="baseTimeToggleCheckbox" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">시간 설정 OFF</span></label>
+              </div>
+
+              <div class="field-block" id="baseQtyBlock">
+                <div class="field-label-row">
+                  <span class="field-label">판매 수량</span>
+                  <label class="checkbox"><input type="checkbox" id="baseQtyUnlimCheckbox" /><span class="checkbox-box"></span><span class="checkbox-label">판매 수량 무제한</span></label>
+                </div>
+                <div class="text-field"><input class="text-field-input" id="baseQtyInput" inputmode="numeric" data-numeric-only placeholder="판매 수량을 입력해 주세요." /></div>
+                <div class="field-error hidden">판매 수량을 입력해 주세요.</div>
+              </div>
+
+              <div class="bordered-toggle-field" id="baseWaitlistRow">
+                <div class="field-block">
+                  <div class="field-label">대기자 모집</div>
+                  <div class="field-help">판매 수량이 모두 소진되면 대기자 신청을 받습니다.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="baseWaitlistToggle" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">OFF</span></label>
+              </div>
+
+              <div class="alert alert-default">
+                <svg class="ic alert-icon"><use href="#info" /></svg>
+                <div class="alert-desc">정가에는 모든 쿠폰을 적용할 수 있습니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-section">
+          <div class="offer-section-header">
+            <div class="offer-section-title-group">
+              <h3 class="offer-section-title">오퍼 설정</h3>
+              <span class="badge badge-info-subtle" id="offerCounterBadge">공개 0/3</span>
+            </div>
+            <button class="btn-add-primary" id="addOfferBtn"><svg class="ic"><use href="#plus" /></svg>오퍼 추가</button>
+          </div>
+
+          <div class="alert alert-default">
+            <svg class="ic alert-icon"><use href="#info" /></svg>
+            <div class="alert-desc">정가와 공개 오퍼에 적용 가능한 쿠폰은 [쿠폰 관리] 페이지에서 확인할 수 있습니다.<br />판매 기간 내에 사용 기간이 있는 쿠폰만 적용 가능합니다.</div>
+            <button class="btn-outline-sm">쿠폰 관리<svg class="ic"><use href="#arrow-up-right" /></svg></button>
+          </div>
+
+          <div class="toast toast-info hidden" id="offerAutoPrivateAlert">
+            <svg class="ic toast-icon"><use href="#info" /></svg>
+            <div class="toast-message">공개 오퍼가 3개에 도달하여 비공개로 추가되었습니다.</div>
+          </div>
+          <div class="toast toast-warning hidden" id="offerPublicLimitAlert">
+            <svg class="ic toast-icon"><use href="#alert-triangle" /></svg>
+            <div class="toast-message">공개 가능한 오퍼는 최대 3개입니다. 기존 오퍼를 비공개로 전환 후 시도해 주세요.</div>
+          </div>
+          <div class="empty-box" id="offerEmptyBox">오퍼가 없습니다. 오퍼를 추가해 주세요.</div>
+          <div id="offerList"></div>
+        </div>
+
+        <!-- 오퍼 추가 시 복제해 쓸 템플릿 -->
+        <template id="offerCardTemplate">
+          <div class="accordion offer-accordion">
+            <div class="accordion-header offer-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="offer-header-title">-</div>
+              <div class="accordion-header-summary offer-header-summary">
+                <span class="summary-line">
+                  <span class="summary-key">가격</span><span class="summary-val offer-summary-price">-</span>
+                  <span class="summary-key offer-summary-qty-key">판매 수량</span><span class="summary-val offer-summary-qty">무제한</span>
+                </span>
+                <span class="summary-line"><span class="summary-key">판매 기간</span><span class="summary-val offer-summary-period">-</span></span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" class="offer-visibility-toggle" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="오퍼 삭제" data-tooltip="삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input offer-name-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count offer-name-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+              <div class="field-row">
+                <div class="field-block">
+                  <div class="field-label">KRW 할인 가격 (원)</div>
+                  <div class="text-field"><input class="text-field-input offer-krw-price" inputmode="numeric" data-numeric-only placeholder="할인 가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">할인 가격을 입력해 주세요.</div>
+                </div>
+                <svg class="ic swap-icon"><use href="#arrow-left-right" /></svg>
+                <div class="field-block">
+                  <div class="field-label">KRW 할인율 (%)</div>
+                  <div class="text-field"><input class="text-field-input offer-krw-rate" inputmode="numeric" data-numeric-only placeholder="할인율을 입력해 주세요." /></div>
+                  <div class="field-error hidden">할인율을 입력해 주세요.</div>
+                </div>
+              </div>
+              <div class="price-hint offer-krw-hint">정가를 먼저 설정해 주세요.</div>
+              <div class="field-row offer-usd-part hidden">
+                <div class="field-block">
+                  <div class="field-label">USD 할인 가격 ($)</div>
+                  <div class="text-field"><input class="text-field-input offer-usd-price" inputmode="numeric" data-numeric-only placeholder="할인 가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">할인 가격을 입력해 주세요.</div>
+                </div>
+                <svg class="ic swap-icon"><use href="#arrow-left-right" /></svg>
+                <div class="field-block">
+                  <div class="field-label-row">
+                    <span class="field-label">USD 할인율 (%)</span>
+                    <label class="checkbox"><input type="checkbox" class="offer-usd-follow" /><span class="checkbox-box"></span><span class="checkbox-label">KRW 할인율 적용</span></label>
+                  </div>
+                  <div class="text-field"><input class="text-field-input offer-usd-rate" inputmode="numeric" data-numeric-only placeholder="할인율을 입력해 주세요." /></div>
+                  <div class="field-error hidden">할인율을 입력해 주세요.</div>
+                </div>
+              </div>
+              <div class="price-hint offer-usd-hint offer-usd-part hidden">정가를 먼저 설정해 주세요.</div>
+              <div class="period-box">
+                <div class="field-label">판매 기간</div>
+                <div class="field-block">
+                  <div class="field-label">시작일</div>
+                  <div class="field-row">
+                    <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input offer-start-date" readonly placeholder="시작일을 선택해 주세요." data-date-required data-empty-message="시작일을 선택해 주세요." /></div>
+                    <div class="text-field with-icon fixed-w hidden offer-start-time-field"><svg class="ic"><use href="#clock" /></svg><input class="text-field-input offer-start-time" value="00:00" /></div>
+                  </div>
+                  <div class="field-error hidden">시작일을 선택해 주세요.</div>
+                </div>
+                <div class="field-block">
+                  <div class="field-label-row">
+                    <span class="field-label">종료일</span>
+                    <label class="checkbox"><input type="checkbox" class="offer-end-unlim" /><span class="checkbox-box"></span><span class="checkbox-label">종료일 없음</span></label>
+                  </div>
+                  <div class="field-row">
+                    <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input offer-end-date" readonly placeholder="종료일을 선택해 주세요." data-date-required data-empty-message="종료일을 선택해 주세요." /></div>
+                    <div class="text-field with-icon fixed-w hidden offer-end-time-field"><svg class="ic"><use href="#clock" /></svg><input class="text-field-input offer-end-time" value="23:59" /></div>
+                  </div>
+                  <div class="field-error hidden">종료일을 선택해 주세요.</div>
+                </div>
+                <label class="switch offer-time-switch"><input type="checkbox" class="offer-time-toggle" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">시간 설정 OFF</span></label>
+              </div>
+              <div class="field-block offer-qty-block">
+                <div class="field-label-row">
+                  <span class="field-label">판매 수량</span>
+                  <label class="checkbox offer-qty-unlim-label" data-tooltip="정가 판매 수량이 무제한일 때만 설정할 수 있습니다."><input type="checkbox" class="offer-qty-unlim" /><span class="checkbox-box"></span><span class="checkbox-label">판매 수량 무제한</span></label>
+                </div>
+                <div class="text-field"><input class="text-field-input offer-qty-input" inputmode="numeric" data-numeric-only placeholder="판매 수량을 입력해 주세요." /></div>
+                <div class="field-error hidden">판매 수량을 입력해 주세요.</div>
+              </div>
+              <div class="bordered-toggle-field offer-coupon-row">
+                <div class="field-block">
+                  <div class="field-label">쿠폰 중복 사용</div>
+                  <div class="field-help">이 할인가에 쿠폰을 추가로 적용할 수 있습니다.</div>
+                </div>
+                <label class="switch"><input type="checkbox" class="offer-coupon-toggle" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">OFF</span></label>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ════ STEP: 옵션 ════ -->
+      <section class="step-panel hidden" id="step-option">
+
+        <div class="option-tabs" role="tablist">
+          <button class="option-tab active" data-option-tab="choice" role="tab" aria-selected="true">
+            택1형 옵션
+            <span class="badge badge-info-subtle" id="choiceCounterBadge">공개 0/3</span>
+          </button>
+          <button class="option-tab" data-option-tab="addon" role="tab" aria-selected="false">
+            추가 구매형 옵션
+            <span class="badge badge-info-subtle" id="addonCounterBadge">공개 0/1</span>
+          </button>
+        </div>
+
+        <!-- ── 택1형 옵션 ── -->
+        <div class="option-tab-content active" data-option-tab-content="choice">
+          <div class="option-add-row">
+            <!-- 수강 기간 = 직접 설정: 자유 입력형 버튼만 -->
+            <button class="btn-add-primary" id="addFreeChoiceBtn"><svg class="ic"><use href="#plus" /></svg>자유 입력형 옵션 추가</button>
+            <!-- 수강 기간 = 옵션 설정: 단일 "옵션 추가" 버튼 + 유형 선택 드롭다운 (기간형 옵션이 이미 있으면 자유 입력형 즉시 추가로 전환) -->
+            <div class="option-add-menu-wrap hidden" id="optionAddMenuWrap">
+              <button class="btn-add-primary" id="optionAddMenuBtn"><svg class="ic"><use href="#plus" /></svg><span id="optionAddMenuBtnLabel">옵션 추가</span></button>
+              <div class="option-add-menu hidden" id="optionAddMenu">
+                <button type="button" data-add-choice-type="preset">기간 단위형 옵션 추가</button>
+                <button type="button" data-add-choice-type="range">날짜 구간형 옵션 추가</button>
+                <button type="button" data-add-choice-type="free">자유 입력형 옵션 추가</button>
+              </div>
+            </div>
+          </div>
+          <div class="alert alert-info" id="choiceFreeOnlyAlert">
+            <svg class="ic alert-icon"><use href="#info" /></svg>
+            <div class="alert-desc">[기본 설정]에서 수강 기간을 직접 지정했기 때문에 자유 입력형 옵션만 추가할 수 있습니다.</div>
+          </div>
+          <div class="alert alert-info hidden" id="choiceOptionModeAlert">
+            <svg class="ic alert-icon"><use href="#info" /></svg>
+            <div class="alert-desc">[기본 설정]에서 수강 기간을 옵션으로 지정했습니다. 상품 판매를 위해 '기간 단위형' 또는 '날짜 구간형' 옵션을 반드시 추가해야 합니다.</div>
+          </div>
+          <div class="empty-box" id="choiceEmptyBox">택1형 옵션이 없습니다. 옵션을 추가해 주세요.</div>
+          <div id="choiceList"></div>
+        </div>
+
+        <!-- 자유 입력형 옵션(택1형 그룹) 추가 시 복제해 쓸 템플릿 (Flow 단계에서 JS로 연결 예정) -->
+        <template id="freeChoiceTemplate">
+          <div class="accordion option-group-accordion" data-choice-type="free">
+            <div class="accordion-header option-group-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="option-group-title-row">
+                <span class="badge badge-purple-subtle">자유 입력형</span>
+                <span class="option-group-title">-</span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="option-item-section">
+                <div class="option-item-section-label">
+                  <span class="field-label">옵션 아이템</span>
+                  <span class="badge badge-info-subtle">공개 1/30</span>
+                </div>
+                <div class="option-item-list"></div>
+                <button class="btn-add-outline-full" data-add-item="free"><svg class="ic"><use href="#plus" /></svg>옵션 아이템 추가</button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 옵션 아이템(자유 입력형) 추가 시 복제해 쓸 템플릿 -->
+        <template id="freeChoiceItemTemplate">
+          <div class="accordion offer-accordion option-item-accordion">
+            <div class="accordion-header offer-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="offer-header-title">-</div>
+              <div class="accordion-header-summary offer-header-summary">
+                <span class="summary-line"><span class="summary-key">추가 금액</span><span class="summary-val item-summary-price">-</span><span class="summary-key">판매 수량</span><span class="summary-val item-summary-qty">-</span></span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 아이템 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <label class="switch"><input type="checkbox" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">기본 선택 항목 OFF</span></label>
+
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 아이템 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-block">
+                  <div class="field-label">KRW 추가 가격 (원)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+                <div class="field-block option-usd-part">
+                  <div class="field-label">USD 추가 가격 ($)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row">
+                  <span class="field-label">옵션 아이템 수량</span>
+                  <label class="checkbox"><input type="checkbox" /><span class="checkbox-box"></span><span class="checkbox-label">수량 무제한</span></label>
+                </div>
+                <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="판매 수량을 입력해 주세요." /></div>
+                <div class="field-error hidden">판매 수량을 입력해 주세요.</div>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 기간 단위형 옵션(택1형 그룹) 템플릿 -->
+        <template id="presetChoiceTemplate">
+          <div class="accordion option-group-accordion" data-choice-type="preset">
+            <div class="accordion-header option-group-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="option-group-title-row">
+                <span class="badge badge-pink-subtle">기간 단위형</span>
+                <span class="option-group-title">-</span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="alert alert-info">
+                <svg class="ic alert-icon"><use href="#info" /></svg>
+                <div class="alert-desc">수강 기간 옵션은 '기간 단위형'과 '날짜 구간형' 중 하나만 선택할 수 있습니다. 변경하려면 기존 옵션을 삭제 후 다시 추가해 주세요.</div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">수강 시작일</span><span class="field-help">모든 옵션 아이템에 적용됩니다.</span></div>
+                <div class="toggle-group" data-toggle-group="presetStartDate">
+                  <button class="toggle-btn selected" data-value="purchase">구매일</button>
+                  <button class="toggle-btn" data-value="fixed">날짜 지정</button>
+                </div>
+                <div class="field-help content-switch" data-content-for="presetStartDate" data-content-value="purchase">구매자가 결제한 날부터 수강이 시작됩니다.</div>
+                <div class="content-switch stack hidden" data-content-for="presetStartDate" data-content-value="fixed">
+                  <div class="field-help">지정한 날짜부터 모든 수강생이 동시에 수강을 시작합니다.</div>
+                  <div class="field-block">
+                    <div class="field-label">시작일</div>
+                    <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" readonly placeholder="시작일을 선택해 주세요." data-autofill-start /></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="option-item-section">
+                <div class="option-item-section-label">
+                  <span class="field-label">옵션 아이템</span>
+                  <span class="badge badge-info-subtle">공개 1/30</span>
+                </div>
+                <div class="option-item-list"></div>
+                <button class="btn-add-outline-full" data-add-item="preset"><svg class="ic"><use href="#plus" /></svg>옵션 아이템 추가</button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 기간 단위형 옵션 아이템 템플릿 -->
+        <template id="presetChoiceItemTemplate">
+          <div class="accordion offer-accordion option-item-accordion">
+            <div class="accordion-header offer-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="offer-header-title">-</div>
+              <div class="accordion-header-summary offer-header-summary">
+                <span class="summary-line"><span class="summary-key">추가 금액</span><span class="summary-val item-summary-price">-</span><span class="summary-key">판매 수량</span><span class="summary-val item-summary-qty">-</span></span>
+                <span class="summary-line"><span class="summary-key">수강 기간</span><span class="summary-val item-summary-period">30일</span></span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 아이템 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <label class="switch"><input type="checkbox" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">기본 선택 항목 OFF</span></label>
+
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 아이템 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">수강 기간 선택</div>
+                <div class="select-field" data-select-type="period" tabindex="0"><span>30일</span><svg class="ic"><use href="#chevron-down" /></svg></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-block">
+                  <div class="field-label">KRW 추가 가격 (원)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+                <div class="field-block option-usd-part">
+                  <div class="field-label">USD 추가 가격 ($)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row">
+                  <span class="field-label">옵션 아이템 수량</span>
+                  <label class="checkbox"><input type="checkbox" /><span class="checkbox-box"></span><span class="checkbox-label">수량 무제한</span></label>
+                </div>
+                <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="판매 수량을 입력해 주세요." /></div>
+                <div class="field-error hidden">판매 수량을 입력해 주세요.</div>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 날짜 구간형 옵션(택1형 그룹) 템플릿 -->
+        <template id="rangeChoiceTemplate">
+          <div class="accordion option-group-accordion" data-choice-type="range">
+            <div class="accordion-header option-group-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="option-group-title-row">
+                <span class="badge badge-teal-subtle">날짜 구간형</span>
+                <span class="option-group-title">-</span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="alert alert-info">
+                <svg class="ic alert-icon"><use href="#info" /></svg>
+                <div class="alert-desc">수강 기간 옵션은 '기간 단위형'과 '날짜 구간형' 중 하나만 선택할 수 있습니다. 변경하려면 기존 옵션을 삭제 후 다시 추가해 주세요.</div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="option-item-section">
+                <div class="option-item-section-label">
+                  <span class="field-label">옵션 아이템</span>
+                  <span class="badge badge-info-subtle">공개 1/30</span>
+                </div>
+                <div class="option-item-list"></div>
+                <button class="btn-add-outline-full" data-add-item="range"><svg class="ic"><use href="#plus" /></svg>옵션 아이템 추가</button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 날짜 구간형 옵션 아이템 템플릿 -->
+        <template id="rangeChoiceItemTemplate">
+          <div class="accordion offer-accordion option-item-accordion">
+            <div class="accordion-header offer-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="offer-header-title">-</div>
+              <div class="accordion-header-summary offer-header-summary">
+                <span class="summary-line"><span class="summary-key">추가 금액</span><span class="summary-val item-summary-price">-</span><span class="summary-key">판매 수량</span><span class="summary-val item-summary-qty">-</span></span>
+                <span class="summary-line"><span class="summary-key">수강 기간</span><span class="summary-val item-summary-period">-</span></span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 아이템 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <label class="switch"><input type="checkbox" /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">기본 선택 항목 OFF</span></label>
+
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 아이템 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-block">
+                  <div class="field-label">수강 기간 시작일</div>
+                  <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" readonly placeholder="시작일을 선택해 주세요." data-autofill-start data-date-required data-empty-message="시작일을 선택해 주세요." /></div>
+                  <div class="field-error hidden">시작일을 선택해 주세요.</div>
+                </div>
+                <div class="field-block">
+                  <div class="field-label">수강 기간 종료일</div>
+                  <div class="text-field with-icon"><svg class="ic"><use href="#calendar" /></svg><input class="text-field-input date-input" readonly placeholder="종료일을 선택해 주세요." data-date-required data-empty-message="종료일을 선택해 주세요." /></div>
+                  <div class="field-error hidden">종료일을 선택해 주세요.</div>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-block">
+                  <div class="field-label">KRW 추가 가격 (원)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+                <div class="field-block option-usd-part">
+                  <div class="field-label">USD 추가 가격 ($)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row">
+                  <span class="field-label">옵션 아이템 수량</span>
+                  <label class="checkbox"><input type="checkbox" /><span class="checkbox-box"></span><span class="checkbox-label">수량 무제한</span></label>
+                </div>
+                <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="판매 수량을 입력해 주세요." /></div>
+                <div class="field-error hidden">판매 수량을 입력해 주세요.</div>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- ── 추가 구매형 옵션 ── -->
+        <div class="option-tab-content hidden" data-option-tab-content="addon">
+          <div class="option-add-row">
+            <button class="btn-add-primary" id="addAddonBtn"><svg class="ic"><use href="#plus" /></svg>옵션 추가</button>
+          </div>
+          <div class="empty-box" id="addonEmptyBox">추가 구매형 옵션이 없습니다. 옵션을 추가해 주세요.</div>
+          <div id="addonList"></div>
+        </div>
+
+        <!-- 추가 구매형 옵션(그룹) 템플릿 -->
+        <template id="addonTemplate">
+          <div class="accordion option-group-accordion">
+            <div class="accordion-header option-group-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="option-group-title-row">
+                <span class="option-group-title">-</span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="option-item-section">
+                <div class="option-item-section-label">
+                  <span class="field-label">옵션 아이템</span>
+                  <span class="badge badge-info-subtle">공개 1/30</span>
+                </div>
+                <div class="option-item-list"></div>
+                <button class="btn-add-outline-full" data-add-item="addon"><svg class="ic"><use href="#plus" /></svg>옵션 아이템 추가</button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 추가 구매형 옵션 아이템 템플릿 -->
+        <template id="addonItemTemplate">
+          <div class="accordion offer-accordion option-item-accordion">
+            <div class="accordion-header offer-header" data-accordion-toggle>
+              <svg class="ic offer-drag-handle"><use href="#grip-vertical" /></svg>
+              <div class="offer-header-title">-</div>
+              <div class="accordion-header-summary offer-header-summary">
+                <span class="summary-line"><span class="summary-key">추가 금액</span><span class="summary-val item-summary-price">-</span></span>
+              </div>
+              <div class="offer-header-right">
+                <label class="switch"><input type="checkbox" checked /><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-label">공개</span></label>
+                <span class="offer-header-meta">판매 전환 내역 없음</span>
+              </div>
+              <button class="offer-delete-btn" aria-label="옵션 아이템 삭제"><svg class="ic"><use href="#trash-2" /></svg></button>
+              <svg class="ic chevron open"><use href="#chevron-up" /></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="field-block">
+                <div class="field-label-row"><span class="field-label">옵션 아이템 이름</span><span class="field-help">가격 패널에 노출됩니다.</span></div>
+                <div class="text-field"><input class="text-field-input" placeholder="이름을 입력해 주세요." /><span class="text-field-count">0/70</span></div>
+                <div class="field-error hidden">이름을 입력해 주세요.</div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-block">
+                  <div class="field-label">KRW 추가 가격 (원)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+                <div class="field-block option-usd-part">
+                  <div class="field-label">USD 추가 가격 ($)</div>
+                  <div class="text-field"><input class="text-field-input" inputmode="numeric" data-numeric-only placeholder="가격을 입력해 주세요." /></div>
+                  <div class="field-error hidden">가격을 입력해 주세요.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-tabs">
+          <button class="sidebar-tab active" data-tab="preview">가격 패널 미리 보기</button>
+          <button class="sidebar-tab" data-tab="summary">판매 설정 요약</button>
+        </div>
+        <div class="sidebar-body">
+          <div class="sidebar-tab-content active" data-tab-content="preview">
+            <!-- 가격 패널 미리 보기 — price-preview.js 가 렌더 (Figma 2510:58058) -->
+            <div class="pp-scroll" id="pricePreviewRoot"></div>
+          </div>
+          <div class="sidebar-tab-content" data-tab-content="summary">
+            <!-- 판매 요약: 높이와 무관하게 항상 고정 노출 -->
+            <div class="summary-fixed">
+              <div class="summary-title">판매 요약</div>
+              <div class="summary-rows">
+                <div class="summary-row"><span class="summary-label">판매 유형</span><span class="summary-value" id="sumPaidType">-</span></div>
+                <div class="summary-row"><span class="summary-label">수강 기간</span><span class="summary-value" id="sumPeriod">-</span></div>
+                <div class="summary-row"><span class="summary-label">판매 수량 제한</span><span class="summary-value" id="sumQtyLimit">-</span></div>
+                <div class="summary-row"><span class="summary-label">운영자 선정</span><span class="summary-value" id="sumOperator">-</span></div>
+                <div class="summary-row"><span class="summary-label">대기자 모집</span><span class="summary-value" id="sumWaitlist">-</span></div>
+                <div class="summary-row"><span class="summary-label">판매 기간</span><span class="summary-value" id="sumSalePeriod">-</span></div>
+              </div>
+            </div>
+            <!-- 가격 목록/옵션 목록: 패널이 560px에 도달하면 이 영역에만 내부 스크롤 -->
+            <div class="summary-scroll" id="summaryScroll">
+              <div class="summary-section hidden" id="summaryPriceSection">
+                <div class="summary-section-title">가격 목록</div>
+                <div class="summary-row hidden" id="summaryTotalQtyRow"><span class="summary-label">전체 판매 수량</span><span class="summary-value" id="summaryTotalQty">-</span></div>
+                <div class="summary-card-list" id="summaryPriceList"></div>
+              </div>
+              <div class="summary-section hidden" id="summaryChoiceSection">
+                <div class="summary-section-title">택 1형 옵션</div>
+                <div class="summary-card-list" id="summaryChoiceList"></div>
+              </div>
+              <div class="summary-section hidden" id="summaryAddonSection">
+                <div class="summary-section-title">추가 구매 옵션</div>
+                <div class="summary-card-list" id="summaryAddonList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- 안내 다이얼로그: 정가+모든 오퍼 판매 수량 무제한 -->
+<div class="dialog-overlay hidden" id="allUnlimDialog">
+  <div class="dialog">
+    <p class="dialog-message">정가와 모든 오퍼의 판매 수량이 무제한으로, '제한 없음'과 동일한 효과입니다.</p>
+    <div class="dialog-actions"><button type="button" class="dialog-btn-primary" id="allUnlimConfirmBtn">확인</button></div>
+  </div>
+</div>
+
+<!-- 기본 선택 항목 변경 확인 다이얼로그 (택1형 아이템) -->
+<div class="dialog-overlay hidden" id="defaultItemChangeDialog">
+  <div class="dialog">
+    <p class="dialog-message">기본 선택 항목은 1개만 지정 가능합니다. 기존 설정을 해제하고 이 옵션 아이템을 기본 선택 항목으로 변경하시겠습니까?</p>
+    <div class="dialog-actions">
+      <button type="button" class="dialog-btn-outline" id="defaultItemChangeCancelBtn">취소</button>
+      <button type="button" class="dialog-btn-primary" id="defaultItemChangeConfirmBtn">변경</button>
+    </div>
+  </div>
+</div>
+
+<!-- 기본 선택 항목 해제 불가 안내 다이얼로그 (택1형 아이템) -->
+<div class="dialog-overlay hidden" id="defaultItemLockedDialog">
+  <div class="dialog">
+    <p class="dialog-message">기본 선택 항목은 반드시 1개가 지정되어야 하므로, 현재 항목을 해제할 수 없습니다.</p>
+    <div class="dialog-actions"><button type="button" class="dialog-btn-primary" id="defaultItemLockedConfirmBtn">확인</button></div>
+  </div>
+</div>
+
+<!-- 옵션 토스트 (문구는 JS가 상황에 맞게 채움) -->
+<div class="toast toast-info hidden" id="optionAutoPrivateToast">
+  <svg class="ic toast-icon"><use href="#info" /></svg>
+  <div class="toast-message"></div>
+</div>
+<div class="toast toast-warning hidden" id="optionPublicLimitToast">
+  <svg class="ic toast-icon"><use href="#alert-triangle" /></svg>
+  <div class="toast-message"></div>
+</div>
+
+<!-- 삭제 확인 다이얼로그 (오퍼/옵션 공용) -->
+<div class="dialog-overlay hidden" id="deleteConfirmDialog">
+  <div class="dialog">
+    <p class="dialog-title">삭제하시겠습니까?</p>
+    <p class="dialog-message">작성 중인 내용이 모두 삭제됩니다.</p>
+    <div class="dialog-actions">
+      <button type="button" class="dialog-btn-outline" id="deleteCancelBtn">취소</button>
+      <button type="button" class="dialog-btn-danger" id="deleteConfirmBtn">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- 날짜 선택 캘린더 팝오버 (모든 날짜 필드가 공유) -->
+<div class="date-picker hidden" id="datePicker">
+  <div class="date-picker-header">
+    <button type="button" class="date-picker-nav" data-nav="prev" aria-label="이전 달"><svg class="ic"><use href="#chevron-left" /></svg></button>
+    <div class="date-picker-title" id="datePickerTitle"></div>
+    <button type="button" class="date-picker-nav" data-nav="next" aria-label="다음 달"><svg class="ic"><use href="#chevron-right" /></svg></button>
+  </div>
+  <div class="date-picker-weekdays">
+    <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+  </div>
+  <div class="date-picker-grid" id="datePickerGrid"></div>
+  <div class="date-picker-footer">
+    <button type="button" class="date-picker-btn date-picker-cancel" id="datePickerCancel">닫기</button>
+    <button type="button" class="date-picker-btn date-picker-apply" id="datePickerApply" disabled>적용</button>
+  </div>
+</div>
+
+<!-- 드롭다운 선택 팝오버 (모든 select-field가 공유) -->
+<div class="select-dropdown hidden" id="selectDropdown">
+  <div class="select-dropdown-list" id="selectDropdownList"></div>
+</div>
+
+<script src="sales-settings.js"></script>
+<script src="price-preview.js"></script>
+<script src="preset.js"></script>
+</body>
+</html>

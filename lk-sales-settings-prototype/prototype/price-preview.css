@@ -1,0 +1,112 @@
+/* ===== 가격 패널 미리 보기 (사이드바 탭) =====
+   Figma: ver.1 가격 패널 미리보기 — node 2510:58058(설정 상태) / 2510:61993(미설정 상태)
+   색·타이포는 Figma raw 값 우선(#242424 / #787878 / #e4e4e4 / #f9f9f9 / #bc0b28 / #0052fe) */
+
+.pp-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 미리보기 탭 활성 시: 사이드바 최대 높이(560px) 해제 — 내부 스크롤 없이 전부 나열, CTA는 흐름상 마지막.
+   sticky도 함께 해제 — 뷰포트보다 긴 패널이 상단에 고정되면 하단 CTA가 가려지므로 페이지 스크롤을 따라 흐르게 한다 */
+.sidebar-card:has(.sidebar-tab[data-tab="preview"].active) {
+  max-height: none;
+  position: static;
+}
+.sidebar-card:has(.sidebar-tab[data-tab="preview"].active) .pp-scroll {
+  flex: none;
+  overflow: visible;
+}
+
+/* 상품명 (Title/Sm) */
+.pp-title { font-size: 14px; line-height: 20px; font-weight: 600; color: #242424; }
+
+/* 섹션(가격 목록 / 택1형 그룹 / 추가 구매형 그룹) */
+.pp-group { display: flex; flex-direction: column; gap: 8px; }
+.pp-label { font-size: 14px; line-height: 20px; font-weight: 600; color: #242424; }
+
+/* 공통 카드 — 기본: border base / 선택(정가·기본 선택 아이템): fill weak + border strong */
+.pp-card {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 8px;
+  border: 1px solid #e4e4e4; border-radius: 4px;
+  background: #fff;
+}
+.pp-card.is-selected { background: #f9f9f9; border-color: #242424; }
+.pp-card__name {
+  font-size: 11px; line-height: 15px; font-weight: 600; color: #242424;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 가격 (Title/Lg 숫자 + Title/Sm 단위) */
+.pp-price { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.pp-price__rate { font-size: 15.5px; line-height: 22px; font-weight: 700; color: #bc0b28; margin-right: 2px; }
+.pp-price__num { font-size: 17.5px; line-height: 25px; font-weight: 700; color: #242424; }
+.pp-price__unit { font-size: 14px; line-height: 20px; font-weight: 600; color: #242424; }
+.pp-strike { font-size: 12.5px; line-height: 18px; color: #787878; text-decoration: line-through; }
+
+/* 기간·수량 메타 (Body/Xs) */
+.pp-meta { font-size: 11px; line-height: 15px; color: #787878; }
+.pp-meta--right { text-align: right; }
+
+/* 택1형 옵션 아이템 행: 라디오 + 이름 + 추가 금액 */
+.pp-opt__row { display: flex; align-items: center; gap: 4px; }
+.pp-radio {
+  width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto;
+  border: 1px solid #e4e4e4; background: #fff; position: relative;
+}
+.pp-radio.is-checked { background: #525252; border-color: #525252; }
+.pp-radio.is-checked::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+.pp-opt__name {
+  flex: 1 1 auto; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 14px; line-height: 20px; font-weight: 600; color: #242424;
+}
+.pp-opt__price { flex: 0 0 auto; font-size: 12.5px; line-height: 18px; color: #242424; }
+
+/* 추가 구매형: LKA Select + 드롭다운 (ver2 가격 패널의 pvselect 패턴) */
+.pp-select { position: relative; }
+.pp-select__box {
+  display: flex; align-items: center; gap: 4px;
+  height: 32px; padding: 0 9px;
+  border: 1px solid #e4e4e4; border-radius: 6px; background: #fff;
+  cursor: pointer;
+}
+.pp-select__box:hover { background: #f5f5f5; }
+.pp-select__ph {
+  flex: 1 1 auto; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 14px; line-height: 20px; color: #787878;
+}
+.pp-select__box .ic { width: 16px; height: 16px; color: #787878; flex: 0 0 auto; transition: transform .15s; }
+.pp-select.is-open .pp-select__box .ic { transform: rotate(180deg); }
+.pp-select__dd {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20;
+  display: none; flex-direction: column;
+  padding: 5px;
+  background: #fff; border: 1px solid #e4e4e4; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  max-height: 240px; overflow-y: auto;
+}
+.pp-select.is-open .pp-select__dd { display: flex; }
+.pp-dditem {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: 6px; cursor: pointer;
+}
+.pp-dditem:hover { background: #f5f5f5; }
+.pp-dditem__name { font-size: 14px; line-height: 20px; color: #242424; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-dditem__price { flex: 0 0 auto; font-size: 12.5px; line-height: 18px; color: #787878; }
+
+/* CTA (LKA Button primary-solid Lg) */
+.pp-cta {
+  flex: 0 0 auto; width: 100%; height: 40px;
+  border: 0; border-radius: 8px;
+  background: #0052fe; color: #fff;
+  font-family: inherit; font-size: 15.5px; line-height: 22px; font-weight: 500;
+  cursor: pointer;
+}
+.pp-cta:hover { background: #0047db; }

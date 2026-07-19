@@ -1,0 +1,1705 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard Variable", var(--primitive-font-family-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--semantic-background-base);
+  color: var(--semantic-foreground-base);
+}
+
+.ic {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Page / Content Panel ── */
+.page {
+  min-height: 100vh;
+  background: var(--semantic-background-base);
+}
+
+.content-panel {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+
+.main-col {
+  flex: 1;
+  min-width: 670px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Hub (step nav) ── */
+.hub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.hub-tab {
+  font-family: inherit;
+  background: var(--semantic-background-surface);
+  border: none;
+  border-radius: var(--primitive-radius-md);
+  padding: 8px 12px;
+  min-width: 132px;
+  flex: 1 0 0;
+  font-size: var(--semantic-font-size-title-sm-normal);
+  line-height: var(--semantic-line-height-title-sm-normal);
+  color: var(--semantic-foreground-weak);
+  cursor: pointer;
+  text-align: center;
+}
+
+.hub-tab.active {
+  flex: none;
+  width: 224px;
+  border: 1px solid var(--semantic-border-strong);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  color: var(--semantic-foreground-base);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+}
+
+/* ── Step title ── */
+.step-title {
+  margin: 0;
+  font-size: var(--semantic-font-size-title-md-normal);
+  font-weight: var(--semantic-font-weight-title-md-normal);
+  line-height: var(--semantic-line-height-title-md-normal);
+  color: var(--semantic-foreground-base);
+}
+
+.step-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.step-panel.hidden {
+  display: none;
+}
+
+/* ── Setting card ── */
+.setting-card {
+  background: var(--semantic-background-surface);
+  border-radius: var(--primitive-radius-md);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.setting-section {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--semantic-border-base);
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: var(--component-label-md-text-font-size);
+  font-weight: var(--component-label-md-text-font-weight);
+  line-height: var(--component-label-md-text-line-height);
+  color: var(--component-label-general-text-color);
+}
+
+.field-help {
+  font-size: var(--component-helper-text-md-text-font-size);
+  font-weight: var(--component-helper-text-md-text-font-weight);
+  line-height: var(--component-helper-text-md-text-line-height);
+  color: var(--component-helper-text-general-text-color);
+}
+
+/* ── Toggle group (LKA Button md, selected/outlined) ── */
+.toggle-group {
+  display: flex;
+  gap: 4px;
+}
+
+.toggle-btn {
+  font-family: inherit;
+  height: var(--component-button-md-container-height);
+  padding: 0 var(--component-button-md-container-padding-x);
+  border-radius: var(--component-button-md-container-radius);
+  font-size: var(--component-button-md-label-font-size);
+  font-weight: var(--component-button-md-label-font-weight);
+  line-height: var(--component-button-md-label-line-height);
+  cursor: pointer;
+  background: var(--component-button-outlined-container-bg-color);
+  border: 1px solid var(--component-button-outlined-container-border-color);
+  color: var(--component-button-outlined-label-color);
+}
+
+.toggle-btn.selected {
+  background: var(--component-button-secondary-container-bg-color);
+  border: 1px solid var(--component-button-secondary-container-border-color);
+  color: var(--component-button-secondary-label-color);
+}
+
+/* ── Alert ── */
+.alert {
+  display: flex;
+  gap: var(--component-alert-general-container-gap);
+  align-items: center;
+  padding: var(--component-alert-general-container-padding-y) var(--component-alert-general-container-padding-x);
+  border-radius: var(--component-alert-general-container-radius);
+  border: var(--component-alert-general-container-border-width) solid transparent;
+}
+
+.alert-info {
+  background: var(--component-alert-info-container-bg-color);
+  border-color: var(--component-alert-info-container-border-color);
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  width: var(--component-alert-general-title-icon-size);
+  height: var(--component-alert-general-title-icon-size);
+  color: var(--component-alert-info-title-icon-color);
+}
+
+.alert-desc {
+  font-size: var(--component-alert-general-description-font-size);
+  font-weight: var(--component-alert-general-description-font-weight);
+  line-height: var(--component-alert-general-description-line-height);
+  color: var(--component-alert-general-description-color);
+}
+
+/* ── Subsection (수강 기간 하위 블록) ── */
+.subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Switch ── */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-switch-md-container-gap);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: var(--component-switch-md-input-width);
+  height: var(--component-switch-md-input-height);
+  padding: 0 1px;
+  border-radius: var(--component-switch-md-input-radius);
+  /* Figma 스위치 OFF 트랙 raw 값 = #d4d4d4 (토큰 fill-pale은 #f1f1f1로 리졸브되어 화면과 불일치 → raw 우선) */
+  background: var(--primitive-gray-200);
+  transition: background 0.15s;
+}
+
+.switch-thumb {
+  width: var(--component-switch-md-thumb-size);
+  height: var(--component-switch-md-thumb-size);
+  border-radius: var(--component-switch-general-thumb-radius);
+  background: var(--component-switch-general-thumb-bg-color);
+  transition: transform 0.15s;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--component-switch-general-input-bg-color-checked);
+}
+
+.switch input:checked + .switch-track .switch-thumb {
+  transform: translateX(calc(var(--component-switch-md-input-width) - var(--component-switch-md-thumb-size) - 2px));
+}
+
+.switch-label {
+  font-size: var(--component-switch-md-label-font-size);
+  font-weight: var(--component-switch-md-label-font-weight);
+  line-height: var(--component-switch-md-label-line-height);
+  color: var(--component-switch-general-label-color);
+  min-width: 28px;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 278px;
+  flex-shrink: 0;
+}
+
+.sidebar-card {
+  background: var(--semantic-background-surface);
+  border-radius: var(--primitive-radius-md);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02), 0 4px 8px rgba(0, 0, 0, 0.04);
+  padding: 8px 0 0;
+  position: sticky;
+  top: 32px;
+  /* 패널 최대 높이 560px — 초과 시 가격/옵션 목록 영역에만 내부 스크롤 */
+  max-height: 560px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 0 0 var(--component-tabs-general-container-padding-bottom);
+  border-bottom: var(--component-tabs-general-list-divider-height) solid var(--component-tabs-general-list-divider-bg-color);
+}
+
+.sidebar-tab {
+  font-family: inherit;
+  flex: 1 0 0;
+  min-width: 0;
+  height: var(--component-tabs-general-tab-height);
+  padding: 0 var(--component-tabs-general-tab-padding-x);
+  border-radius: var(--component-tabs-general-tab-radius);
+  border: none;
+  background: var(--component-tabs-general-tab-bg-color);
+  color: var(--component-tabs-general-tab-color);
+  font-size: var(--component-tabs-general-tab-font-size);
+  font-weight: var(--component-tabs-general-tab-font-weight);
+  line-height: var(--component-tabs-general-tab-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+}
+
+.sidebar-tab.active {
+  background: var(--component-tabs-general-tab-bg-color-selected);
+  font-weight: var(--component-tabs-general-tab-font-weight-selected);
+}
+
+.sidebar-tab.disabled,
+.sidebar-tab:disabled {
+  color: var(--component-tabs-general-tab-color-tab-disabled);
+  cursor: not-allowed;
+}
+
+.sidebar-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--component-tabs-general-container-padding-bottom));
+  height: var(--component-tabs-general-indicator-height-selected);
+  background: var(--component-tabs-general-indicator-bg-color-selected);
+}
+
+.sidebar-body {
+  padding: 16px;
+  /* 패널 최대 높이 560px(탭 포함) 안에서 본문이 남은 공간을 차지한다 */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar-tab-content {
+  display: none;
+}
+
+.sidebar-tab-content.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 판매 요약(고정) + 가격/옵션 목록(내부 스크롤) */
+.summary-fixed {
+  flex-shrink: 0;
+}
+
+.summary-scroll {
+  overflow-y: auto;
+  min-height: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--semantic-border-base);
+  padding-top: 16px;
+}
+
+.summary-section-title {
+  font-size: var(--semantic-font-size-title-sm-normal);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+  color: var(--semantic-foreground-base);
+}
+
+.summary-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-card {
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.summary-card-name {
+  font-size: var(--primitive-font-size-50);
+  font-weight: var(--primitive-font-weight-medium);
+  color: var(--semantic-foreground-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 헤드 안에서 이름만 축약되고, 배지는 줄바꿈·찌그러짐 없이 유지 */
+.summary-card-head .summary-card-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.summary-card-head .badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.summary-card-price {
+  font-size: var(--primitive-font-size-50);
+  color: var(--semantic-foreground-weak);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.summary-card-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--primitive-font-size-50);
+  color: var(--semantic-foreground-weak);
+}
+
+.summary-card-row .summary-label {
+  flex: 0 0 auto;
+}
+
+/* 카드 안 값(판매 기간 등)이 길면 컨테이너를 벗어나지 않고 줄바꿈
+   (날짜·시간은 NBSP로 묶여 있어 "날짜 시간" 단위로만 줄바꿈된다) */
+.summary-card-row .summary-value {
+  white-space: normal;
+  word-break: keep-all;
+  min-width: 0;
+}
+
+/* 옵션 그룹 카드 안 아이템 구분 */
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--semantic-border-base);
+}
+
+.summary-item:first-of-type {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 4px;
+}
+
+.summary-title {
+  font-size: var(--semantic-font-size-title-sm-normal);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+  line-height: var(--semantic-line-height-title-sm-normal);
+  color: var(--semantic-foreground-base);
+  margin-bottom: 16px;
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.summary-label {
+  font-size: var(--semantic-font-size-body-xs-accent, var(--primitive-font-size-50));
+  color: var(--semantic-foreground-weak);
+  flex: 1 0 0;
+}
+
+.summary-value {
+  font-size: var(--semantic-font-size-body-xs-normal, var(--primitive-font-size-50));
+  color: var(--semantic-foreground-weak);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ══════════ 가격 및 할인(오퍼) 탭 ══════════ */
+
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.field-row {
+  /* 상단 정렬: 한쪽에만 에러 헬퍼텍스트가 붙어도 옆 필드가 밀려 내려가지 않는다 */
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.field-row > .field-block {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* ── Accordion ── */
+.accordion {
+  background: var(--semantic-background-surface);
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-md);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  /* overflow: hidden 금지 — 삭제 버튼 등 헤더 툴팁이 카드 밖으로 나가야 한다.
+     라운드 코너는 헤더에 직접 radius를 줘서 유지한다. */
+  width: 100%;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  min-height: 72px;
+  border-bottom: 1px solid var(--semantic-border-base);
+  cursor: pointer;
+  border-radius: calc(var(--primitive-radius-md) - 1px) calc(var(--primitive-radius-md) - 1px) 0 0;
+}
+
+/* 닫힌 카드: 헤더가 카드 전체이므로 아래 코너도 둥글게 (비공개 회색 배경이 밖으로 삐져나오지 않도록) */
+.accordion-header:has(+ .accordion-body.hidden) {
+  border-radius: calc(var(--primitive-radius-md) - 1px);
+  border-bottom: none;
+}
+
+.accordion-header-title {
+  flex: 1 0 0;
+  min-width: 72px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--semantic-font-size-title-sm-normal);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+  color: var(--semantic-foreground-base);
+}
+
+.accordion-header-summary {
+  flex: 1 0 0;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-line {
+  display: flex;
+  gap: 8px;
+  font-size: var(--semantic-font-size-body-xs-normal);
+  color: var(--semantic-foreground-weak);
+}
+
+.summary-key {
+  color: var(--semantic-foreground-base);
+  font-weight: var(--semantic-font-weight-body-xs-accent);
+}
+
+/* 아코디언 chevron: 열림 = chevron-up / 닫힘 = chevron-down (JS가 use href 교체, 모든 카드 공통) */
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--semantic-foreground-weak);
+  flex-shrink: 0;
+}
+
+.accordion-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Text field ── */
+.text-field {
+  display: flex;
+  align-items: center;
+  gap: var(--component-text-field-md-container-gap);
+  height: var(--component-text-field-md-container-height);
+  padding: 0 var(--component-text-field-md-container-padding-x);
+  border-radius: var(--component-text-field-md-container-radius);
+  border: var(--component-text-field-md-container-border-width) solid var(--component-text-field-general-container-border-color);
+  background: var(--component-text-field-general-container-bg-color);
+  width: 100%;
+}
+
+.text-field-input {
+  flex: 1 0 0;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--component-text-field-md-input-font-size);
+  font-weight: var(--component-text-field-md-input-font-weight);
+  line-height: var(--component-text-field-md-input-line-height);
+  color: var(--component-text-field-general-input-color);
+}
+
+.text-field-input::placeholder {
+  color: var(--component-text-field-general-input-placeholder-color);
+}
+
+.text-field-count {
+  flex-shrink: 0;
+  font-size: var(--component-text-field-md-count-font-size);
+  color: var(--component-text-field-general-input-placeholder-color);
+  white-space: nowrap;
+}
+
+.text-field.with-icon .ic {
+  color: var(--component-text-field-general-icon-color);
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.text-field.fixed-w {
+  flex: none;
+  width: 200px;
+}
+
+/* ── Checkbox ── */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-checkbox-md-container-gap);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-box {
+  width: var(--component-checkbox-md-input-width);
+  height: var(--component-checkbox-md-input-height);
+  border-radius: var(--component-checkbox-md-input-radius);
+  border: 1px solid var(--component-checkbox-general-input-border-color-unchecked);
+  background: var(--component-checkbox-general-input-bg-color-unchecked);
+  flex-shrink: 0;
+}
+
+.checkbox input:checked + .checkbox-box {
+  background-color: var(--component-checkbox-general-input-bg-color-checked);
+  border-color: var(--component-checkbox-general-input-border-color-checked);
+  /* 체크 아이콘: lucide check (assets/icons/check.svg)를 흰색 stroke로 인라인 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+
+.checkbox-label {
+  font-size: var(--component-checkbox-md-label-font-size);
+  color: var(--semantic-foreground-base);
+  white-space: nowrap;
+}
+
+/* ── Period box (판매 기간) ── */
+.period-box {
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ── Bordered toggle field (대기자모집 / 쿠폰중복사용) ── */
+.bordered-toggle-field {
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-xs);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ── Alert variants ── */
+.alert-default {
+  background: var(--component-alert-default-container-bg-color);
+  border-color: var(--component-alert-default-container-border-color);
+}
+
+.alert-default .alert-icon {
+  color: var(--component-alert-default-title-icon-color);
+}
+
+.alert-warning {
+  background: var(--component-alert-warning-container-bg-color);
+  border-color: var(--component-alert-warning-container-border-color);
+}
+
+.alert-warning .alert-icon {
+  color: var(--component-alert-warning-title-icon-color);
+}
+
+.alert-desc {
+  flex: 1 0 0;
+}
+
+/* ── Price hint (정가 대비 할인 안내) ── */
+.price-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--primitive-radius-xs);
+  background: var(--semantic-background-surface-info);
+  color: var(--semantic-foreground-base);
+  font-size: var(--primitive-font-size-50);
+}
+
+.price-hint-accent {
+  color: var(--semantic-foreground-info);
+}
+
+.swap-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--semantic-foreground-weak);
+  flex-shrink: 0;
+  /* 상단 정렬 기준: 라벨(20px) + 간격(4px) + 인풋(32px) 세로 중앙에 아이콘 중심을 맞춘다 */
+  align-self: flex-start;
+  margin-top: 33px;
+}
+
+/* ── LKA Toast: 브라우저 상단 중앙에서 20px 아래에 떠 있다가 일정 시간 후 사라진다 ── */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--component-toast-general-container-gap);
+  padding: var(--component-toast-general-container-padding-y) var(--component-toast-general-container-padding-x);
+  width: max-content;
+  max-width: var(--component-toast-general-container-max-width);
+  border-radius: var(--component-toast-general-container-radius);
+  border: var(--component-toast-general-container-border-width) solid var(--component-toast-default-container-border-color);
+  background: var(--component-toast-default-container-bg-color);
+  box-shadow:
+    0 1px 1px 0 rgba(0, 0, 0, 0.02),
+    0 8px 16px -4px rgba(0, 0, 0, 0.04),
+    0 24px 32px -8px rgba(0, 0, 0, 0.06);
+  z-index: 200;
+}
+
+.toast-icon {
+  width: var(--component-toast-general-left-icon-size);
+  height: var(--component-toast-general-left-icon-size);
+  margin: var(--component-toast-general-left-icon-margin-y) 0;
+  flex-shrink: 0;
+}
+
+.toast-info .toast-icon {
+  color: var(--component-toast-info-left-icon-color);
+}
+
+.toast-warning .toast-icon {
+  color: var(--component-toast-warning-left-icon-color);
+}
+
+.toast-message {
+  font-size: var(--component-toast-general-message-font-size);
+  font-weight: var(--component-toast-general-message-font-weight);
+  line-height: var(--component-toast-general-message-line-height);
+  color: var(--component-toast-general-message-color);
+  padding: var(--component-toast-general-message-padding-y) 0;
+}
+
+/* ── 옵션 아이템 USD 추가 가격: 화폐 설정(2가지 화폐 사용)이 켜져 있을 때만 표시 ──
+   body.multi-currency 클래스로 제어하므로 동적으로 복제되는 아이템에도 자동 적용된다 */
+body:not(.multi-currency) .option-usd-part {
+  display: none;
+}
+
+/* ── 옵션 추가 드롭다운 메뉴 (수강 기간 = 옵션 설정 모드) ── */
+.option-add-menu-wrap {
+  position: relative;
+}
+
+.option-add-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 172px;
+  background: var(--semantic-background-surface);
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-sm);
+  box-shadow:
+    0 1px 1px 0 rgba(0, 0, 0, 0.02),
+    0 8px 16px -4px rgba(0, 0, 0, 0.04),
+    0 24px 32px -8px rgba(0, 0, 0, 0.06);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+}
+
+.option-add-menu button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: var(--primitive-font-size-100);
+  color: var(--semantic-foreground-base);
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--primitive-radius-xs);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.option-add-menu button:hover {
+  background: var(--semantic-fill-base-hovered);
+}
+
+/* ── 오퍼/옵션 카드 목록: 카드 간 간격 12px ── */
+#offerList,
+#choiceList,
+#addonList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 드래그 중인 카드 (오퍼/옵션 그룹/옵션 아이템 공통) */
+.accordion.dragging {
+  opacity: 0.5;
+}
+
+/* ── 오퍼 비공개 상태: 헤더 회색 처리 ── */
+/* 비공개 상태 헤더 (오퍼/옵션 그룹/옵션 아이템 공통) — Figma: black-alpha/100 */
+.accordion-header.private {
+  background: var(--primitive-black-alpha-100);
+}
+
+/* ── 비활성 체크박스 (오퍼 판매 수량 무제한: 정가가 무제한일 때만 활성) ── */
+.checkbox.disabled {
+  cursor: default;
+}
+
+.checkbox.disabled .checkbox-box {
+  background: var(--component-checkbox-general-input-bg-color-disabled, var(--semantic-fill-base-disabled));
+  border-color: var(--semantic-border-base);
+}
+
+.checkbox.disabled .checkbox-label {
+  color: var(--semantic-foreground-disabled);
+}
+
+/* ── 툴팁: data-tooltip 속성 기반 (비활성 체크박스 호버 시 이유 안내 / 삭제 버튼 레이블) ── */
+.checkbox[data-tooltip],
+.offer-delete-btn[data-tooltip] {
+  position: relative;
+}
+
+.checkbox.disabled[data-tooltip]:hover::after,
+.offer-delete-btn[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  padding: 6px 10px;
+  border-radius: var(--primitive-radius-xs);
+  background: var(--primitive-gray-800, #333);
+  color: #fff;
+  font-size: var(--primitive-font-size-50);
+  line-height: 1.4;
+  white-space: nowrap;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ── 안내 다이얼로그 ── */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--semantic-background-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* LKA Dialog: 컨테이너는 패딩·gap 없이, 헤더(py16)/바디(py0)/풋터(p16)가 각자 패딩을 가진다 */
+.dialog {
+  background: var(--semantic-background-surface);
+  border-radius: 16px;
+  padding: 0;
+  width: 320px;
+  max-width: calc(100vw - 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-shadow:
+    0 1px 1px 0 rgba(0, 0, 0, 0.02),
+    0 8px 16px -4px rgba(0, 0, 0, 0.04),
+    0 24px 32px -8px rgba(0, 0, 0, 0.06);
+}
+
+.dialog-title {
+  margin: 0; /* p 기본 마진 제거 — Figma 간격(패딩 16px)만 적용 */
+  font-size: var(--primitive-font-size-200); /* 15.5px */
+  line-height: 22px;
+  font-weight: var(--primitive-font-weight-bold);
+  color: var(--semantic-foreground-base);
+  padding: 16px;
+}
+
+.dialog-message {
+  margin: 0; /* p 기본 마진 제거 */
+  font-size: var(--primitive-font-size-100); /* 14px */
+  line-height: 20px;
+  color: var(--semantic-foreground-base);
+  padding: 0 16px;
+}
+
+/* 타이틀 없는 다이얼로그(무제한 안내 등): 메시지가 첫 요소면 상단 패딩을 준다 */
+.dialog-message:first-child {
+  padding-top: 16px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+}
+
+.dialog-btn-outline,
+.dialog-btn-danger,
+.dialog-btn-primary {
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: var(--primitive-font-size-100);
+  font-weight: var(--primitive-font-weight-medium);
+  line-height: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.dialog-btn-outline {
+  border: 1px solid var(--semantic-border-base);
+  background: var(--semantic-background-surface);
+  color: var(--semantic-foreground-base);
+}
+
+.dialog-btn-danger {
+  border: none;
+  background: var(--semantic-fill-critical);
+  color: #fff;
+}
+
+/* ── 오퍼 추가 버튼 비활성(최대 개수 도달) + 하단 툴팁 ── */
+.btn-add-primary.disabled {
+  background: var(--semantic-fill-base-disabled);
+  color: var(--semantic-foreground-disabled);
+  cursor: default;
+  position: relative;
+}
+
+/* 옵션 아이템 추가 버튼 비활성 (아이템 최대 개수 도달) */
+.btn-add-outline-full.disabled {
+  background: var(--semantic-fill-base-disabled);
+  color: var(--semantic-foreground-disabled);
+  cursor: default;
+  position: relative;
+}
+
+.btn-add-primary.disabled[data-tooltip]:hover::after,
+.btn-add-outline-full.disabled[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: var(--primitive-radius-xs);
+  background: var(--primitive-gray-800, #333);
+  color: #fff;
+  font-size: var(--primitive-font-size-50);
+  line-height: 1.4;
+  white-space: nowrap;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.dialog-btn-primary {
+  border: none;
+  background: var(--semantic-fill-inverse);
+  color: #fff;
+}
+
+/* ── Price section / Offer section ── */
+.price-section,
+.offer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.price-section-title,
+.offer-section-title {
+  margin: 0;
+  font-size: var(--semantic-font-size-title-md-normal);
+  font-weight: var(--semantic-font-weight-title-md-normal);
+  line-height: var(--semantic-line-height-title-md-normal);
+  color: var(--semantic-foreground-base);
+}
+
+.offer-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.offer-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--component-badge-sm-container-gap);
+  min-height: var(--component-badge-sm-container-min-height);
+  padding: 0 var(--component-badge-sm-container-padding-x);
+  border-radius: var(--component-badge-sm-container-radius);
+  font-size: var(--component-badge-sm-label-font-size);
+  /* 배지는 항상 내용 크기 고정 — 옆 이름이 길어져도 줄바꿈·축소되지 않는다 */
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: max-content;
+  font-weight: var(--component-badge-sm-label-font-weight);
+  line-height: var(--component-badge-sm-label-line-height);
+}
+
+.badge-info-subtle {
+  background: var(--component-badge-info-subtle-container-bg-color);
+  color: var(--component-badge-info-subtle-label-color);
+}
+
+/* ── Buttons ── */
+.btn-outline-sm {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--component-button-md-container-height);
+  padding: 0 9px;
+  border-radius: var(--component-button-md-container-radius);
+  border: 1px solid var(--component-button-outlined-container-border-color);
+  background: var(--component-button-outlined-container-bg-color);
+  color: var(--component-button-outlined-label-color);
+  font-size: var(--component-button-md-label-font-size);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-add-primary {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-button-md-container-gap);
+  height: var(--component-button-md-container-height);
+  padding: 0 var(--component-button-md-container-padding-x);
+  border-radius: var(--component-button-md-container-radius);
+  border: none;
+  background: var(--component-button-secondary-container-bg-color);
+  color: var(--component-button-secondary-label-color);
+  font-size: var(--component-button-md-label-font-size);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-add-primary .ic {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Option tabs (택1형/추가구매형) ── */
+.option-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid var(--semantic-border-base);
+  width: 100%;
+}
+
+.option-tab {
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  margin-bottom: -2px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--semantic-foreground-weak);
+  font-size: 14px;
+  font-weight: var(--component-tabs-general-tab-font-weight);
+  cursor: pointer;
+}
+
+.option-tab.active {
+  color: var(--semantic-foreground-base);
+  border-bottom-color: var(--semantic-border-strong);
+  font-weight: var(--component-tabs-general-tab-font-weight-selected);
+}
+
+.option-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.option-tab-content.hidden {
+  display: none;
+}
+
+.option-add-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn-outline-sm .ic {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Empty box ── */
+.empty-box {
+  background: var(--semantic-background-surface);
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: var(--primitive-radius-xs);
+  color: var(--semantic-foreground-weak);
+  font-size: 14px;
+  width: 100%;
+}
+
+/* ── Offer accordion header (판매수량설정과 다른 확장 레이아웃) ── */
+.offer-drag-handle {
+  color: var(--semantic-foreground-weak);
+  flex-shrink: 0;
+  cursor: grab;
+  width: 16px;
+  height: 16px;
+}
+
+.offer-header-title {
+  flex: 0 1 120px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.offer-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+
+.offer-header-meta {
+  font-size: var(--semantic-font-size-body-xs-normal);
+  color: var(--semantic-foreground-weak);
+  white-space: nowrap;
+}
+
+.offer-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--component-button-ghost-icon-color);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.offer-delete-btn .ic {
+  width: 18px;
+  height: 18px;
+}
+
+/* ══════════ 기본 설정 탭: 조건부 콘텐츠 / 추가 컴포넌트 ══════════ */
+
+/* content-switch: JS 표시/숨김 훅 전용 마커. 레이아웃 스타일은 절대 주지 않는다
+   (alert/setting-section/divider 등 이미 자체 레이아웃을 가진 요소에 붙는 경우가 있어
+   레이아웃을 강제하면 깨진다). 레이아웃이 필요한 순수 래퍼 div에는 .stack을 따로 붙인다. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* ── Select field ── */
+.select-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--component-select-md-container-gap);
+  height: var(--component-select-md-container-height);
+  padding: 0 var(--component-select-md-container-padding-x);
+  border-radius: var(--component-select-md-container-radius);
+  border: var(--component-select-md-container-border-width) solid var(--component-select-general-container-border-color);
+  background: var(--component-select-general-container-bg-color);
+  color: var(--component-select-general-input-color);
+  font-size: 14px;
+  width: 280px;
+  cursor: pointer;
+}
+
+.select-field .ic {
+  width: 16px;
+  height: 16px;
+  color: var(--component-select-general-icon-color);
+  flex-shrink: 0;
+}
+
+/* ── Radio ── */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-radio-md-container-gap);
+  cursor: pointer;
+}
+
+.radio input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-dot {
+  width: var(--component-radio-md-input-width);
+  height: var(--component-radio-md-input-height);
+  border-radius: var(--component-radio-md-input-radius);
+  border: var(--component-radio-md-input-border-width) solid var(--component-radio-general-input-border-color-unchecked);
+  background: var(--component-radio-general-input-bg-color-unchecked);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.radio input:checked + .radio-dot {
+  background: var(--component-radio-general-input-bg-color-checked);
+  border-color: var(--component-radio-general-input-border-color-checked);
+}
+
+.radio input:checked + .radio-dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--semantic-foreground-inverse);
+}
+
+.radio-label {
+  font-size: 14px;
+  color: var(--component-radio-general-label-color);
+}
+
+/* ── Radio option box (판매 수량 설정: 분리 설정 / 통합 설정) ── */
+.radio-option-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--semantic-border-base);
+  border-radius: var(--primitive-radius-xs);
+  cursor: pointer;
+}
+
+.radio-option-box.selected {
+  background: var(--semantic-background-surface-info);
+  border-color: var(--semantic-border-info);
+}
+
+.radio-option-box .radio {
+  align-items: flex-start;
+  width: 100%;
+  cursor: pointer;
+}
+
+.radio-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.radio-desc {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--semantic-foreground-weak);
+}
+
+.radio-option-detail {
+  padding-left: 24px;
+}
+
+/* ── Currency order box ── */
+.currency-order-box {
+  background: var(--semantic-background-surface-info);
+  border: 1px solid var(--semantic-border-info);
+  border-radius: var(--primitive-radius-xs);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* ══════════ 옵션 탭: 택1형 옵션(그룹) / 옵션 아이템 ══════════ */
+
+.badge-purple-subtle {
+  background: var(--component-badge-purple-subtle-container-bg-color);
+  color: var(--component-badge-purple-subtle-label-color);
+}
+
+.badge-pink-subtle {
+  background: var(--component-badge-pink-subtle-container-bg-color);
+  color: var(--component-badge-pink-subtle-label-color);
+}
+
+.badge-teal-subtle {
+  background: var(--component-badge-teal-subtle-container-bg-color);
+  color: var(--component-badge-teal-subtle-label-color);
+}
+
+.option-group-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.option-group-title {
+  flex: 1 0 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--semantic-font-size-title-sm-normal);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+  color: var(--semantic-foreground-base);
+}
+
+.option-item-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.option-item-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.option-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.option-item-list:empty {
+  display: none;
+}
+
+.btn-add-outline-full {
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: var(--component-button-md-container-height);
+  border-radius: var(--component-button-md-container-radius);
+  border: 1px solid var(--component-button-outlined-container-border-color);
+  background: var(--component-button-outlined-container-bg-color);
+  color: var(--component-button-outlined-label-color);
+  font-size: var(--component-button-md-label-font-size);
+  cursor: pointer;
+}
+
+.btn-add-outline-full .ic {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Date picker (input readonly, cursor pointer) ── */
+.date-input {
+  cursor: pointer;
+}
+
+.text-field.error {
+  border-color: var(--component-text-field-general-container-border-color-error);
+}
+
+.field-error {
+  font-size: var(--component-helper-text-md-text-font-size);
+  line-height: var(--component-helper-text-md-text-line-height);
+  color: var(--component-helper-text-general-text-color-error);
+}
+
+.accordion.error {
+  border: 1px solid var(--semantic-border-critical-strong);
+}
+
+/* 글자 수 카운터: 최대 글자 수 초과 시 빨간색 */
+.text-field-count.over {
+  color: var(--component-helper-text-general-text-color-error);
+}
+
+/* 비활성 텍스트 필드 (종료일 없음 체크 시 종료일 필드 등) */
+.text-field.disabled {
+  background: var(--component-text-field-general-container-bg-color-disabled);
+}
+
+.text-field.disabled .text-field-input {
+  color: var(--component-text-field-general-input-color-disabled);
+  cursor: default;
+}
+
+/* 비활성 스위치 (종료일 없음 체크 시 시간 설정 토글) */
+.switch.disabled {
+  cursor: default;
+}
+
+.switch.disabled .switch-track {
+  background: var(--component-switch-general-input-bg-color-disabled) !important;
+}
+
+.switch.disabled .switch-label {
+  color: var(--component-switch-general-label-color-disabled);
+}
+
+/* 대기자 모집 ON: 파란 테두리 + 연한 파란 배경 */
+.bordered-toggle-field.waitlist-on {
+  background: var(--semantic-background-surface-info);
+  border-color: var(--semantic-border-info);
+}
+
+/* ══════════ 캘린더 팝오버 ══════════ */
+
+.date-picker {
+  position: fixed;
+  z-index: 1000;
+  width: 320px;
+  background: var(--semantic-background-surface);
+  border-radius: var(--primitive-radius-lg);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.date-picker.hidden {
+  display: none;
+}
+
+.date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.date-picker-nav {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  border-radius: var(--primitive-radius-sm);
+  color: var(--semantic-foreground-base);
+  cursor: pointer;
+}
+
+.date-picker-nav:hover {
+  background: var(--semantic-background-base);
+}
+
+.date-picker-nav .ic {
+  width: 20px;
+  height: 20px;
+}
+
+.date-picker-title {
+  font-size: var(--semantic-font-size-title-md-normal);
+  font-weight: var(--semantic-font-weight-title-md-normal);
+  color: var(--semantic-foreground-base);
+}
+
+.date-picker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 13px;
+  color: var(--semantic-foreground-weak);
+}
+
+.date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 40px;
+  gap: 2px;
+}
+
+.date-picker-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  border-radius: var(--primitive-radius-sm);
+  font-size: 14px;
+  color: var(--semantic-foreground-base);
+  cursor: pointer;
+}
+
+.date-picker-day:hover:not(:disabled):not(.selected) {
+  background: var(--semantic-background-base);
+}
+
+.date-picker-day.empty {
+  cursor: default;
+  visibility: hidden;
+}
+
+.date-picker-day.today {
+  background: var(--semantic-background-base);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+}
+
+.date-picker-day.selected {
+  background: var(--semantic-fill-inverse, #242424);
+  color: var(--semantic-foreground-inverse);
+  font-weight: var(--semantic-font-weight-title-sm-normal);
+}
+
+.date-picker-day:disabled {
+  color: var(--semantic-foreground-disabled);
+  cursor: not-allowed;
+}
+
+.date-picker-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--semantic-border-base);
+}
+
+.date-picker-btn {
+  font-family: inherit;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--component-button-md-container-radius);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.date-picker-cancel {
+  border: 1px solid var(--component-button-outlined-container-border-color);
+  background: var(--component-button-outlined-container-bg-color);
+  color: var(--component-button-outlined-label-color);
+}
+
+.date-picker-apply {
+  border: none;
+  background: var(--component-button-secondary-container-bg-color);
+  color: var(--component-button-secondary-label-color);
+}
+
+.date-picker-apply:disabled {
+  background: var(--semantic-fill-base-disabled);
+  color: var(--semantic-foreground-disabled);
+  cursor: not-allowed;
+}
+
+/* ══════════ 드롭다운 선택 (LKA Select) ══════════ */
+
+.select-field.open {
+  border-color: var(--semantic-border-strong);
+}
+
+.select-dropdown {
+  position: fixed;
+  z-index: 1000;
+  background: var(--component-combobox-general-dropdown-bg-color);
+  border: var(--component-combobox-general-dropdown-border-width) solid var(--component-combobox-general-dropdown-border-color);
+  border-radius: var(--component-combobox-md-dropdown-radius);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02), 0 4px 8px rgba(0, 0, 0, 0.06), 0 16px 24px rgba(0, 0, 0, 0.06);
+  padding: var(--component-combobox-general-dropdown-padding-y) var(--component-combobox-general-dropdown-padding-x);
+}
+
+.select-dropdown.hidden {
+  display: none;
+}
+
+.select-dropdown-list {
+  max-height: var(--component-combobox-md-dropdown-max-height);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.select-option-item {
+  display: flex;
+  align-items: center;
+  gap: var(--component-combobox-md-option-item-gap);
+  width: 100%;
+  padding: var(--component-combobox-md-option-item-padding-y) var(--component-combobox-md-option-item-padding-x);
+  border: none;
+  border-radius: var(--component-combobox-md-option-item-radius);
+  background: var(--component-combobox-general-option-item-bg-color);
+  color: var(--component-combobox-general-option-item-label-color);
+  font-family: inherit;
+  font-size: var(--component-combobox-md-option-item-label-font-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.select-option-item:hover {
+  background: var(--component-combobox-general-option-item-bg-color-option-item-hovered);
+}
+
+.select-option-item .ic {
+  width: var(--component-combobox-md-option-item-icon-size);
+  height: var(--component-combobox-md-option-item-icon-size);
+  flex-shrink: 0;
+  color: var(--component-combobox-general-option-item-icon-color);
+  visibility: hidden;
+}
+
+.select-option-item.selected .ic {
+  visibility: visible;
+}
