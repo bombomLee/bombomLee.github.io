@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --color-background: #ffffff;
-  --color-text-primary: #0d0e10;
-  --color-text-primary-hover: rgba(13, 14, 16, 0.8);
+  --color-text-primary: #333d4b;
+  --color-text-primary-hover: rgba(51, 61, 75, 0.8);
   --color-text-secondary: #959595;
-  --color-text-tertiary: rgba(13, 14, 16, 0.7);
+  --color-text-tertiary: rgba(51, 61, 75, 0.7);
   --color-thumbnail-gray: #d9d9d9;
   --color-callout-yellow: rgba(255, 243, 27, 0.6);
   --max-body: 1200px;
@@ -86,7 +86,7 @@ a {
   font-size: 18px;
   line-height: 1.6;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #0d0e10;
 }
 
 .nav a {
@@ -142,14 +142,6 @@ h1 {
   font-size: 18px;
   line-height: 1.8;
   font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.intro-en {
-  font-family: var(--font-ko);
-  font-size: 18px;
-  line-height: 1.6;
-  font-weight: 600;
   color: var(--color-text-primary);
 }
 
@@ -215,10 +207,18 @@ body:has(#work:target) .work {
 
 .project-thumb {
   width: 100%;
-  aspect-ratio: 400 / 300;
+  aspect-ratio: 16 / 9;
   display: block;
   background: var(--color-thumbnail-gray);
   border-radius: 6px;
+  overflow: hidden;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 .project-title {
@@ -446,8 +446,7 @@ body:has(#work:target) .work {
     gap: 16px;
   }
 
-  h1,
-  .intro-en {
+  h1 {
     font-size: 17px;
   }
 
