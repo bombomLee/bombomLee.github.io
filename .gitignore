@@ -1,9 +1,9 @@
 .DS_Store
 figma-spec*.md
 figma-spec*.json
-lk-sales-settings-prototype/AGENTS.md
-lk-sales-settings-prototype/CLAUDE.md
-lk-sales-settings-prototype/session-*.md
-lk-sales-settings-prototype/_design-ref/
-lk-sales-settings-prototype/prototype/*.md
+project1_prototype/AGENTS.md
+project1_prototype/CLAUDE.md
+project1_prototype/session-*.md
+project1_prototype/_design-ref/
+project1_prototype/prototype/*.md
 lk2-sales-setting/
