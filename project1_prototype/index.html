@@ -76,6 +76,10 @@
     display: inline-block;
     transition: transform 150ms ease;
   }
+  .portfolio-nav a:hover,
+  .portfolio-nav a:focus-visible {
+    text-decoration: none;
+  }
   .portfolio-nav a:first-child:hover,
   .portfolio-nav a:first-child:focus-visible {
     transform: rotate(-8deg);
@@ -294,7 +298,7 @@
   /* ── 좁은 화면 안내 (모바일 / 좁은 iframe 임베드) ──
      어드민 프로토타입이 데스크톱 폭 기준이라, 뷰포트가 좁으면 비교 뷰 대신 안내만 노출 */
   .mobile-guard { display: none; }
-  @media (max-width: 899px) {
+  @media (max-width: 760px) {
     .portfolio-header { height: 88px; }
     .portfolio-header__inner { height: 72px; }
     .portfolio-logo { width: 48px; height: 48px; }

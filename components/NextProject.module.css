@@ -1,0 +1,167 @@
+:global(:root) {
+  /* Colors - Text */
+  --color-heading: #8e908b;
+  --color-project-title: #0d0e10;
+
+  /* Colors - Tag */
+  --color-tag-primary-bg: #fff527;
+  --color-tag-primary-text: #766d64;
+  --color-tag-secondary-bg: #fcffc3;
+  --color-tag-secondary-text: #be5f00;
+
+  /* Colors - Placeholder */
+  --color-thumbnail-placeholder: #d9d9d9;
+
+  /* Typography */
+  --font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-heading: 20px;
+  --font-size-title: 16px;
+  --font-size-tag: 10px;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --line-height-title: 1.4;
+
+  /* Layout */
+  --section-padding-x: 24px;
+  --section-padding-y: 23px;
+  --section-gap: 12px;
+  --card-gap: 16px;
+  --text-gap: 6px;
+  --tag-padding: 2px;
+
+  /* Thumbnail */
+  --thumbnail-width: 100px;
+  --thumbnail-height: 56px;
+
+  /* Radius */
+  --radius-thumbnail: 4px;
+  --radius-tag: 2px;
+
+  /* Interaction */
+  --hover-scale: 1.08;
+  --transition-hover: 0.3s ease;
+}
+
+.nextProject {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--section-gap);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  width: 100%;
+  font-family: var(--font-family);
+}
+
+.nextProjectHeading {
+  margin: 0;
+  width: 100%;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-title);
+  color: var(--color-heading);
+  word-break: break-word;
+}
+
+.nextProjectCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--card-gap);
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nextProjectThumbnailWrapper {
+  flex-shrink: 0;
+  width: var(--thumbnail-width);
+  height: var(--thumbnail-height);
+  overflow: hidden;
+  border-radius: var(--radius-thumbnail);
+  background-color: var(--color-thumbnail-placeholder);
+}
+
+.nextProjectThumbnail {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-thumbnail-placeholder);
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition-hover);
+}
+
+.nextProjectTextGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--text-gap);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.nextProjectTitle {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-title);
+  color: var(--color-project-title);
+  word-break: break-word;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--transition-hover);
+}
+
+.nextProjectTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--tag-padding);
+  border-radius: var(--radius-tag);
+  font-size: var(--font-size-tag);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nextProjectTagPrimary {
+  background-color: var(--color-tag-primary-bg);
+  color: var(--color-tag-primary-text);
+}
+
+.nextProjectTagSecondary {
+  background-color: var(--color-tag-secondary-bg);
+  color: var(--color-tag-secondary-text);
+}
+
+.nextProjectCard:hover .nextProjectTitle {
+  text-decoration-color: var(--color-project-title);
+}
+
+.nextProjectCard:hover .nextProjectThumbnail {
+  transform: scale(var(--hover-scale));
+}
+
+.nextProjectCard:focus-visible .nextProjectTitle {
+  text-decoration-color: var(--color-project-title);
+}
+
+.nextProjectCard:focus-visible .nextProjectThumbnail {
+  transform: scale(var(--hover-scale));
+}
+
+.nextProjectCard:focus-visible {
+  outline: 2px solid var(--color-project-title);
+  outline-offset: 4px;
+  border-radius: var(--radius-thumbnail);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextProjectThumbnail {
+    transition: none;
+  }
+
+  .nextProjectCard:hover .nextProjectThumbnail,
+  .nextProjectCard:focus-visible .nextProjectThumbnail {
+    transform: none;
+  }
+}
