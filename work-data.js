@@ -15,4 +15,12 @@ window.workItems = [
     thumbnail: "/assets/thumbnails/project2_thumbnail.png",
     tags: [{ label: "LK2.0", type: "secondary" }],
   },
+  {
+    id: "project3",
+    title: "기능을 담는 화면에서, 구매를 돕는 화면으로",
+    date: "2026.07 - 2026.08",
+    href: "/project3/",
+    thumbnail: "/assets/thumbnails/project3_thumbnail.png",
+    tags: [{ label: "LK2.0", type: "secondary" }],
+  },
 ];
