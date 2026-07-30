@@ -44,6 +44,15 @@
     background: rgba(255, 255, 255, 0.01);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
+    overflow: hidden;
+    transition: height 180ms ease, padding-top 180ms ease, opacity 180ms ease, transform 180ms ease;
+  }
+  .portfolio-header.is-hidden {
+    height: 0;
+    padding-top: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
   }
   .portfolio-header__inner {
     height: 80px;
@@ -185,13 +194,17 @@
     overflow: hidden;
     background: #f4f5f6;
   }
-  .is-prototype-full .portfolio-header,
   .is-prototype-full .prototype-project-header,
   .is-prototype-full .prototype-info,
   .is-prototype-full .portfolio-footer {
     display: none;
   }
   .is-prototype-full .prototype-page {
+    min-height: calc(100svh - 96px);
+    height: calc(100svh - 96px);
+  }
+  .is-prototype-full .portfolio-header.is-hidden + .prototype-page,
+  .is-prototype-full .portfolio-header.is-hidden ~ .prototype-page {
     min-height: 100svh;
     height: 100svh;
   }
@@ -432,6 +445,7 @@
   var toastEl = document.querySelector(".toast");
   var capPreset = document.querySelector('[data-strip="preset"]');
   var capBlank = document.querySelector('[data-strip="blank"]');
+  var portfolioHeader = document.querySelector(".portfolio-header");
 
   var side = "after";      // before | after — 기본 진입: 개선 후
   var mode = "preset";     // preset(예시 보기) | blank(직접 해보기)
@@ -479,12 +493,40 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2500);
   }
 
+  var lastScrollTop = 0;
+  function setPortfolioHeaderHidden(hidden) {
+    if (portfolioHeader) portfolioHeader.classList.toggle("is-hidden", hidden);
+  }
+  function updatePortfolioHeader(scrollTop) {
+    if (!portfolioHeader) return;
+    var nextTop = Math.max(0, scrollTop || 0);
+    if (nextTop > lastScrollTop + 4 && nextTop > 24) setPortfolioHeaderHidden(true);
+    if (nextTop < lastScrollTop - 4) setPortfolioHeaderHidden(false);
+    if (nextTop <= 0) setPortfolioHeaderHidden(false);
+    lastScrollTop = nextTop;
+  }
+  function attachFrameScroll(frame) {
+    try {
+      var win = frame.contentWindow;
+      if (!win) return;
+      win.addEventListener("scroll", function () {
+        updatePortfolioHeader(win.scrollY || win.document.documentElement.scrollTop || 0);
+      }, { passive: true });
+    } catch (error) {}
+  }
+
   toggleBtns.forEach(function (b) { b.addEventListener("click", function () { setSide(b.dataset.value); }); });
   modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
   refreshBtn.addEventListener("click", function () {
     var f = frameOf(side);
     f.src = srcOf(side);   // 현재 보이는 쪽만 다시 로드 = 초기화
     showToast();
+  });
+  window.addEventListener("scroll", function () {
+    updatePortfolioHeader(window.scrollY || document.documentElement.scrollTop || 0);
+  }, { passive: true });
+  frames.forEach(function (frame) {
+    frame.addEventListener("load", function () { attachFrameScroll(frame); });
   });
 
   frames[0].src = srcOf("before");

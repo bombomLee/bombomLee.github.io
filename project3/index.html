@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="../tokens.css" />
-    <link rel="stylesheet" href="../site.css?v=20260727-1" />
+    <link rel="stylesheet" href="../site.css?v=20260730-1" />
   </head>
   <body>
     <div class="page-shell case-page-shell">
@@ -107,6 +107,21 @@
           </section>
         </div>
 
+        <aside class="case-prototype-cta case-prototype-cta--top-gap case-wrap" aria-label="프로토타입 안내">
+          <div class="case-prototype-cta-inner">
+            <p class="case-prototype-cta-text">
+              가격 패널 개선안을 프로토타입으로 비교해보세요.<br />
+              데스크톱과 모바일 화면을 함께 확인할 수 있습니다.
+            </p>
+            <a class="case-prototype-cta-button" href="../project3_prototype/prototype/settings/product/preview-viewer.html" target="_blank" rel="noreferrer" data-new-tab-link>
+              <span>프로토타입 새 탭 열기</span>
+              <svg class="case-prototype-cta-button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </aside>
+
         <section class="next-project" aria-label="다음 프로젝트" data-next-project data-current-project-id="project3"></section>
       </main>
 
@@ -121,6 +136,13 @@
         history.scrollRestoration = "manual";
         window.scrollTo(0, 0);
       }
+
+      document.querySelectorAll("[data-new-tab-link]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.open(link.href, "_blank", "noopener,noreferrer");
+        });
+      });
     </script>
   </body>
 </html>

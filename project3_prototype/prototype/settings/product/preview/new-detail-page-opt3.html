@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>쿠팡 로켓그로스 3기 — LK 2.0 상품 상세</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+  /* 스크롤바 숨김 — 스크롤 동작은 유지 */
+  html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  :root {
+    --bg-base: #f9f9f9;
+    --bg-surface: #ffffff;
+    --bg-surface-weak: #f9f9f9;
+    --bg-surface-inverse: #242424;
+
+    --fg-base: #242424;
+    --fg-weak: #787878;
+    --fg-disabled: #b2b2b2;
+    --fg-info: #0161b9;
+    --fg-critical: #bc0b28;
+
+    --border-base: #e4e4e4;
+    --fill-pale: #f1f1f1;
+    --fill-weak: #f9f9f9;
+
+    --gray-100: #f1f1f1;
+    --gray-150: #e4e4e4;
+    --gray-200: #d4d4d4;
+
+    --yellow-250: #f5c000;
+    --brand-50: #f0f4ff;
+    --brand-200: #cad6ff;
+    --brand-600: #0052fe;
+    --teal-50: #ecfdfa;
+
+    --badge-blue-bg: #edf1fc;
+    --badge-blue-fg: #0161b9;
+    --badge-yellow-bg: #faecd3;
+    --badge-yellow-fg: #8d5917;
+    --badge-subtle-bg: #f1f1f1;
+    --badge-subtle-fg: #242424;
+    --red-solid: #fd253d;            /* Figma fill/lkc-red — 새 판매조건 카드 배지·넛지 전용(기존 --fg-critical과 별도) */
+    --bg-surface-info: #f8f9fd;      /* 새 판매조건 카드 선택 시 배경 틴트 */
+
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    --shadow-resting-sm: 0 1px 2px 0 rgba(0,0,0,0.04);
+    --shadow-floating-lg:
+      0 24px 32px -8px rgba(0,0,0,0.06),
+      0 8px 16px -4px rgba(0,0,0,0.04),
+      0 1px 1px 0 rgba(0,0,0,0.02);
+
+    --gnb-height: 88px;
+    --font: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    color: var(--fg-base);
+    background: var(--bg-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "tnum";
+  }
+  main::after {
+    content: "";
+    display: block;
+    height: 120px;
+    background: var(--bg-base);
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: transparent; padding: 0; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  h1,h2,h3,h4,h5,h6 { margin: 0; font-weight: 650; }
+
+  /* ========== Figma Icon (inline SVG sprite + <use>) ========== */
+  .ficon {
+    display: inline-block;
+    fill: currentColor;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* ========== GNB ========== */
+  .gnb {
+    background: #fff;
+    height: var(--gnb-height);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .gnb__inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1600px;
+    height: 100%;
+    padding: 0 80px;
+  }
+  .gnb__logo {
+    height: 60px;
+    margin-right: 12px;
+    display: flex; align-items: center;
+  }
+  .gnb__logo img { height: 44px; width: auto; display: block; }
+  .gnb__menu { display: flex; align-items: center; flex: 1; padding-left: 32px; gap: 0; }
+  .gnb__menu a {
+    height: 40px; padding: 0 15px;
+    border-radius: 10px;
+    display: inline-flex; align-items: center;
+    font-size: 16px; font-weight: 700; color: #000;
+  }
+  .gnb__menu a:hover { background: rgba(0,0,0,0.04); }
+  .gnb__right { display: flex; align-items: center; gap: 4px; }
+  .gnb__icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #242424;
+  }
+  .gnb__icon-btn:hover { background: rgba(0,0,0,0.04); }
+
+  /* ========== Page shell ========== */
+  .page { background: var(--bg-base); padding-top: 32px; }
+  .panel-content {
+    width: 100%;
+    max-width: 1216px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    column-gap: 24px;
+    align-items: start;
+  }
+  .scrollable { display: flex; flex-direction: column; gap: 24px; }
+
+  /* ========== Cards ========== */
+  .card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-resting-sm);
+    padding: 24px;
+  }
+
+  /* ========== Section 1: Thumbnail + title ========== */
+  .thumbnail {
+    width: 100%;
+    aspect-ratio: 824 / 464;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(120deg, #c98aa6 0%, #9a6cb0 45%, #6f5aa6 100%);
+    margin-bottom: 24px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumbnail::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.2); }
+  .thumbnail__title {
+    position: relative; text-align: center; color: #fff;
+    font-size: 34px; line-height: 1.4; font-weight: 650; padding: 24px;
+  }
+  .product-title { font-size: 28px; line-height: 39px; font-weight: 650; margin-bottom: 8px; }
+  .review-bar { display: flex; align-items: center; }
+  .review-bar .left { display: flex; flex: 1; align-items: center; gap: 4px; }
+  .review-bar .right { display: flex; gap: 8px; align-items: center; }
+  .review-bar .rating-num { font-size: 17.5px; line-height: 25px; font-weight: 650; margin-left: 4px; }
+  .review-bar .rating-count { font-size: 14px; line-height: 20px; color: var(--fg-weak); }
+  .ghost-icon-btn {
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-sm);
+    color: var(--fg-base);
+  }
+  .ghost-icon-btn:hover { background: rgba(0,0,0,0.04); }
+  .star-icon { color: var(--yellow-250); width: 20px; height: 20px; }
+  .star-icon-sm { color: var(--yellow-250); width: 16px; height: 16px; }
+  .star-empty { color: var(--gray-200); width: 16px; height: 16px; }
+
+  /* ========== Section 2: Intro card with sticky tab ========== */
+  .intro-card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-resting-sm);
+    padding: 0 24px 24px;
+    position: relative;
+  }
+  .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #fff;
+    margin: 0 -24px;
+    padding: 24px 24px 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  .tab-bar__list {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border-bottom: 1px solid var(--border-base);
+    position: relative;
+  }
+  .tab-bar__list button {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--fg-base);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .tab-bar__list button.active {
+    font-weight: 650;
+    border-bottom-color: var(--fg-base);
+  }
+
+  .intro-section { padding-top: 40px; }
+  .intro-section .h-block { font-size: 15.5px; line-height: 22px; font-weight: 650; margin-bottom: 8px; }
+  .intro-section .h-block:not(:first-child) { margin-top: 28px; }
+  .intro-section .body { font-size: 14px; line-height: 22px; color: var(--fg-base); }
+  .divider { height: 1px; background: var(--border-base); margin-top: 40px; }
+
+  /* ========== Curriculum (740:32746) ========== */
+  .curri {
+    padding-top: 40px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  /* Title row */
+  .curri__head { display: flex; align-items: center; gap: 10px; }
+  .curri__head h2 {
+    flex: 1;
+    font-size: 17.5px; line-height: 25px; font-weight: 650;
+    color: var(--fg-base);
+  }
+  .curri__toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 4px;
+    height: 32px; padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fg-base);
+    font-size: 14px; line-height: 20px; font-weight: 525;
+  }
+  .curri__toggle:hover { background: rgba(0,0,0,0.04); }
+  .curri__toggle-icon { width: 16px; height: 16px; }
+
+  /* 콘텐츠 구성 박스 (730:38237) — bg surface-weak, padding 16, gap 12, radius 8 */
+  .curri-summary {
+    background: var(--bg-surface-weak);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .curri-summary__head {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .curri-summary__title {
+    flex: 1;
+    font-size: 14px; line-height: 20px; font-weight: 525;
+    color: var(--fg-base);
+  }
+  .curri-summary__chev {
+    width: 20px; height: 20px;
+    color: var(--fg-base); flex-shrink: 0;
+  }
+  .curri-summary__list { display: flex; flex-direction: column; gap: 8px; }
+  .curri-summary__row { display: flex; align-items: center; gap: 8px; }
+  .curri-summary__icon {
+    width: 16px; height: 16px;
+    color: var(--fg-weak); flex-shrink: 0;
+  }
+  .curri-summary__label {
+    min-width: 80px;
+    font-size: 14px; line-height: 20px; font-weight: 400;
+    color: var(--fg-weak);
+    flex-shrink: 0;
+  }
+  .curri-summary__value {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 4px;
+    font-size: 14px; line-height: 20px; font-weight: 400;
+    color: var(--fg-base);
+  }
+  .curri-summary__value-tail { flex: 1; min-width: 0; }
+
+  /* 섹션 박스 리스트 (1871:116039) — gap 16 */
+  .curri-list { display: flex; flex-direction: column; gap: 16px; }
+
+  /* 섹션 박스 (740:32246 / 747:24054) — bg #fff, border, radius 8, overflow clip */
+  .curri-box {
+    background: #fff;
+    border: 1px solid var(--border-base);
+    border-radius: 8px;
+    overflow: clip;
+    display: flex; flex-direction: column;
+  }
+
+  /* 박스 헤더 (740:32216) — bg #f9f9f9, min-h 48, px 16, border-bottom */
+  .curri-box__head {
+    display: flex; align-items: center;
+    background: var(--fill-weak);
+    min-height: 48px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border-base);
+    cursor: pointer;
+  }
+  .curri-box--collapsed .curri-box__head { border-bottom: none; }
+  .curri-box__title {
+    flex: 1;
+    font-size: 14px; line-height: 20px; font-weight: 650;
+    color: var(--fg-base);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .curri-box__chev {
+    width: 20px; height: 20px;
+    color: var(--fg-base); flex-shrink: 0;
+  }
+
+  /* 박스 본문 리스트 (740:31719) */
+  .curri-box__list { display: flex; flex-direction: column; }
+  .curri-box--collapsed .curri-box__list { display: none; }
+
+  /* 박스 row (740:32225 등) — bg #fff, border-bottom, min-h 64, p 12 16, gap 4, flex column justify-center */
+  .curri-box__row {
+    background: #fff;
+    border-bottom: 1px solid var(--border-base);
+    min-height: 64px;
+    padding: 12px 16px;
+    display: flex; flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+  }
+  .curri-box__row--single { gap: 0; }
+
+  /* item info row — gap 4, align center */
+  .curri-box__row-info { display: flex; align-items: center; gap: 4px; }
+  .curri-box__row-icon {
+    width: 16px; height: 16px;
+    color: var(--fg-base); flex-shrink: 0;
+  }
+  .curri-box__row-title {
+    flex: 1; min-width: 0;
+    font-size: 14px; line-height: 20px; font-weight: 400;
+    color: var(--fg-base);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .curri-box__row-time {
+    font-size: 12.5px; line-height: 18px; font-weight: 400;
+    color: var(--fg-weak);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .curri-box__row-sub {
+    font-size: 12.5px; line-height: 18px; font-weight: 400;
+    color: var(--fg-weak);
+  }
+
+  /* ========== Reviews ========== */
+  .reviews { padding-top: 40px; }
+  .reviews__title { font-size: 17.5px; font-weight: 650; line-height: 25px; margin-bottom: 12px; }
+  .reviews__rating { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .reviews__rating .num { font-size: 17.5px; font-weight: 650; }
+  .reviews__rating .total { font-size: 13px; color: var(--fg-weak); margin-left: 4px; }
+
+  .review-item { padding: 16px 0; border-top: 1px solid var(--border-base); }
+  .review-item:first-of-type { border-top: none; padding-top: 0; }
+  .review-item__head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .review-item__name { font-size: 14px; font-weight: 650; }
+  .review-item__edit-icons { margin-left: auto; display: flex; gap: 8px; color: var(--fg-weak); }
+  .review-item__icon-btn { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+  .review-item__stars-row { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .review-item__stars { display: inline-flex; gap: 1px; }
+  .review-item__date { font-size: 12.5px; color: var(--fg-weak); margin-left: 4px; }
+  .review-item__mine { font-size: 12.5px; color: var(--fg-info); margin-left: 8px; font-weight: 525; }
+  .review-item__body { font-size: 14px; line-height: 22px; color: var(--fg-base); }
+  .review-item__more {
+    display: inline-flex; align-items: center; gap: 2px;
+    margin-top: 6px;
+    font-size: 12.5px; color: var(--fg-weak);
+  }
+  .review-item__more svg { width: 14px; height: 14px; }
+
+  .review-more {
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    height: 40px;
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    background: #fff;
+    font-size: 14px; font-weight: 525; color: var(--fg-base);
+    margin-top: 16px;
+  }
+  .review-more:hover { background: rgba(0,0,0,0.02); }
+
+  /* ========== Teacher ========== */
+  .teacher { padding-top: 40px; }
+  .teacher__title { font-size: 17.5px; font-weight: 650; line-height: 25px; margin-bottom: 16px; }
+  .teacher__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .teacher-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    background: #fff;
+  }
+  .teacher-card__avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    flex-shrink: 0;
+  }
+  .teacher-card__name { font-size: 15.5px; font-weight: 650; line-height: 22px; margin-bottom: 4px; }
+  .teacher-card__role { font-size: 13px; color: var(--fg-weak); line-height: 18px; }
+
+  /* ========== Q&A ========== */
+  .qa { padding-top: 40px; }
+  .qa__title { font-size: 17.5px; font-weight: 650; line-height: 25px; margin-bottom: 16px; }
+  .qa-input {
+    display: flex; gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    background: #fff;
+    margin-bottom: 24px;
+  }
+  .qa-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    flex-shrink: 0;
+  }
+  .qa-input__col {
+    flex: 1;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .qa-input__placeholder {
+    flex: 1;
+    border: none; outline: none; resize: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px; line-height: 22px;
+    min-height: 44px;
+  }
+  .qa-input__placeholder::placeholder { color: var(--fg-weak); }
+  .qa-input__actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .qa-btn {
+    height: 32px; padding: 0 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 525;
+    background: var(--fill-pale);
+    color: var(--fg-disabled);
+  }
+  .qa-btn--cancel { background: #fff; border: 1px solid var(--border-base); color: var(--fg-base); }
+  .qa-btn--primary { background: var(--brand-600); color: #fff; }
+  .qa-btn:disabled, .qa-btn[disabled] { background: var(--fill-pale); color: var(--fg-disabled); cursor: not-allowed; }
+
+  .qa-list { display: flex; flex-direction: column; gap: 16px; }
+  .qa-item { display: flex; gap: 12px; position: relative; }
+  .qa-item__col { flex: 1; }
+  .qa-item__head {
+    display: flex; align-items: center; gap: 4px;
+    margin-bottom: 4px;
+  }
+  .qa-item__name { font-size: 14px; font-weight: 650; }
+  .qa-item__time { font-size: 12.5px; color: var(--fg-weak); margin-left: 4px; }
+  .qa-item__menu {
+    margin-left: auto;
+    width: 24px; height: 24px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--fg-weak);
+  }
+  .qa-item__body { font-size: 14px; line-height: 22px; white-space: pre-line; }
+  .qa-item__actions { display: flex; gap: 12px; margin-top: 8px; align-items: center; }
+  .qa-item__like {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; color: var(--fg-weak);
+  }
+  .qa-item__like svg { width: 14px; height: 14px; }
+  .qa-item__reply { font-size: 13px; color: var(--fg-weak); font-weight: 525; }
+  .qa-item__reply-toggle { font-size: 13px; color: var(--fg-weak); display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; }
+  .qa-item__reply-toggle svg { width: 14px; height: 14px; }
+
+  .qa-reply-input {
+    display: flex; gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    background: #fff;
+    margin-top: 12px;
+  }
+  .qa-reply-input__col { flex: 1; }
+  .qa-reply-input input {
+    width: 100%;
+    border: none; outline: none; background: transparent;
+    font-family: inherit; font-size: 14px; line-height: 20px;
+    min-height: 28px;
+  }
+  .qa-reply-input input::placeholder { color: var(--fg-weak); }
+  .qa-reply-input__actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+
+  .qa-menu-dropdown {
+    position: absolute;
+    top: 24px; right: 0;
+    min-width: 96px;
+    background: #fff;
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.08), 0 1px 1px rgba(0,0,0,0.04);
+    padding: 6px;
+    z-index: 2;
+  }
+  .qa-menu-dropdown__item {
+    display: block; width: 100%;
+    padding: 8px 10px;
+    text-align: left;
+    border-radius: var(--radius-sm);
+    font-size: 14px; line-height: 20px; color: var(--fg-base);
+  }
+  .qa-menu-dropdown__item:hover { background: rgba(0,0,0,0.04); }
+
+  /* ========== Recommended ========== */
+  .recom { padding-top: 40px; padding-bottom: 0; }
+  .recom__title { font-size: 17.5px; font-weight: 650; line-height: 25px; margin-bottom: 16px; }
+  .recom__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .recom-card { display: flex; flex-direction: column; gap: 8px; }
+  .recom-card__img {
+    width: 100%;
+    aspect-ratio: 1 / 0.75;
+    background: var(--gray-100);
+    border-radius: var(--radius-md);
+  }
+  .recom-card__title {
+    font-size: 13px; line-height: 18px; font-weight: 525;
+    color: var(--fg-base);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ========== Sticky Price Panel ========== */
+  .sticky-col {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+  .price-panel {
+    background: #fff;
+    border: 1px solid var(--border-base);   /* Figma 72-24018 — 헤더 없어진 패널에 자체 테두리 추가 */
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-floating-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: calc(100vh - var(--gnb-height) - 64px);
+    position: relative;
+  }
+  /* 카드 + 추가구성이 함께 스크롤되는 영역(Figma 72-24021 section/offer2) */
+  .panel-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex; flex-direction: column;
+  }
+  .panel-scroll::-webkit-scrollbar { width: 6px; }
+  .panel-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+  .panel-scroll::-webkit-scrollbar-track { background: transparent; }
+  .offer-list { display: flex; flex-direction: column; }
+
+  /* 추가 구성 필드(Figma 72-24028) — 카드 리스트 아래, 구분선으로 분리, 각 필드는 라벨+Select 트리거 */
+  .panel-extras { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--border-base); }
+  .panel-extras:empty { display: none; }
+  .panel-extra { display: flex; flex-direction: column; gap: 4px; padding: 0 16px; }
+  .panel-extra__label { font-size: 14px; line-height: 20px; color: var(--fg-base); }
+  .panel-extra__label .required { color: var(--fg-critical); }
+  .panel-extra__select {
+    width: 100%; height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    background: #fff;
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+  }
+  .panel-extra__select > span {
+    flex: 1; min-width: 0;
+    text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 15.5px; line-height: 22px; color: var(--fg-weak);
+  }
+  .panel-extra__select--value > span { color: var(--fg-base); }
+  .panel-extra__chev { width: 18px; height: 18px; color: var(--fg-weak); flex-shrink: 0; }
+  .panel-extra__help { font-size: 12.5px; line-height: 18px; color: var(--fg-weak); }   /* 필수 안내(모달 dialog-option__help와 동일 문구) */
+  /* 구매불가 판매조건 카드 선택 시: 추가구성 셀렉터 전체 disabled(Figma 63-22265 LKC Select disabled)
+     — bg rgba(0,0,0,0.05) / border #e4e4e4 / placeholder·chevron #b2b2b2, 클릭 불가(모달 미오픈) */
+  .panel-extra__select:disabled { background: rgba(0,0,0,0.05); border-color: var(--border-base); cursor: not-allowed; }
+  .panel-extra__select:disabled > span,
+  .panel-extra__select--value:disabled > span { color: var(--fg-disabled); }
+  .panel-extra__select:disabled .panel-extra__chev { color: var(--fg-disabled); }
+
+  /* 판매조건 카드 — Figma 28-20375 신규: 박스형 카드 → 구분선(divider)만 있는 플랫 리스트로 전환.
+     선택/미선택은 배경 틴트 + 라디오 상태만 다르고, 콘텐츠(가격·총액·태그)는 완전히 동일하게 노출된다. */
+  .offer-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-base);
+  }
+  .offer-row:last-child { border-bottom: 0; }
+  .offer-row--selected { background: var(--bg-surface-info); }
+
+  /* 라디오 (LKC Radio md, Figma 28-16109/28-16810) */
+  .offer-radio {
+    width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-base);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .offer-radio--checked { background: #525252; border-color: transparent; }
+  /* 모달에서 구매불가(오픈예정/매진/마감) 카드 선택 차단 시(Figma 72-23700) */
+  .offer-radio--disabled { background: rgba(0,0,0,0.05); border-color: var(--border-base); }
+  .offer-row--radio-disabled { cursor: not-allowed; }
+  .offer-radio__dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: #fff; }
+
+  .offer__body { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }   /* OPT2: (배지+이름+가격) 그룹 ↔ 태그 그룹 = 8 */
+  .offer__pricegrp { display: flex; flex-direction: column; gap: 4px; width: 100%; }         /* OPT2: 배지+이름 ↔ 가격 = 4 */
+  .offer__top { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .offer__badges { display: flex; flex-wrap: wrap; gap: 4px; }
+  .offer__name { font-size: 14px; line-height: 20px; font-weight: 525; color: var(--fg-base); }
+
+  /* 상태 배지 — 마감임박/매진임박=레드 솔리드, 오픈예정=옐로 서틀(카운트다운 내장) */
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 0 6px; min-height: 20px;
+    border-radius: var(--radius-xs);
+    font-size: 12.5px; line-height: 18px; font-weight: 400;
+  }
+  .status-badge--red { background: var(--red-solid); color: #fff; }
+  .status-badge--yellow { background: var(--badge-yellow-bg); color: var(--badge-yellow-fg); }
+  .status-badge--dark { background: #242424; color: #fff; }   /* 완전 매진/마감(Figma 28-16693) — 임박과 달리 검정 솔리드 */
+  .status-badge--blue-solid { background: #0187fd; color: #fff; font-variant-numeric: tabular-nums; }   /* OPT3: 마감임박/매진임박 파랑 솔리드 배지(Figma badge/blue-solid) */
+  .status-badge svg { width: 12px; height: 12px; }
+  /* 완전 매진/마감: 상태 배지는 그대로, 나머지(티어배지·이름·가격·태그)만 50% dim (Figma 28-16693) */
+  .offer__dim { opacity: 0.5; }
+
+  .offer__price-row { display: flex; flex-direction: column; }
+  .offer__inst-row { display: flex; align-items: center; gap: 2px; }
+  .offer__inst { font-size: 11px; line-height: 15px; color: var(--fg-weak); }
+  .offer__inst-disc { font-size: 11px; line-height: 15px; color: var(--red-solid); font-weight: 650; }
+  .offer__inst-strike { font-size: 11px; line-height: 15px; color: var(--fg-weak); text-decoration: line-through; }
+  .offer__price-main { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+  /* OPT2: 할인율 인라인(가격 앞, 빨강 17.5px) + 총액 괄호 인라인(회색) + 마감/매진임박 파랑 넛지 줄 */
+  .offer__disc-inline { font-size: 17.5px; line-height: 25px; color: var(--red-solid); font-weight: 650; margin-right: 2px; }
+  .offer__total-inline { font-size: 11px; line-height: 15px; color: var(--fg-weak); margin-left: 4px; }
+  .offer__blue-nudge { font-size: 12.5px; line-height: 18px; color: #027ae6; font-weight: 650; font-variant-numeric: tabular-nums; }
+  /* line-height 고정 — 내부 baseline 정렬(월/숫자/원)로 박스 높이가 들쭉날쭉해지는 걸 막아, 넛지 텍스트가 숫자 기준 정확히 중앙에 오도록 함 */
+  .offer__final { display: inline-flex; align-items: baseline; gap: 0; line-height: 31px; color: var(--fg-base); font-weight: 650; white-space: nowrap; }
+  .offer__final .won { font-size: 14px; line-height: 20px; font-weight: 650; }
+  .offer__final .num { font-size: 22px; line-height: 31px; font-weight: 650; }
+  .offer__nudge-text { font-size: 12.5px; line-height: 18px; color: var(--red-solid); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .offer__total { font-size: 11px; line-height: 15px; color: var(--fg-weak); }
+
+  /* 태그 줄 — 선택/미선택/구매불가 여부와 무관하게 항상 동일하게 노출(잔여·판매기간·수강기간) */
+  .offer__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .offer__tag { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; line-height: 15px; color: var(--fg-weak); white-space: nowrap; }
+  .offer__tag svg { width: 14px; height: 14px; }
+  .offer__tag-divider { width: 1px; height: 11px; background: var(--border-base); }
+
+  /* 판매조건 1개: 라디오·구분선 없이 콘텐츠만 직접 표시(Figma 72-23702 — 복수카드와 동일한 배지/가격/태그 구조, 별도 배너 없음) */
+  /* 부모(offer-list/dialog__col--price)가 padding 0이므로 단일 카드는 자체 여백 보유(Figma Price-Option px-16 py-12) */
+  .offer--single { display: flex; flex-direction: column; padding: 12px 16px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 0 6px;
+    min-height: 20px;
+    border-radius: var(--radius-xs);
+    font-size: 12.5px; line-height: 18px;
+    font-weight: 400;
+  }
+  .badge svg { width: 12px; height: 12px; }
+  .badge--blue   { background: var(--badge-blue-bg);   color: var(--badge-blue-fg); }
+  .badge--yellow { background: var(--badge-yellow-bg); color: var(--badge-yellow-fg); }
+  .badge--subtle { background: var(--badge-subtle-bg); color: var(--badge-subtle-fg); }
+
+  .buy-section {
+    padding: 16px;
+    background: #fff;
+    position: relative;
+    z-index: 2;
+  }
+  .cta-button {
+    width: 100%;
+    height: 40px;
+    background: var(--brand-600);
+    color: #fff;
+    border-radius: var(--radius-md);
+    font-size: 15.5px; line-height: 22px;
+    font-weight: 525;
+  }
+  .cta-button:hover { filter: brightness(0.95); }
+
+  /* 가격패널 스크롤 시 CTA 위 그림자(Figma 63-22265 scroll indicator) — 이전엔 없는 PNG를 참조해 아무 효과도 없었음 */
+  .scroll-indicator {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 72px;   /* buy-section 실측 높이(padding 16+16 + 버튼 40) 바로 위에 붙도록 */
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.03) 100%);
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity .15s linear;
+  }
+  .scroll-indicator.hidden { opacity: 0; }
+
+  /* ========== Purchase Dialog (2437:210924) ========== */
+  .dialog-overlay {
+    position: fixed; inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px;
+  }
+  .dialog-overlay[hidden] { display: none; }
+
+  .dialog {
+    width: 100%;
+    max-width: 960px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-floating-lg);
+  }
+
+  .dialog__header {
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border-base);
+    display: flex; align-items: center;
+  }
+  .dialog__title { font-size: 14px; line-height: 20px; font-weight: 650; color: var(--fg-base); }
+
+  .dialog__body {
+    height: 500px;
+    display: grid;
+    grid-template-columns: 320px 320px 320px;
+  }
+
+  .dialog__col {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex; flex-direction: column;
+  }
+  .dialog__col::-webkit-scrollbar { width: 6px; }
+  .dialog__col::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+  .dialog__col::-webkit-scrollbar-track { background: transparent; }
+
+  /* Column 1: 가격 선택 — 카드(.offer-row)가 자체 padding+divider를 가지므로 컬럼 자체는 여백 없이 카드가 상하좌우로 꽉 차게 */
+  .dialog__col--price {
+    padding: 0;
+    border-right: 1px solid var(--border-base);
+  }
+
+  /* Column 2: 옵션 선택 — outer bg #f9f9f9 + inner white card */
+  .dialog__col--options {
+    background: var(--bg-surface-weak);
+    border-right: 1px solid var(--border-base);
+    padding: 0;
+  }
+  .dialog__col--options-inner {
+    background: #fff;
+    flex: 1 0 0;
+    min-height: 0;
+    padding: 16px;
+    display: flex; flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .dialog-option { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .dialog-option__label {
+    display: inline-flex; align-items: flex-start; gap: 2px;
+    font-size: 14px; line-height: 20px; font-weight: 400;
+    color: var(--fg-base);
+  }
+  .dialog-option__label .required { color: var(--fg-critical); }
+  .dialog-option__select {
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    padding: 1px 9px;
+    border: 1px solid var(--border-base);
+    border-radius: 6px;
+    background: #fff;
+    display: flex; align-items: center; gap: 4px;
+    font-size: 14px; line-height: 20px;
+    color: var(--fg-weak);
+    cursor: pointer;
+  }
+  .dialog-option__select > span {
+    flex: 1; min-width: 0;
+    text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+    text-align: left;
+  }
+  .dialog-option__chev { width: 16px; height: 16px; color: var(--fg-weak); flex-shrink: 0; }
+  .dialog-option__help {
+    font-size: 12.5px; line-height: 18px;
+    color: var(--fg-weak);
+  }
+
+  /* Column 3: 결제 금액 — 컬럼 bg #f9f9f9, 옵션 블록은 #fff */
+  .dialog__col--total {
+    background: var(--bg-surface-weak);
+    overflow: clip;
+    display: flex; flex-direction: column;
+  }
+  .dialog-total__sections {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex; flex-direction: column;
+  }
+  .dialog-total__top {
+    background: transparent;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+    border-bottom: 1px solid var(--border-base);
+    flex-shrink: 0;
+  }
+  .dialog-total__product {
+    font-size: 15.5px; line-height: 22px; font-weight: 650;
+    color: var(--fg-base);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .dialog-total__row {
+    display: flex; align-items: center; gap: 4px; width: 100%;
+  }
+  .dialog-total__label {
+    flex: 1;
+    font-size: 12.5px; line-height: 18px;
+    color: var(--fg-weak);
+  }
+  .dialog-total__price { display: inline-flex; gap: 4px; align-items: baseline; }
+  .dialog-total__strike {
+    text-decoration: line-through;
+    color: var(--fg-weak);
+    font-size: 12.5px; line-height: 18px;
+  }
+  .dialog-total__final {
+    font-size: 12.5px; line-height: 18px;
+    color: var(--fg-base);
+  }
+  .dialog-total__bottom {
+    background: #fff;
+    padding: 16px;
+    border-top: 1px solid var(--border-base);
+    display: flex; align-items: center; gap: 2px;
+  }
+  .dialog-total__bottom-label {
+    flex: 1;
+    font-size: 14px; line-height: 20px; font-weight: 525;
+    color: var(--fg-base);
+  }
+  .dialog-total__bottom-price {
+    display: inline-flex; align-items: baseline; gap: 0;
+    color: #0040c4; font-weight: 650;
+    white-space: nowrap;
+  }
+  .dialog-total__bottom-price .num { font-size: 22px; line-height: 31px; }
+  .dialog-total__bottom-price .won { font-size: 22px; line-height: 31px; }
+
+  /* Footer */
+  .dialog__footer {
+    height: 72px;
+    padding: 16px;
+    border-top: 1px solid var(--border-base);
+    display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  }
+  .dialog-btn {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 14px; line-height: 20px; font-weight: 525;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .dialog-btn--outlined {
+    background: #fff;
+    border: 1px solid var(--border-base);
+    color: var(--fg-base);
+  }
+  .dialog-btn--primary {
+    background: var(--brand-600);
+    color: #fff;
+    border: 1px solid var(--brand-600);
+  }
+
+  /* Body 스크롤 잠금 클래스 */
+  body.dialog-open { overflow: hidden; }
+
+  /* Select trigger: 텍스트 색은 placeholder/value 따라 분기 */
+  .dialog-option__select[data-state="value"] {
+    color: var(--fg-base);
+  }
+  .dialog-option__select[data-state="open"] {
+    border-color: var(--fg-base);
+  }
+
+  /* ===== Dropdown panel ===== */
+  .dialog-option { position: relative; }
+  .dialog-dropdown {
+    position: absolute;
+    top: calc(20px + 4px + 32px + 6px); /* label(20) + gap(4) + select(32) + 6 offset */
+    left: 0; right: 0;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid var(--border-base);
+    border-radius: 8px;
+    box-shadow: var(--shadow-floating-md);
+    padding: 5px;
+    display: none;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .dialog-option.is-open .dialog-dropdown { display: block; }
+
+  .dialog-dropdown__item {
+    width: 100%;
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px;
+    min-height: 52px;
+    border-radius: 6px;
+    text-align: left;
+    background: transparent;
+    cursor: pointer;
+  }
+  .dialog-dropdown__item:hover { background: rgba(0,0,0,0.04); }
+  .dialog-dropdown__item--disabled { cursor: not-allowed; }
+  .dialog-dropdown__item--disabled .dialog-dropdown__main { opacity: 0.3; }
+  .dialog-dropdown__item--disabled:hover { background: transparent; }
+
+  .dialog-dropdown__check {
+    width: 18px; height: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: transparent;
+  }
+  .dialog-dropdown__item--selected .dialog-dropdown__check {
+    color: var(--fg-base);
+  }
+  .dialog-dropdown__check svg { width: 18px; height: 18px; fill: currentColor; }
+  .dialog-dropdown__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .dialog-dropdown__name { font-size: 14px; line-height: 20px; color: var(--fg-base); font-weight: 400; }
+  /* 가격+잔여수량 한 줄(Figma 1142-80450) — 이름 아래, 이름과 같은 너비에서 좌/우 배치 */
+  .dialog-dropdown__detail { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .dialog-dropdown__detail--remain-only { justify-content: flex-end; }   /* 가격 없이 잔여만 있으면 우측 정렬 */
+  .dialog-dropdown__price { font-size: 14px; line-height: 20px; color: var(--fg-weak); white-space: nowrap; }
+  .dialog-dropdown__remaining {
+    font-size: 14px; line-height: 20px; color: var(--fg-weak);
+    flex-shrink: 0; white-space: nowrap;
+  }
+
+  /* ===== 선택된 옵션 블록 (결제 컬럼) ===== */
+  .dialog-total__selected {
+    background: transparent;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-base);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .dialog-total__selected-head {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .dialog-total__selected-label {
+    flex: 1; min-width: 0;
+    font-size: 15.5px; line-height: 22px; font-weight: 650;
+    color: var(--fg-base);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .dialog-total__selected-close {
+    width: 16px; height: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--fg-base);
+    cursor: pointer;
+  }
+  .dialog-total__selected-close svg { width: 16px; height: 16px; }
+  .dialog-total__selected-row {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12.5px; line-height: 18px;
+  }
+  .dialog-total__selected-row .name { flex: 1; min-width: 0; color: var(--fg-weak); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dialog-total__selected-row .price { color: var(--fg-base); flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- ===================== SVG Icon Sprite (from Figma assets) ===================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 20.0002 21.9965">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M5.05033 2.05025C6.36309 0.737498 8.14356 0 10.0001 0C11.8566 0 13.6371 0.737498 14.9498 2.05025C16.2626 3.36301 17.0001 5.14349 17.0001 7C17.0001 10.3527 17.7171 12.4346 18.378 13.6461C18.7098 14.2544 19.0329 14.6535 19.2573 14.8904C19.3698 15.0091 19.4581 15.0878 19.5114 15.1322C19.538 15.1544 19.5558 15.168 19.5635 15.1737C19.5647 15.1746 19.5657 15.1753 19.5664 15.1758C19.9249 15.4221 20.0835 15.8725 19.9572 16.2898C19.8295 16.7115 19.4407 17 19.0001 17H1.00008C0.559411 17 0.170684 16.7115 0.0429858 16.2898C-0.0833568 15.8725 0.0752824 15.4221 0.433767 15.1758C0.434469 15.1753 0.435424 15.1746 0.436625 15.1737C0.444325 15.168 0.462178 15.1544 0.4888 15.1322C0.542016 15.0878 0.6304 15.0091 0.742875 14.8904C0.967304 14.6535 1.29039 14.2544 1.62218 13.6461C2.28301 12.4346 3.00008 10.3527 3.00008 7C3.00008 5.14348 3.73758 3.36301 5.05033 2.05025ZM0.443875 15.169C0.443954 15.1689 0.444033 15.1688 0.444112 15.1688C0.444107 15.1688 0.444103 15.1688 0.444099 15.1688L0.443875 15.169ZM3.1494 15H16.8508C16.7747 14.8753 16.6983 14.7434 16.6222 14.6039C15.783 13.0654 15.0001 10.6473 15.0001 7C15.0001 5.67392 14.4733 4.40215 13.5356 3.46447C12.5979 2.52678 11.3262 2 10.0001 2C8.674 2 7.40223 2.52678 6.46454 3.46447C5.52686 4.40215 5.00008 5.67392 5.00008 7C5.00008 10.6473 4.21715 13.0654 3.37797 14.6039C3.30188 14.7434 3.22549 14.8753 3.1494 15ZM7.76831 19.135C8.24603 18.8579 8.85796 19.0205 9.13508 19.4982C9.22298 19.6498 9.34916 19.7756 9.50097 19.863C9.65277 19.9504 9.82489 19.9965 10.0001 19.9965C10.1753 19.9965 10.3474 19.9504 10.4992 19.863C10.651 19.7756 10.7772 19.6498 10.8651 19.4982C11.1422 19.0205 11.7541 18.8579 12.2318 19.135C12.7096 19.4121 12.8722 20.024 12.5951 20.5018C12.3314 20.9564 11.9528 21.3337 11.4974 21.5961C11.042 21.8584 10.5256 21.9965 10.0001 21.9965C9.47451 21.9965 8.95816 21.8584 8.50274 21.5961C8.04731 21.3337 7.66879 20.9564 7.40508 20.5018C7.12796 20.024 7.29058 19.4121 7.76831 19.135Z"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 18 20">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 2C7.34315 2 6 3.34315 6 5C6 6.65685 7.34315 8 9 8C10.6569 8 12 6.65685 12 5C12 3.34315 10.6569 2 9 2ZM4 5C4 2.23858 6.23858 0 9 0C11.7614 0 14 2.23858 14 5C14 7.76142 11.7614 10 9 10C6.23858 10 4 7.76142 4 5ZM1.46447 13.4645C2.40215 12.5268 3.67392 12 5 12H13C14.3261 12 15.5979 12.5268 16.5355 13.4645C17.4732 14.4021 18 15.6739 18 17V19C18 19.5523 17.5523 20 17 20C16.4477 20 16 19.5523 16 19V17C16 16.2044 15.6839 15.4413 15.1213 14.8787C14.5587 14.3161 13.7956 14 13 14H5C4.20435 14 3.44129 14.3161 2.87868 14.8787C2.31607 15.4413 2 16.2044 2 17V19C2 19.5523 1.55228 20 1 20C0.447715 20 0 19.5523 0 19V17C0 15.6739 0.526784 14.4021 1.46447 13.4645Z"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 20 20">
+    <path d="M10.5151 0.942485C10.4072 0.894811 10.2934 0.861989 10.1766 0.845642L9.99996 0.833435C9.82165 0.833435 9.64589 0.870867 9.48401 0.942485L9.32694 1.02549C9.17564 1.1195 9.04656 1.24399 8.9469 1.39008L8.85738 1.54307L8.85657 1.54388L6.93274 5.44281C6.86565 5.57853 6.76631 5.69562 6.64384 5.78461C6.55183 5.85144 6.44861 5.90062 6.33948 5.93028L6.2288 5.95388L1.92785 6.58213L1.7537 6.61957C1.63986 6.65236 1.53107 6.7008 1.43062 6.76361L1.28658 6.86859C1.14938 6.98386 1.03818 7.12617 0.960243 7.28607L0.893512 7.45127C0.819829 7.6784 0.81211 7.9219 0.869911 8.15358C0.927472 8.38415 1.04856 8.59354 1.21903 8.75905L1.21822 8.75987L4.33183 11.7905L4.40832 11.8743C4.47915 11.9624 4.53349 12.0632 4.56864 12.1713C4.60378 12.2795 4.61891 12.3928 4.6134 12.5058L4.60119 12.6181L3.86714 16.8979L3.84924 17.0745C3.84317 17.2522 3.87408 17.4301 3.9412 17.5961C4.03065 17.8173 4.18042 18.0092 4.37333 18.1495C4.56619 18.2897 4.79467 18.3726 5.03251 18.3896C5.27045 18.4065 5.50852 18.3563 5.71936 18.2447L5.71854 18.2439L9.56539 16.2224L9.56457 16.2216C9.69847 16.1514 9.84794 16.1159 9.99914 16.1158L10.1123 16.1223C10.2243 16.136 10.3332 16.1698 10.4337 16.2224L14.2781 18.2439C14.4891 18.3562 14.7274 18.407 14.9658 18.3904C15.2041 18.3738 15.4332 18.2907 15.6266 18.1503C15.8199 18.0099 15.97 17.8177 16.0595 17.5961C16.1266 17.43 16.1576 17.2522 16.1515 17.0745L16.1328 16.8971L15.3987 12.6173C15.3733 12.468 15.3844 12.3145 15.4313 12.1705C15.4782 12.0265 15.5596 11.8962 15.6681 11.7905L18.7809 8.75905L18.7817 8.75824C18.9519 8.59225 19.0722 8.38195 19.1292 8.15114C19.1719 7.97801 19.1779 7.79812 19.1471 7.6238L19.104 7.45127L19.0372 7.28689C18.9854 7.18059 18.9193 7.08193 18.8403 6.99392L18.7133 6.87022L18.5693 6.76605C18.4193 6.67188 18.2518 6.60936 18.0753 6.58376L13.7711 5.95388C13.6213 5.93189 13.4785 5.87367 13.3561 5.78461C13.2643 5.71782 13.186 5.6349 13.1241 5.54047L13.068 5.44281L11.1425 1.54307L11.053 1.39008C10.9865 1.29252 10.9069 1.20445 10.8162 1.12885L10.6722 1.02549L10.5151 0.942485Z"/>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16">
+    <path d="M14 5.66667C14 4.87102 13.6837 4.10818 13.1211 3.54557C12.5585 2.98296 11.7956 2.66667 11 2.66667C10.4801 2.66667 10.0754 2.73999 9.70117 2.90299C9.32264 3.06787 8.93333 3.34271 8.47135 3.80469C8.211 4.06504 7.789 4.06504 7.52865 3.80469C7.06667 3.34271 6.67736 3.06787 6.29883 2.90299C5.92458 2.73999 5.51988 2.66667 5 2.66667C4.20435 2.66667 3.44152 2.98296 2.87891 3.54557C2.3163 4.10818 2 4.87102 2 5.66667C2 6.74399 2.61301 7.63884 3.43359 8.49089L8 13.0573L12.1999 8.85742L12.5632 8.49023C13.3836 7.6307 14 6.73758 14 5.66667ZM15.3333 5.66667C15.3333 7.49306 14.1283 8.83252 13.1374 9.80404L13.138 9.80469L8.47135 14.4714C8.211 14.7317 7.789 14.7317 7.52865 14.4714L2.86979 9.8125L2.48698 9.43099C1.58498 8.49934 0.666667 7.27256 0.666667 5.66667C0.666667 4.5174 1.12289 3.41487 1.93555 2.60221C2.7482 1.78956 3.85073 1.33333 5 1.33333C5.65346 1.33333 6.24896 1.42667 6.83138 1.68034C7.2402 1.85841 7.62119 2.10748 8 2.42773C8.37881 2.10748 8.7598 1.85841 9.16862 1.68034C9.75104 1.42667 10.3465 1.33333 11 1.33333C12.1493 1.33333 13.2518 1.78956 14.0645 2.60221C14.8771 3.41487 15.3333 4.5174 15.3333 5.66667Z"/>
+  </symbol>
+  <symbol id="i-share" viewBox="0 0 16 16">
+    <path d="M2 13.3333V8C2 7.63181 2.29848 7.33333 2.66667 7.33333C3.03486 7.33333 3.33333 7.63181 3.33333 8V13.3333L3.33659 13.3991C3.35172 13.5518 3.41922 13.6953 3.52865 13.8047C3.65367 13.9297 3.82319 14 4 14H12C12.1768 14 12.3463 13.9297 12.4714 13.8047C12.5964 13.6797 12.6667 13.5101 12.6667 13.3333V8C12.6667 7.63181 12.9651 7.33333 13.3333 7.33333C13.7015 7.33333 14 7.63181 14 8V13.3333C14 13.8638 13.7891 14.3723 13.4141 14.7474C13.039 15.1225 12.5304 15.3333 12 15.3333H4C3.46957 15.3333 2.96101 15.1225 2.58594 14.7474C2.25781 14.4193 2.05527 13.989 2.00977 13.5313L2 13.3333Z"/>
+    <path d="M7.57943 0.816406C7.84128 0.602839 8.22728 0.617902 8.47135 0.861979L11.138 3.52865L11.1836 3.57943C11.3972 3.84128 11.3821 4.22728 11.138 4.47135C10.8939 4.71543 10.5079 4.73049 10.2461 4.51693L10.1953 4.47135L8 2.27604L5.80469 4.47135C5.54434 4.7317 5.12233 4.7317 4.86198 4.47135C4.60163 4.211 4.60163 3.789 4.86198 3.52865L7.52865 0.861979L7.57943 0.816406Z"/>
+    <path d="M7.33333 10V1.33333C7.33333 0.965144 7.63181 0.666667 8 0.666667C8.36819 0.666667 8.66667 0.965144 8.66667 1.33333V10C8.66667 10.3682 8.36819 10.6667 8 10.6667C7.63181 10.6667 7.33333 10.3682 7.33333 10Z"/>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 12 12">
+    <path d="M3.5 3V1C3.5 0.723858 3.72386 0.5 4 0.5C4.27614 0.5 4.5 0.723858 4.5 1V3C4.5 3.27614 4.27614 3.5 4 3.5C3.72386 3.5 3.5 3.27614 3.5 3Z"/>
+    <path d="M7.5 3V1C7.5 0.723858 7.72386 0.5 8 0.5C8.27614 0.5 8.5 0.723858 8.5 1V3C8.5 3.27614 8.27614 3.5 8 3.5C7.72386 3.5 7.5 3.27614 7.5 3Z"/>
+    <path d="M10 3C10 2.72386 9.77614 2.5 9.5 2.5H2.5C2.22386 2.5 2 2.72386 2 3V10C2 10.2761 2.22386 10.5 2.5 10.5H9.5C9.77614 10.5 10 10.2761 10 10V3ZM11 10C11 10.8284 10.3284 11.5 9.5 11.5H2.5C1.67157 11.5 1 10.8284 1 10V3C1 2.17157 1.67157 1.5 2.5 1.5H9.5C10.3284 1.5 11 2.17157 11 3V10Z"/>
+    <path d="M10.5 4.5C10.7761 4.5 11 4.72386 11 5C11 5.27614 10.7761 5.5 10.5 5.5H1.5C1.22386 5.5 1 5.27614 1 5C1 4.72386 1.22386 4.5 1.5 4.5H10.5Z"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 12 12">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M6 0.5C2.96243 0.5 0.5 2.96243 0.5 6C0.5 9.03757 2.96243 11.5 6 11.5C9.03757 11.5 11.5 9.03757 11.5 6C11.5 2.96243 9.03757 0.5 6 0.5ZM1.5 6C1.5 3.51472 3.51472 1.5 6 1.5C8.48528 1.5 10.5 3.51472 10.5 6C10.5 8.48528 8.48528 10.5 6 10.5C3.51472 10.5 1.5 8.48528 1.5 6Z"/>
+    <path d="M5.5 3.5C5.5 3.22386 5.72386 3 6 3C6.27614 3 6.5 3.22386 6.5 3.5V5.79289L8.35355 7.64645C8.54882 7.84171 8.54882 8.15829 8.35355 8.35355C8.15829 8.54882 7.84171 8.54882 7.64645 8.35355L5.64645 6.35355C5.55268 6.25979 5.5 6.13261 5.5 6V3.5Z"/>
+  </symbol>
+  <symbol id="i-user-fill" viewBox="0 0 12 12">
+    <path d="M9 10.5V9.5C9 9.10218 8.84185 8.72076 8.56055 8.43945C8.31445 8.19335 7.99176 8.04145 7.64844 8.00732L7.5 8H4.5C4.10218 8 3.72076 8.15815 3.43945 8.43945C3.15815 8.72076 3 9.10218 3 9.5V10.5C3 10.7761 2.77614 11 2.5 11C2.22386 11 2 10.7761 2 10.5V9.5C2 8.83696 2.26358 8.20126 2.73242 7.73242C3.20126 7.26358 3.83696 7 4.5 7H7.5L7.62402 7.00293C8.24191 7.03359 8.82805 7.2929 9.26758 7.73242C9.73642 8.20126 10 8.83696 10 9.5V10.5C10 10.7761 9.77614 11 9.5 11C9.22386 11 9 10.7761 9 10.5Z"/>
+    <path d="M7.5 3.5C7.5 2.67157 6.82843 2 6 2C5.17157 2 4.5 2.67157 4.5 3.5C4.5 4.32843 5.17157 5 6 5C6.82843 5 7.5 4.32843 7.5 3.5ZM8.5 3.5C8.5 4.88071 7.38071 6 6 6C4.61929 6 3.5 4.88071 3.5 3.5C3.5 2.11929 4.61929 1 6 1C7.38071 1 8.5 2.11929 8.5 3.5Z"/>
+  </symbol>
+  <symbol id="i-video" viewBox="0 0 16 16">
+    <path d="M13.3333 3.33333C13.3333 2.96514 13.0349 2.66667 12.6667 2.66667H3.33333C2.96514 2.66667 2.66667 2.96514 2.66667 3.33333V12.6667C2.66667 13.0349 2.96514 13.3333 3.33333 13.3333H12.6667C13.0349 13.3333 13.3333 13.0349 13.3333 12.6667V3.33333ZM14.6667 12.6667C14.6667 13.7712 13.7712 14.6667 12.6667 14.6667H3.33333C2.22876 14.6667 1.33333 13.7712 1.33333 12.6667V3.33333C1.33333 2.22876 2.22876 1.33333 3.33333 1.33333H12.6667C13.7712 1.33333 14.6667 2.22876 14.6667 3.33333V12.6667Z"/>
+    <path d="M5.68555 4.74544C5.90229 4.62951 6.16526 4.64229 6.36979 4.77865L10.3698 7.44531C10.5553 7.56896 10.6667 7.7771 10.6667 8C10.6667 8.2229 10.5553 8.43104 10.3698 8.55469L6.36979 11.2214C6.16526 11.3577 5.90229 11.3705 5.68555 11.2546C5.46878 11.1385 5.33333 10.9125 5.33333 10.6667V5.33333L5.33984 5.24219C5.36873 5.03269 5.4959 4.84694 5.68555 4.74544ZM6.66667 9.42057L8.79818 8L6.66667 6.57878V9.42057Z"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 16 16">
+    <path d="M7.33333 14V4.66667C7.33333 4.29848 7.63181 4 8 4C8.36819 4 8.66667 4.29848 8.66667 4.66667V14C8.66667 14.3682 8.36819 14.6667 8 14.6667C7.63181 14.6667 7.33333 14.3682 7.33333 14Z"/>
+    <path d="M12 7.33333C12.3682 7.33333 12.6667 7.63181 12.6667 8C12.6667 8.36819 12.3682 8.66667 12 8.66667H10.6667C10.2985 8.66667 10 8.36819 10 8C10 7.63181 10.2985 7.33333 10.6667 7.33333H12Z"/>
+    <path d="M12 4.66667C12.3682 4.66667 12.6667 4.96514 12.6667 5.33333C12.6667 5.70152 12.3682 6 12 6H10.6667C10.2985 6 10 5.70152 10 5.33333C10 4.96514 10.2985 4.66667 10.6667 4.66667H12Z"/>
+    <path d="M10.6667 2.66667C10.1362 2.66667 9.62768 2.87753 9.2526 3.2526C8.87753 3.62768 8.66667 4.13623 8.66667 4.66667L8.66341 4.73503C8.62919 5.07111 8.34512 5.33333 8 5.33333C7.63181 5.33333 7.33333 5.03486 7.33333 4.66667C7.33333 4.13623 7.12247 3.62768 6.7474 3.2526C6.37232 2.87753 5.86377 2.66667 5.33333 2.66667H2V11.3333H6L6.13216 11.3366C6.79129 11.3693 7.41656 11.6457 7.88542 12.1146C7.92507 12.1542 7.96314 12.1952 8 12.237C8.03687 12.1952 8.07493 12.1542 8.11458 12.1146C8.61468 11.6145 9.29276 11.3333 10 11.3333H14V2.66667H10.6667ZM15.3333 11.3333C15.3333 11.687 15.1928 12.026 14.9427 12.276C14.6927 12.5261 14.3536 12.6667 14 12.6667H10C9.64638 12.6667 9.30734 12.8072 9.05729 13.0573C8.80724 13.3073 8.66667 13.6464 8.66667 14C8.66667 14.3682 8.36819 14.6667 8 14.6667C7.63181 14.6667 7.33333 14.3682 7.33333 14C7.33333 13.6464 7.19276 13.3073 6.94271 13.0573C6.72385 12.8384 6.43684 12.7034 6.13151 12.6732L6 12.6667H2C1.64638 12.6667 1.30734 12.5261 1.05729 12.276C0.838434 12.0572 0.70343 11.7702 0.673177 11.4648L0.666667 11.3333V2.66667C0.666667 2.31304 0.807243 1.97401 1.05729 1.72396C1.30734 1.47391 1.64638 1.33333 2 1.33333H5.33333C6.21739 1.33333 7.06498 1.68477 7.6901 2.3099C7.80242 2.42221 7.90582 2.54171 8 2.66732C8.09418 2.54171 8.19758 2.42221 8.3099 2.3099C8.93502 1.68477 9.78261 1.33333 10.6667 1.33333H14C14.3536 1.33333 14.6927 1.47391 14.9427 1.72396C15.1928 1.97401 15.3333 2.31305 15.3333 2.66667V11.3333Z"/>
+    <path d="M5.33333 7.33333C5.70152 7.33333 6 7.63181 6 8C6 8.36819 5.70152 8.66667 5.33333 8.66667H4C3.63181 8.66667 3.33333 8.36819 3.33333 8C3.33333 7.63181 3.63181 7.33333 4 7.33333H5.33333Z"/>
+    <path d="M5.33333 4.66667C5.70152 4.66667 6 4.96514 6 5.33333C6 5.70152 5.70152 6 5.33333 6H4C3.63181 6 3.33333 5.70152 3.33333 5.33333C3.33333 4.96514 3.63181 4.66667 4 4.66667H5.33333Z"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16">
+    <path d="M12.6608 6.43555C12.6037 5.28202 12.1207 4.18707 11.3001 3.36654C10.4796 2.546 9.38465 2.06302 8.23112 2.00586L8 2C6.76232 2 5.57504 2.49137 4.69987 3.36654C3.8247 4.24171 3.33333 5.42899 3.33333 6.66667C3.33333 8.10621 4.14453 9.65808 5.19857 11.043C6.21711 12.3812 7.38636 13.4642 8 13.9967C8.61364 13.4642 9.78289 12.3812 10.8014 11.043C11.8555 9.65808 12.6667 8.10621 12.6667 6.66667L12.6608 6.43555ZM14 6.66667C14 8.55578 12.9649 10.402 11.8626 11.8503C10.8846 13.1352 9.78879 14.1906 9.10352 14.8027L8.83659 15.0371C8.82524 15.0469 8.81342 15.0567 8.80143 15.0658C8.59932 15.2177 8.35864 15.3084 8.10807 15.3288L8 15.3333C7.74714 15.3333 7.50028 15.2613 7.28776 15.127L7.19857 15.0658L7.16341 15.0371C6.52655 14.4872 5.25499 13.3187 4.13737 11.8503C3.03508 10.402 2 8.55578 2 6.66667C2 5.07537 2.63194 3.54905 3.75716 2.42383C4.88238 1.29861 6.4087 0.666667 8 0.666667C9.5913 0.666667 11.1176 1.29861 12.2428 2.42383C13.3681 3.54905 14 5.07537 14 6.66667Z"/>
+    <path d="M9.33333 6.66667C9.33333 5.93029 8.73638 5.33333 8 5.33333C7.26362 5.33333 6.66667 5.93029 6.66667 6.66667C6.66667 7.40305 7.26362 8 8 8C8.73638 8 9.33333 7.40305 9.33333 6.66667ZM10.6667 6.66667C10.6667 8.13943 9.47276 9.33333 8 9.33333C6.52724 9.33333 5.33333 8.13943 5.33333 6.66667C5.33333 5.19391 6.52724 4 8 4C9.47276 4 10.6667 5.19391 10.6667 6.66667Z"/>
+  </symbol>
+  <symbol id="i-broadcast" viewBox="0 0 16 16">
+    <path d="M2.79518 2.79531C3.05551 2.53498 3.47754 2.53503 3.73789 2.79531C3.99824 3.05566 3.99824 3.47767 3.73789 3.73802C1.47143 6.00455 1.40082 9.68337 3.52565 12.0382L3.73789 12.2621L3.78411 12.3122C3.99773 12.5741 3.98199 12.9607 3.73789 13.2048C3.4938 13.4488 3.10777 13.4639 2.84596 13.2504L2.79518 13.2048L2.53542 12.9314C-0.0623331 10.0532 0.0242853 5.56628 2.79518 2.79531Z"/>
+    <path d="M4.71862 4.67174C4.97339 4.40605 5.39555 4.39751 5.66133 4.65221C5.92703 4.90698 5.93622 5.32914 5.68151 5.59492C4.43025 6.90066 4.40426 8.92962 5.55651 10.2076L5.67109 10.3286L5.71732 10.3794C5.93072 10.6413 5.91511 11.0273 5.67109 11.2714C5.42696 11.5154 5.04097 11.5306 4.77917 11.3169L4.72839 11.2714L4.56497 11.0995C2.93195 9.28917 2.99907 6.46606 4.71862 4.67174Z"/>
+    <path d="M8.66667 8C8.66667 7.63181 8.36819 7.33333 8 7.33333C7.63181 7.33333 7.33333 7.63181 7.33333 8C7.33333 8.36819 7.63181 8.66667 8 8.66667C8.36819 8.66667 8.66667 8.36819 8.66667 8ZM10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z"/>
+    <path d="M10.3286 4.72865C10.5727 4.48457 10.9587 4.46951 11.2206 4.68307L11.2714 4.72865L11.4348 4.90052C13.0679 6.71082 13.0007 9.5339 11.2811 11.3283C11.0263 11.5938 10.6042 11.6025 10.3384 11.3478C10.0728 11.093 10.0642 10.6708 10.3189 10.4051C11.5699 9.0994 11.5959 7.07033 10.4439 5.79245L10.3286 5.67135L10.2831 5.62057C10.0695 5.35872 10.0846 4.97272 10.3286 4.72865Z"/>
+    <path d="M12.262 2.79531C12.5061 2.55124 12.8921 2.53617 13.1539 2.74974L13.2047 2.79531L13.4645 3.06875C16.0621 5.94301 15.9755 10.3668 13.2047 13.1378C12.9443 13.3981 12.5223 13.3981 12.262 13.1378C12.0018 12.8774 12.0017 12.4554 12.262 12.1951C14.5285 9.92844 14.5993 6.31217 12.4742 3.96133L12.262 3.73802L12.2164 3.68724C12.0028 3.42539 12.0179 3.03939 12.262 2.79531Z"/>
+  </symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 20 20">
+    <path d="M9.47428 6.85384C9.8016 6.58688 10.2841 6.60571 10.5892 6.91081L15.5892 11.9108L15.6462 11.9743C15.9131 12.3016 15.8943 12.7841 15.5892 13.0892C15.2841 13.3943 14.8016 13.4131 14.4743 13.1462L14.4108 13.0892L10 8.67839L5.58919 13.0892C5.26376 13.4146 4.73624 13.4146 4.41081 13.0892C4.08537 12.7638 4.08537 12.2362 4.41081 11.9108L9.41081 6.91081L9.47428 6.85384Z"/>
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 20 20">
+    <path d="M14.4108 6.91081C14.7362 6.58537 15.2638 6.58537 15.5892 6.91081C15.9146 7.23624 15.9146 7.76376 15.5892 8.08919L10.5892 13.0892C10.2638 13.4146 9.73624 13.4146 9.41081 13.0892L4.41081 8.08919L4.35384 8.02572C4.08688 7.6984 4.10571 7.2159 4.41081 6.91081C4.7159 6.60571 5.1984 6.58688 5.52572 6.85384L5.58919 6.91081L10 11.3216L14.4108 6.91081Z"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 16 16">
+    <path d="M3.52864 3.52864C3.78899 3.2683 4.211 3.2683 4.47135 3.52864L8 7.05729L11.5286 3.52864C11.789 3.2683 12.211 3.2683 12.4714 3.52864C12.7317 3.78899 12.7317 4.211 12.4714 4.47135L8.94271 8L12.4714 11.5286C12.7317 11.789 12.7317 12.211 12.4714 12.4714C12.211 12.7317 11.789 12.7317 11.5286 12.4714L8 8.94271L4.47135 12.4714C4.211 12.7317 3.78899 12.7317 3.52864 12.4714C3.2683 12.211 3.2683 11.789 3.52864 11.5286L7.05729 8L3.52864 4.47135C3.2683 4.211 3.2683 3.78899 3.52864 3.52864Z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 16 16">
+    <path d="M13.5286 4.19531C13.789 4.45566 13.789 4.87767 13.5286 5.13802L6.86198 11.8047C6.60163 12.065 6.17963 12.065 5.91928 11.8047L2.58594 8.47135C2.32559 8.211 2.32559 7.789 2.58594 7.52865C2.84629 7.2683 3.2683 7.2683 3.52865 7.52865L6.39063 10.3906L12.5859 4.19531C12.8463 3.93496 13.2683 3.93496 13.5286 4.19531Z"/>
+  </symbol>
+  <symbol id="i-collapse-all" viewBox="0 0 16 16">
+    <path d="M7.57943 9.48307C7.84128 9.26951 8.22728 9.28457 8.47135 9.52865L11.8047 12.862L11.8503 12.9128C12.0638 13.1746 12.0488 13.5606 11.8047 13.8047C11.5606 14.0488 11.1746 14.0638 10.9128 13.8503L10.862 13.8047L8 10.9427L5.13802 13.8047C4.87767 14.065 4.45566 14.065 4.19531 13.8047C3.93496 13.5443 3.93496 13.1223 4.19531 12.862L7.52865 9.52865L7.57943 9.48307Z"/>
+    <path d="M10.9128 2.14974C11.1746 1.93617 11.5606 1.95124 11.8047 2.19531C12.0488 2.43939 12.0638 2.82539 11.8503 3.08724L11.8047 3.13802L8.47135 6.47135C8.211 6.7317 7.789 6.7317 7.52865 6.47135L4.19531 3.13802L4.14974 3.08724C3.93617 2.82539 3.95124 2.43939 4.19531 2.19531C4.43939 1.95124 4.82539 1.93617 5.08724 2.14974L5.13802 2.19531L8 5.05729L10.862 2.19531L10.9128 2.14974Z"/>
+  </symbol>
+</svg>
+
+<!-- ===================== Global Navigation Bar ===================== -->
+<header class="gnb">
+  <div class="gnb__inner">
+    <div class="gnb__logo"><img src="liveklass_logo.png" alt="라이브클래스"></div>
+    <nav class="gnb__menu">
+      <a href="#">소개</a>
+      <a href="#">프로그램</a>
+      <a href="#">공지사항</a>
+      <a href="#">게시판</a>
+      <a href="#">나의 강의실</a>
+    </nav>
+    <div class="gnb__right">
+      <button class="gnb__icon-btn" aria-label="알림">
+        <svg class="ficon" width="24" height="24"><use href="#i-bell"/></svg>
+      </button>
+      <button class="gnb__icon-btn" aria-label="프로필">
+        <svg class="ficon" width="24" height="24"><use href="#i-user"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== Page ===================== -->
+<main class="page">
+  <div class="panel-content">
+
+    <!-- ============== LEFT: Scrollable Wrapper ============== -->
+    <div class="scrollable">
+
+      <!-- ---------- Section 1: Thumbnail + Title ---------- -->
+      <section class="card">
+        <div class="thumbnail"></div>
+        <h1 class="product-title">쿠팡 로켓그로스 3기</h1>
+        <div class="review-bar">
+          <div class="left">
+            <svg class="ficon" width="20" height="20" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+            <span class="rating-num">4.9</span>
+            <span class="rating-count">(505)</span>
+          </div>
+          <div class="right">
+            <button class="ghost-icon-btn" aria-label="찜하기">
+              <svg class="ficon" width="24" height="24"><use href="#i-heart"/></svg>
+            </button>
+            <button class="ghost-icon-btn" aria-label="공유">
+              <svg class="ficon" width="24" height="24"><use href="#i-share"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Section 2: Intro card (sticky tab + content) ---------- -->
+      <section class="intro-card">
+        <div class="tab-bar">
+          <div class="tab-bar__list">
+            <button class="active" data-tab="intro">소개</button>
+            <button data-tab="curri">콘텐츠</button>
+            <button data-tab="review">리뷰</button>
+            <button data-tab="teacher">강사 소개</button>
+            <button data-tab="qa">질문 답변</button>
+            <button data-tab="recom">추천</button>
+          </div>
+        </div>
+
+        <!-- 소개 -->
+        <div class="intro-section" id="intro">
+          <div class="h-block">상품 요약</div>
+          <p class="body">{상품 설정에서 입력한 상품 요약}</p>
+
+          <div class="h-block">이런 분들이 들으면 좋아요.</div>
+          <p class="body">{상품 설정에서 입력한 이런 분들이 들으면 좋아요.}</p>
+
+          <div class="h-block">상품은 이렇게 구성되어 있습니다.</div>
+          <p class="body">{상품 설정에서 입력한 상품은 이렇게 구성되어 있습니다.}</p>
+
+          <div class="h-block">상품 유의사항</div>
+          <p class="body">{상품 설정에서 입력한 상품 유의사항}</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 콘텐츠 (740:32746 상품 구성) -->
+        <div class="curri" id="curri">
+          <!-- title row (1871:125458) -->
+          <div class="curri__head">
+            <h2>콘텐츠</h2>
+            <button class="curri__toggle" id="curriToggle">
+              <svg class="curri__toggle-icon"><use href="#i-collapse-all"/></svg>
+              모두 접기
+            </button>
+          </div>
+
+          <!-- 콘텐츠 구성 박스 (730:38237) -->
+          <div class="curri-summary">
+            <div class="curri-summary__head">
+              <span class="curri-summary__title">콘텐츠 구성</span>
+              <svg class="curri-summary__chev"><use href="#i-chevron-up"/></svg>
+            </div>
+            <div class="curri-summary__list">
+              <div class="curri-summary__row">
+                <svg class="curri-summary__icon"><use href="#i-broadcast"/></svg>
+                <span class="curri-summary__label">동영상</span>
+                <span class="curri-summary__value">
+                  <span>2개</span>
+                  <span class="curri-summary__value-tail">(총 162시간 38분)</span>
+                </span>
+              </div>
+              <div class="curri-summary__row">
+                <svg class="curri-summary__icon"><use href="#i-book"/></svg>
+                <span class="curri-summary__label">디지털 상품</span>
+                <span class="curri-summary__value">3개</span>
+              </div>
+              <div class="curri-summary__row">
+                <svg class="curri-summary__icon"><use href="#i-video"/></svg>
+                <span class="curri-summary__label">라이브</span>
+                <span class="curri-summary__value">
+                  <span>1회</span>
+                  <span class="curri-summary__value-tail">(총 4시간 15분)</span>
+                </span>
+              </div>
+              <div class="curri-summary__row">
+                <svg class="curri-summary__icon"><use href="#i-pin"/></svg>
+                <span class="curri-summary__label">오프라인 모임</span>
+                <span class="curri-summary__value">1회</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 섹션 박스 리스트 (1871:116039) -->
+          <div class="curri-list">
+
+            <!-- 섹션 1 (펼침, 740:32246) -->
+            <div class="curri-box" data-curri="section1">
+              <div class="curri-box__head" onclick="toggleCurriBox(this)">
+                <span class="curri-box__title">{섹션 이름}</span>
+                <svg class="curri-box__chev"><use href="#i-chevron-up"/></svg>
+              </div>
+              <div class="curri-box__list">
+                <!-- 동영상 1 (740:32225) — 시간만, sub 없음 -->
+                <div class="curri-box__row curri-box__row--single">
+                  <div class="curri-box__row-info">
+                    <svg class="curri-box__row-icon"><use href="#i-video"/></svg>
+                    <span class="curri-box__row-title">{동영상 이름}</span>
+                    <span class="curri-box__row-time">02:14:36</span>
+                  </div>
+                </div>
+                <!-- 동영상 2 (740:32424) — 시간 + 오픈 예약 sub -->
+                <div class="curri-box__row">
+                  <div class="curri-box__row-info">
+                    <svg class="curri-box__row-icon"><use href="#i-video"/></svg>
+                    <span class="curri-box__row-title">{동영상 이름}</span>
+                    <span class="curri-box__row-time">02:14:36</span>
+                  </div>
+                  <div class="curri-box__row-sub">2026.04.18 14:30에 오픈됩니다</div>
+                </div>
+                <!-- 디지털 상품 — 단독 -->
+                <div class="curri-box__row curri-box__row--single">
+                  <div class="curri-box__row-info">
+                    <svg class="curri-box__row-icon"><use href="#i-book"/></svg>
+                    <span class="curri-box__row-title">{디지털 상품 이름}</span>
+                  </div>
+                </div>
+                <!-- 라이브 (740:32320) — 시간 + 기간 sub -->
+                <div class="curri-box__row">
+                  <div class="curri-box__row-info">
+                    <svg class="curri-box__row-icon"><use href="#i-broadcast"/></svg>
+                    <span class="curri-box__row-title">{라이브 이름}</span>
+                    <span class="curri-box__row-time">04:00:00</span>
+                  </div>
+                  <div class="curri-box__row-sub">2026.04.13(월) 23:30 ~ 2026.04.15(화) 03:30</div>
+                </div>
+                <!-- 오프라인 — 시간 없이 sub만 -->
+                <div class="curri-box__row">
+                  <div class="curri-box__row-info">
+                    <svg class="curri-box__row-icon"><use href="#i-pin"/></svg>
+                    <span class="curri-box__row-title">{오프라인 모임 이름}</span>
+                  </div>
+                  <div class="curri-box__row-sub">2026.04.13(월) 12:00 ~ 15:30</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 섹션 2 (접힘, 747:24054) -->
+            <div class="curri-box curri-box--collapsed" data-curri="section2">
+              <div class="curri-box__head" onclick="toggleCurriBox(this)">
+                <span class="curri-box__title">{섹션 이름}</span>
+                <svg class="curri-box__chev"><use href="#i-chevron-down"/></svg>
+              </div>
+            </div>
+
+            <!-- 섹션 3 (접힘) -->
+            <div class="curri-box curri-box--collapsed" data-curri="section3">
+              <div class="curri-box__head" onclick="toggleCurriBox(this)">
+                <span class="curri-box__title">{섹션 이름}</span>
+                <svg class="curri-box__chev"><use href="#i-chevron-down"/></svg>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 리뷰 -->
+        <div class="reviews" id="review">
+          <div class="reviews__title">실제 수강생의 리뷰입니다.</div>
+          <div class="reviews__rating">
+            <svg class="ficon" width="20" height="20" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+            <span class="num">4.9</span>
+            <span class="total">전체 리뷰 505건</span>
+          </div>
+
+          <div class="review-item">
+            <div class="review-item__head">
+              <span class="review-item__name">홍길동</span>
+              <div class="review-item__edit-icons">
+                <button class="review-item__icon-btn" aria-label="수정">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10-10-4-4L4 16v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+                </button>
+                <button class="review-item__icon-btn" aria-label="삭제">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="review-item__stars-row">
+              <span class="review-item__stars">
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--gray-200);"><use href="#i-star"/></svg>
+              </span>
+              <span class="review-item__date">2개월 전</span>
+              <span class="review-item__mine">내가 쓴 리뷰</span>
+            </div>
+            <p class="review-item__body">좋은강의, 탁월한 강의 감사합니다. 모르는 부분을 반복해서 설명해 주시고, 로고가 확장되는 부분과 어떻게 수익을 창출할 수 있는 문구까지 상세하게 알려주시고 피드백 주시니 많은 도움을 받습니다</p>
+            <a class="review-item__more" href="#">전체 보기
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+
+          <div class="review-item">
+            <div class="review-item__head">
+              <span class="review-item__name">황**</span>
+            </div>
+            <div class="review-item__stars-row">
+              <span class="review-item__stars">
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--yellow-250);"><use href="#i-star"/></svg>
+                <svg class="ficon" width="16" height="16" style="color:var(--gray-200);"><use href="#i-star"/></svg>
+              </span>
+              <span class="review-item__date">2개월 전</span>
+            </div>
+            <p class="review-item__body">좋은강의, 탁월한 강의 감사합니다. 모르는 부분을 반복해서 설명해 주시고, 로고가 확장되는 부분과 어떻게 수익을 창출할 수 있는 문구까지 상세하게 알려주시고 피드백 주시니 많은 도움을 받습니다</p>
+          </div>
+
+          <button class="review-more">더보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 강사 소개 -->
+        <div class="teacher" id="teacher">
+          <div class="teacher__title">강사님을 소개합니다.</div>
+          <div class="teacher__grid">
+            <div class="teacher-card">
+              <div class="teacher-card__avatar"></div>
+              <div>
+                <div class="teacher-card__name">홍길동</div>
+                <div class="teacher-card__role">강사</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 질문 답변 -->
+        <div class="qa" id="qa">
+          <div class="qa__title">질문 답변</div>
+
+          <div class="qa-input">
+            <div class="qa-avatar"></div>
+            <div class="qa-input__col">
+              <textarea class="qa-input__placeholder" placeholder="수업과 관련된 자유로운 의견을 나눠보세요. 질문은 작성자와 강사님만 볼 수 있습니다."></textarea>
+              <div class="qa-input__actions">
+                <button class="qa-btn" disabled>등록</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-list">
+
+            <!-- 댓글 1 -->
+            <div class="qa-item">
+              <div class="qa-avatar"></div>
+              <div class="qa-item__col">
+                <div class="qa-item__head">
+                  <span class="qa-item__name">홍길동</span>
+                  <span class="qa-item__time">3분 전</span>
+                  <button class="qa-item__menu" aria-label="메뉴">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+                  </button>
+                </div>
+                <p class="qa-item__body">역시 배움이 중요하고 배움보다 중요한건 그 가르침을 주는 사람이 누구냐가 중요한것 같아요.
+최이사님 강의를 듣게 된건 탁월한 선택이지만 제 실행력이 없으면 아무리 좋은 강의도 빛을 내지 못할텐데 열심히 실행으로 옮겨 보겠습니다.^^</p>
+                <div class="qa-item__actions">
+                  <span class="qa-item__like">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5l-1.4-1.3C5.5 14.4 2 11.3 2 7.7 2 5 4 3 6.7 3c1.6 0 3.1.8 4 2 .9-1.2 2.4-2 4-2C17.5 3 19.5 5 19.5 7.7c0 3.6-3.5 6.7-8.6 11.5L12 20.5z" stroke="currentColor" stroke-width="1.6"/></svg>
+                    12
+                  </span>
+                  <span class="qa-item__reply">댓글 작성</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 댓글 2 (댓글 입력 활성) -->
+            <div class="qa-item">
+              <div class="qa-avatar"></div>
+              <div class="qa-item__col">
+                <div class="qa-item__head">
+                  <span class="qa-item__name">임꺽정</span>
+                  <span class="qa-item__time">3분 전</span>
+                  <button class="qa-item__menu" aria-label="메뉴">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+                  </button>
+                </div>
+                <p class="qa-item__body">와 진짜🥺🧡 매 강의 이해 쏙쏙되도록 열정 쏟아주셔서 감사합니다!! 잘 흡수해서 적용 해 보겠습니다</p>
+                <div class="qa-item__actions">
+                  <span class="qa-item__like">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5l-1.4-1.3C5.5 14.4 2 11.3 2 7.7 2 5 4 3 6.7 3c1.6 0 3.1.8 4 2 .9-1.2 2.4-2 4-2C17.5 3 19.5 5 19.5 7.7c0 3.6-3.5 6.7-8.6 11.5L12 20.5z" stroke="currentColor" stroke-width="1.6"/></svg>
+                    12
+                  </span>
+                  <span class="qa-item__reply">댓글 작성</span>
+                </div>
+                <div class="qa-reply-input">
+                  <div class="qa-input__col">
+                    <input type="text" placeholder="댓글을 입력해 주세요." />
+                    <div class="qa-reply-input__actions">
+                      <button class="qa-btn qa-btn--cancel">취소</button>
+                      <button class="qa-btn" disabled>등록</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 댓글 3 (메뉴 드롭다운 열림) -->
+            <div class="qa-item">
+              <div class="qa-avatar"></div>
+              <div class="qa-item__col">
+                <div class="qa-item__head">
+                  <span class="qa-item__name">배우는 사람</span>
+                  <span class="qa-item__time">3분 전</span>
+                  <button class="qa-item__menu" aria-label="메뉴">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+                  </button>
+                </div>
+                <p class="qa-item__body">좋은강의, 탁월한 강의 감사합니다. 모르는 부분을 반복해서 설명해 주시고, 로고가 확장되는 부분과 어떻게 수익을 창출할 수 있는 문구까지 상세하게 알려주시고 피드백 주시니 많은 도움을 받습니다</p>
+                <div class="qa-item__actions">
+                  <span class="qa-item__like">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5l-1.4-1.3C5.5 14.4 2 11.3 2 7.7 2 5 4 3 6.7 3c1.6 0 3.1.8 4 2 .9-1.2 2.4-2 4-2C17.5 3 19.5 5 19.5 7.7c0 3.6-3.5 6.7-8.6 11.5L12 20.5z" stroke="currentColor" stroke-width="1.6"/></svg>
+                    12
+                  </span>
+                  <span class="qa-item__reply">댓글 작성</span>
+                </div>
+                <span class="qa-item__reply-toggle">댓글 2개
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </div>
+              <div class="qa-menu-dropdown">
+                <button class="qa-menu-dropdown__item">수정</button>
+                <button class="qa-menu-dropdown__item">삭제</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 추천 -->
+        <div class="recom" id="recom">
+          <div class="recom__title">이 사이트에서 평점이 좋은 상품</div>
+          <div class="recom__grid">
+            <div class="recom-card">
+              <div class="recom-card__img"></div>
+              <div class="recom-card__title">[로고파파] 순수익 300 될 때까지! AI 로고 수익화 마스터 클래스 (1…</div>
+            </div>
+            <div class="recom-card">
+              <div class="recom-card__img"></div>
+              <div class="recom-card__title">[로고파파] 순수익 300 될 때까지! AI 로고 수익화 마스터 클래스 (1…</div>
+            </div>
+            <div class="recom-card">
+              <div class="recom-card__img"></div>
+              <div class="recom-card__title">[로고파파] 순수익 300 될 때까지! AI 로고 수익화 마스터 클래스 (1…</div>
+            </div>
+            <div class="recom-card">
+              <div class="recom-card__img"></div>
+              <div class="recom-card__title">[로고파파] 순수익 300 될 때까지! AI 로고 수익화 마스터 클래스 (1…</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ============== RIGHT: Sticky Price Panel ============== -->
+    <aside class="sticky-col">
+      <div class="price-panel">
+        <!-- 헤더(상품명) 없음 — Figma 72-24291 "헤더없는 데스크톱 가격 패널" -->
+
+        <div class="panel-scroll" id="panelScroll">
+        <div class="offer-list" id="offerList">
+
+          <!-- Offer 1: 선택된 30일 수강권 (큰 폰트) -->
+          <div class="offer offer--selected">
+            <div class="offer__ribbon">
+              <span>마감까지</span>
+              <span class="countdown">5일 15:24:53</span>
+            </div>
+            <div class="offer__body">
+              <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+              <div class="offer__name">30일 수강권</div>
+              <div class="offer__price-row">
+                <span class="offer__strike">500,000원</span>
+                <span class="offer__price-main">
+                  <span class="offer__discount offer__discount--lg">30%</span>
+                  <span class="offer__final offer__final--lg"><span class="num">350,000</span><span class="won">원</span></span>
+                </span>
+              </div>
+              <div class="offer__tags">
+                <span class="badge badge--subtle">
+                  <svg class="ficon" width="12" height="12"><use href="#i-user-fill"/></svg>
+                  잔여 81
+                </span>
+                <span class="badge badge--subtle">
+                  <svg class="ficon" width="12" height="12"><use href="#i-calendar"/></svg>
+                  마감 D-15
+                </span>
+              </div>
+              <div class="offer__note">05.15 부터 무제한 수강</div>
+            </div>
+          </div>
+
+          <!-- Offer 2: 60일 수강권 -->
+          <div class="offer">
+            <div class="offer__body">
+              <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+              <div class="offer__name offer__name--sm">60일 수강권</div>
+              <div class="offer__price-row">
+                <span class="offer__strike">1,000,000원</span>
+                <span class="offer__price-main">
+                  <span class="offer__discount offer__discount--sm">30%</span>
+                  <span class="offer__final offer__final--sm"><span class="num">700,000</span><span class="won">원</span></span>
+                </span>
+              </div>
+              <div class="offer__note">05.15 부터 무제한 수강</div>
+            </div>
+          </div>
+
+          <!-- Offer 3: 90일 수강권 -->
+          <div class="offer">
+            <div class="offer__body">
+              <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+              <div class="offer__name offer__name--sm">90일 수강권</div>
+              <div class="offer__price-row">
+                <span class="offer__strike">1,500,000원</span>
+                <span class="offer__price-main">
+                  <span class="offer__discount offer__discount--sm">30%</span>
+                  <span class="offer__final offer__final--sm"><span class="num">1,000,000</span><span class="won">원</span></span>
+                </span>
+              </div>
+              <div class="offer__note">05.15 부터 무제한 수강</div>
+            </div>
+          </div>
+
+          <!-- Offer 4: 오픈 예정 (얼리버드, opacity 30) -->
+          <div class="offer offer--disabled">
+            <div class="offer__body">
+              <div><span class="badge badge--blue">얼리버드</span></div>
+              <div class="offer__name offer__name--sm">30일 수강권</div>
+              <div class="offer__price-row">
+                <span class="offer__strike">500,000원</span>
+                <span class="offer__price-main">
+                  <span class="offer__discount offer__discount--sm">20%</span>
+                  <span class="offer__final offer__final--sm"><span class="num">400,000</span><span class="won">원</span></span>
+                </span>
+              </div>
+              <div class="offer__note offer__note--disabled">구매 후 30일간 수강</div>
+              <div>
+                <span class="badge badge--yellow">
+                  <svg class="ficon" width="12" height="12"><use href="#i-calendar"/></svg>
+                  7/15 오픈 예정
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offer 5: 마감 (슈퍼 얼리버드, opacity 30) -->
+          <div class="offer offer--disabled">
+            <div class="offer__body">
+              <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+              <div class="offer__name offer__name--sm">30일 수강권</div>
+              <div class="offer__price-row">
+                <span class="offer__strike">500,000원</span>
+                <span class="offer__price-main">
+                  <span class="offer__discount offer__discount--sm">20%</span>
+                  <span class="offer__final offer__final--sm"><span class="num">400,000</span><span class="won">원</span></span>
+                </span>
+              </div>
+              <div>
+                <span class="badge badge--subtle">
+                  <svg class="ficon" width="12" height="12"><use href="#i-calendar"/></svg>
+                  마감
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+          <!-- 추가 구성 — 판매조건 카드 아래(같은 스크롤 영역). 클릭 시 가격·옵션 모달 오픈(Figma 72-24018) -->
+          <div class="panel-extras" id="panelExtras"></div>
+        </div><!-- /panel-scroll -->
+
+        <div class="buy-section">
+          <button class="cta-button">수강 신청하기</button>
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator"></div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<!-- ===================== Purchase Dialog (2437:210924) ===================== -->
+<div class="dialog-overlay" id="purchaseDialog" hidden role="dialog" aria-modal="true" aria-labelledby="purchaseDialogTitle">
+  <div class="dialog">
+
+    <!-- Header -->
+    <div class="dialog__header">
+      <div class="dialog__title" id="purchaseDialogTitle">가격 및 옵션 선택</div>
+    </div>
+
+    <!-- Body: 3 columns -->
+    <div class="dialog__body">
+
+      <!-- 컬럼 1: 가격 선택 (기존 .offer 카드 재사용) -->
+      <div class="dialog__col dialog__col--price">
+        <!-- Offer 1: 선택, ribbon 포함 -->
+        <div class="offer offer--selected">
+          <div class="offer__ribbon">
+            <span>마감까지</span>
+            <span class="countdown">5일 15:24:53</span>
+          </div>
+          <div class="offer__body">
+            <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+            <div class="offer__name">30일 수강권</div>
+            <div class="offer__price-row">
+              <span class="offer__strike">500,000원</span>
+              <span class="offer__price-main">
+                <span class="offer__discount offer__discount--lg">30%</span>
+                <span class="offer__final offer__final--lg"><span class="num">350,000</span><span class="won">원</span></span>
+              </span>
+            </div>
+            <div class="offer__tags">
+              <span class="badge badge--subtle">
+                <svg class="ficon"><use href="#i-user-fill"/></svg>
+                잔여 81
+              </span>
+              <span class="badge badge--subtle">
+                <svg class="ficon"><use href="#i-calendar"/></svg>
+                마감 D-15
+              </span>
+            </div>
+            <div class="offer__note">05.15 부터 무제한 수강</div>
+          </div>
+        </div>
+
+        <!-- Offer 2: 60일 수강권 -->
+        <div class="offer">
+          <div class="offer__body">
+            <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+            <div class="offer__name offer__name--sm">60일 수강권</div>
+            <div class="offer__price-row">
+              <span class="offer__strike">1,000,000원</span>
+              <span class="offer__price-main">
+                <span class="offer__discount offer__discount--sm">30%</span>
+                <span class="offer__final offer__final--sm"><span class="num">700,000</span><span class="won">원</span></span>
+              </span>
+            </div>
+            <div class="offer__note">05.15 부터 무제한 수강</div>
+          </div>
+        </div>
+
+        <!-- Offer 3: 90일 수강권 -->
+        <div class="offer">
+          <div class="offer__body">
+            <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+            <div class="offer__name offer__name--sm">90일 수강권</div>
+            <div class="offer__price-row">
+              <span class="offer__strike">1,500,000원</span>
+              <span class="offer__price-main">
+                <span class="offer__discount offer__discount--sm">30%</span>
+                <span class="offer__final offer__final--sm"><span class="num">1,000,000</span><span class="won">원</span></span>
+              </span>
+            </div>
+            <div class="offer__note">05.15 부터 무제한 수강</div>
+          </div>
+        </div>
+
+        <!-- Offer 4: 오픈 예정 -->
+        <div class="offer offer--disabled">
+          <div class="offer__body">
+            <div><span class="badge badge--blue">얼리버드</span></div>
+            <div class="offer__name offer__name--sm">30일 수강권</div>
+            <div class="offer__price-row">
+              <span class="offer__strike">500,000원</span>
+              <span class="offer__price-main">
+                <span class="offer__discount offer__discount--sm">20%</span>
+                <span class="offer__final offer__final--sm"><span class="num">400,000</span><span class="won">원</span></span>
+              </span>
+            </div>
+            <div class="offer__note offer__note--disabled">구매 후 30일간 수강</div>
+            <div>
+              <span class="badge badge--yellow">
+                <svg class="ficon"><use href="#i-calendar"/></svg>
+                7/15 오픈 예정
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offer 5: 마감 -->
+        <div class="offer offer--disabled">
+          <div class="offer__body">
+            <div><span class="badge badge--blue">슈퍼 얼리버드</span></div>
+            <div class="offer__name offer__name--sm">30일 수강권</div>
+            <div class="offer__price-row">
+              <span class="offer__strike">500,000원</span>
+              <span class="offer__price-main">
+                <span class="offer__discount offer__discount--sm">20%</span>
+                <span class="offer__final offer__final--sm"><span class="num">400,000</span><span class="won">원</span></span>
+              </span>
+            </div>
+            <div>
+              <span class="badge badge--subtle">
+                <svg class="ficon"><use href="#i-calendar"/></svg>
+                마감
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 컬럼 2: 옵션 선택 (outer #f9f9f9 + inner #fff card) -->
+      <div class="dialog__col dialog__col--options">
+        <div class="dialog__col--options-inner">
+
+          <div class="dialog-option" data-group="textbook">
+            <label class="dialog-option__label">교재 추가<span class="required">*</span></label>
+            <button class="dialog-option__select" data-state="placeholder">
+              <span data-select-text>옵션을 선택해 주세요</span>
+              <svg class="dialog-option__chev"><use href="#i-chevron-down"/></svg>
+            </button>
+            <p class="dialog-option__help">최소 한 개의 항목을 선택해 주세요.</p>
+            <div class="dialog-dropdown" data-dropdown></div>
+          </div>
+
+          <div class="dialog-option" data-group="coaching">
+            <label class="dialog-option__label">1:1 코칭</label>
+            <button class="dialog-option__select" data-state="placeholder">
+              <span data-select-text>옵션을 선택해 주세요</span>
+              <svg class="dialog-option__chev"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="dialog-dropdown" data-dropdown></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 컬럼 3: 결제 금액 -->
+      <div class="dialog__col dialog__col--total">
+        <div class="dialog-total__sections">
+          <div class="dialog-total__top">
+            <div class="dialog-total__product">쿠팡 로켓 그로스 3기</div>
+            <div class="dialog-total__row">
+              <span class="dialog-total__label">할인가</span>
+              <span class="dialog-total__price">
+                <span class="dialog-total__strike">500,000원</span>
+                <span class="dialog-total__final">350,000원</span>
+              </span>
+            </div>
+          </div>
+          <div id="dialogSelectedList"></div>
+        </div>
+        <div class="dialog-total__bottom">
+          <span class="dialog-total__bottom-label">총 결제금액</span>
+          <span class="dialog-total__bottom-price">
+            <span class="num" id="dialogTotalAmount">350,000</span><span class="won">원</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="dialog__footer">
+      <button class="dialog-btn dialog-btn--outlined" data-dialog-close>닫기</button>
+      <button type="button" class="dialog-btn dialog-btn--primary">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ========== Tab → smooth scroll to section ========== */
+  const tabButtons = document.querySelectorAll('.tab-bar__list button');
+  const sectionIds = ['intro','curri','review','teacher','qa','recom'];
+  const sections = sectionIds.map(id => document.getElementById(id));
+
+  function getStickyTabHeight() {
+    const tabEl = document.querySelector('.tab-bar');
+    return tabEl ? tabEl.offsetHeight : 0;
+  }
+  function getTopOffset() {
+    return getStickyTabHeight() + 12;
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tab;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - getTopOffset();
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  function updateActiveTab() {
+    const offset = getTopOffset() + 8;
+    let active = sections[0];
+    for (const s of sections) {
+      if (!s) continue;
+      if (s.getBoundingClientRect().top - offset <= 0) active = s;
+    }
+    if (!active) return;
+    tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === active.id));
+  }
+  document.addEventListener('scroll', updateActiveTab, { passive: true });
+  updateActiveTab();
+
+  /* ========== Curriculum collapse/expand ========== */
+  function syncCurriChev(box) {
+    const use = box.querySelector('.curri-box__chev use');
+    if (!use) return;
+    use.setAttribute('href', box.classList.contains('curri-box--collapsed') ? '#i-chevron-down' : '#i-chevron-up');
+  }
+  function toggleCurriBox(headEl) {
+    const box = headEl.closest('.curri-box');
+    if (!box) return;
+    box.classList.toggle('curri-box--collapsed');
+    syncCurriChev(box);
+  }
+  window.toggleCurriBox = toggleCurriBox;
+
+  document.getElementById('curriToggle')?.addEventListener('click', () => {
+    const boxes = document.querySelectorAll('.curri-box');
+    const allCollapsed = Array.from(boxes).every(b => b.classList.contains('curri-box--collapsed'));
+    boxes.forEach(b => {
+      b.classList.toggle('curri-box--collapsed', !allCollapsed);
+      syncCurriChev(b);
+    });
+  });
+
+  /* ========== Scroll indicator in price panel ========== */
+  const panelScroll = document.getElementById('panelScroll');   // 카드+추가구성 공통 스크롤 영역
+  const scrollIndicator = document.getElementById('scrollIndicator');
+  function updateScrollIndicator() {
+    if (!panelScroll || !scrollIndicator) return;
+    const atBottom = panelScroll.scrollTop + panelScroll.clientHeight >= panelScroll.scrollHeight - 1;
+    const overflows = panelScroll.scrollHeight > panelScroll.clientHeight + 1;
+    scrollIndicator.classList.toggle('hidden', atBottom || !overflows);
+  }
+  panelScroll?.addEventListener('scroll', updateScrollIndicator, { passive: true });
+  window.addEventListener('resize', updateScrollIndicator);
+  updateScrollIndicator();
+  window.__lkUpdateScrollIndicator = updateScrollIndicator;   // 시나리오 엔진이 재렌더 후 다시 계산하도록 노출
+
+  /* ========== Countdown ticker (페이지 + Dialog 양쪽) ========== */
+  (function () {
+    const DEFAULT = (5*24*3600) + (15*3600) + (24*60) + 53;   // 시나리오1 리본 등 기본값(5일)
+    const pad = n => String(n).padStart(2, '0');
+    const state = new WeakMap();                               // 요소별 {seed, cur} — 0 도달 시 seed로 루프
+    function fmt(total) {
+      if (total <= 0) return '마감';
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      return `${d > 0 ? d + '일 ' : ''}${pad(h)}:${pad(m)}:${pad(s)}`;   // 마감 D-Day(0일)면 일수 생략
+    }
+    function tick() {
+      // 매 틱 새로 조회 → singleHTML/cardHTML로 동적 생성된 .countdown도 포함
+      document.querySelectorAll('.countdown').forEach(el => {
+        let entry = state.get(el);
+        if (!entry) {
+          const seed = parseInt(el.getAttribute('data-cd'), 10) || DEFAULT;
+          entry = { seed: seed, cur: seed };
+          state.set(el, entry);
+        }
+        el.textContent = fmt(entry.cur);
+        entry.cur = entry.cur > 0 ? entry.cur - 1 : entry.seed;   // 0 도달 시 처음 값으로 반복(실제 마감 아님, 데모용)
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* ========== Purchase Dialog ========== */
+  (function () {
+    const dialog = document.getElementById('purchaseDialog');
+    if (!dialog) return;
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    let BASE_PRICE = 350000; // 선택된 가격 카드 (가격 카드 클릭 시 갱신)
+
+    /* 옵션 데이터 (figma 시각 확인 + 일부 임의) */
+    const OPTION_GROUPS = [
+      {
+        id: 'textbook',
+        label: '교재 추가',
+        required: true,
+        items: [
+          { id: 't-ebook', name: '전자책', price: 0, remaining: null },   // 무료 · 수량 무제한
+          { id: 't-paper', name: '종이 교재', price: 10000, remaining: 20 }, // +10,000 · 20개 한정
+        ]
+      },
+      {
+        id: 'coaching',
+        label: '1:1 코칭',
+        items: [
+          { id: 'c-1', name: '1:1 코칭', price: 50000, remaining: null }, // TODO: 실제 가격/수량 확정 필요
+        ]
+      },
+    ];
+
+    /* 선택 상태: { groupId: Set<itemId> } */
+    const selected = {};
+    OPTION_GROUPS.forEach(g => { selected[g.id] = new Set(); });
+
+    function formatPrice(n) {
+      return n.toLocaleString('ko-KR');
+    }
+
+    function findGroup(groupId) {
+      return OPTION_GROUPS.find(g => g.id === groupId);
+    }
+    function findItem(groupId, itemId) {
+      const g = findGroup(groupId);
+      return g ? g.items.find(i => i.id === itemId) : null;
+    }
+
+    /* 가격+잔여 한 줄(Figma 1142-80450) — 둘 다 없으면 줄 자체 생략, 잔여만 있으면 우측 정렬 */
+    function optionDetailHTML(item) {
+      const hasPrice = item.price !== 0;
+      const hasRemaining = item.remaining != null;
+      if (!hasPrice && !hasRemaining) return '';
+      const cls = 'dialog-dropdown__detail' + (hasRemaining && !hasPrice ? ' dialog-dropdown__detail--remain-only' : '');
+      return `
+        <span class="${cls}">
+          ${hasPrice ? `<span class="dialog-dropdown__price">+${formatPrice(item.price)}원</span>` : ''}
+          ${hasRemaining ? `<span class="dialog-dropdown__remaining">${item.remaining} 남음</span>` : ''}
+        </span>`;
+    }
+
+    /* Dropdown 항목 렌더링 (옵션마다 1회) */
+    function renderDropdownItems() {
+      dialog.querySelectorAll('.dialog-option').forEach(optEl => {
+        const groupId = optEl.dataset.group;
+        const group = findGroup(groupId);
+        if (!group) return;
+        const dropdown = optEl.querySelector('[data-dropdown]');
+        dropdown.innerHTML = group.items.map(item => `
+          <button type="button" class="dialog-dropdown__item${item.disabled ? ' dialog-dropdown__item--disabled' : ''}"
+                  data-item="${item.id}" ${item.disabled ? 'disabled' : ''}>
+            <span class="dialog-dropdown__check">
+              <svg><use href="#i-check"/></svg>
+            </span>
+            <span class="dialog-dropdown__main">
+              <span class="dialog-dropdown__name">${item.name}</span>
+              ${optionDetailHTML(item)}
+            </span>
+          </button>
+        `).join('');
+      });
+    }
+
+    /* 모든 dropdown 닫기 */
+    function closeAllDropdowns(except) {
+      dialog.querySelectorAll('.dialog-option').forEach(opt => {
+        if (opt === except) return;
+        opt.classList.remove('is-open');
+        const sel = opt.querySelector('.dialog-option__select');
+        if (sel.dataset.state === 'open') {
+          sel.dataset.state = sel.dataset.value ? 'value' : 'placeholder';
+        }
+      });
+    }
+
+    /* Select 텍스트 갱신 */
+    function refreshSelect(optEl) {
+      const groupId = optEl.dataset.group;
+      const group = findGroup(groupId);
+      const sel = selected[groupId];
+      const textEl = optEl.querySelector('[data-select-text]');
+      const selectBtn = optEl.querySelector('.dialog-option__select');
+      const ids = Array.from(sel);
+      if (ids.length === 0) {
+        textEl.textContent = '옵션을 선택해 주세요';
+        selectBtn.dataset.state = optEl.classList.contains('is-open') ? 'open' : 'placeholder';
+        delete selectBtn.dataset.value;
+      } else {
+        const firstName = findItem(groupId, ids[0]).name;
+        textEl.textContent = ids.length === 1 ? firstName : `${ids.length}개 선택됨`;
+        selectBtn.dataset.state = optEl.classList.contains('is-open') ? 'open' : 'value';
+        selectBtn.dataset.value = '1';
+      }
+      /* dropdown 체크 상태 갱신 */
+      optEl.querySelectorAll('.dialog-dropdown__item').forEach(it => {
+        it.classList.toggle('dialog-dropdown__item--selected', sel.has(it.dataset.item));
+      });
+    }
+
+    /* 결제 영역 + 총액 갱신 */
+    function refreshTotal() {
+      const list = document.getElementById('dialogSelectedList');
+      list.innerHTML = '';
+      let extras = 0;
+
+      OPTION_GROUPS.forEach(group => {
+        const sel = selected[group.id];
+        if (sel.size === 0) return;
+        const items = Array.from(sel).map(id => findItem(group.id, id));
+        items.forEach(it => { extras += it.price; });
+
+        const block = document.createElement('div');
+        block.className = 'dialog-total__selected';
+        block.dataset.group = group.id;
+        block.innerHTML = `
+          <div class="dialog-total__selected-head">
+            <span class="dialog-total__selected-label">${group.label}</span>
+            <button type="button" class="dialog-total__selected-close" data-clear-group="${group.id}" aria-label="${group.label} 옵션 모두 제거">
+              <svg><use href="#i-close"/></svg>
+            </button>
+          </div>
+          ${items.map(it => `
+            <div class="dialog-total__selected-row">
+              <span class="name">${it.name}</span>
+              <span class="price">+${formatPrice(it.price)}원</span>
+            </div>
+          `).join('')}
+        `;
+        list.appendChild(block);
+      });
+
+      const total = BASE_PRICE + extras;
+      document.getElementById('dialogTotalAmount').textContent = formatPrice(total);
+      refreshPanelExtras();   // 모달 선택 변경 → 가격 패널 추가구성 필드 동기화
+    }
+
+    function refreshAll() {
+      dialog.querySelectorAll('.dialog-option').forEach(refreshSelect);
+      refreshTotal();
+    }
+
+    /* 이벤트 위임 */
+    dialog.addEventListener('click', (e) => {
+      // 닫기 (오버레이)
+      if (e.target === dialog) { closeDialog(); return; }
+
+      // select 토글
+      const selectBtn = e.target.closest('.dialog-option__select');
+      if (selectBtn) {
+        const optEl = selectBtn.closest('.dialog-option');
+        const willOpen = !optEl.classList.contains('is-open');
+        closeAllDropdowns(willOpen ? optEl : null);
+        optEl.classList.toggle('is-open', willOpen);
+        refreshSelect(optEl);
+        return;
+      }
+
+      // dropdown 항목 선택
+      const itemBtn = e.target.closest('.dialog-dropdown__item');
+      if (itemBtn && !itemBtn.disabled) {
+        const optEl = itemBtn.closest('.dialog-option');
+        const groupId = optEl.dataset.group;
+        const itemId = itemBtn.dataset.item;
+        const set = selected[groupId];
+        if (set.has(itemId)) set.delete(itemId);
+        else set.add(itemId);
+        refreshSelect(optEl);
+        refreshTotal();
+        return;
+      }
+
+      // 결제 영역 X 버튼 (해당 그룹 모두 해제)
+      const closeBtn = e.target.closest('[data-clear-group]');
+      if (closeBtn) {
+        const groupId = closeBtn.dataset.clearGroup;
+        selected[groupId].clear();
+        refreshAll();
+        return;
+      }
+    });
+
+    /* dropdown 바깥 클릭으로 닫기 */
+    document.addEventListener('click', (e) => {
+      if (dialog.hidden) return;
+      if (!e.target.closest('.dialog-option')) closeAllDropdowns();
+    });
+
+    function openDialog() {
+      dialog.hidden = false;
+      document.body.classList.add('dialog-open');
+    }
+    function closeDialog() {
+      dialog.hidden = true;
+      document.body.classList.remove('dialog-open');
+      closeAllDropdowns();
+    }
+
+    // 미리보기에서는 [수강 신청하기]가 무반응(hover만) — 다이얼로그 열기 비활성화.
+    // ctaButtons.forEach(btn => btn.addEventListener('click', openDialog));
+    dialog.querySelectorAll('[data-dialog-close]').forEach(btn =>
+      btn.addEventListener('click', closeDialog)
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dialog.hidden) closeDialog();
+    });
+
+    // 엔진(시나리오)에서 모달 가격 총액을 갱신하도록 노출. hasDisc=false면 라벨 "할인가"→"판매가".
+    window.__lkSetBase = function (total, hasDisc) {
+      if (typeof total !== 'number' || isNaN(total)) return;
+      BASE_PRICE = total;
+      var finalEl = dialog.querySelector('.dialog-total__final');
+      if (finalEl) finalEl.textContent = formatPrice(total) + '원';
+      var strikeEl = dialog.querySelector('.dialog-total__strike');
+      if (strikeEl) strikeEl.style.display = 'none';
+      var labelEl = dialog.querySelector('.dialog-total__label');
+      if (labelEl) labelEl.textContent = hasDisc ? '할인가' : '판매가';
+      refreshTotal();
+    };
+
+    /* ===== 가격 패널 추가구성 필드 ↔ 모달 동기화 ===== */
+    const panelExtras = document.getElementById('panelExtras');
+    function renderPanelExtras() {
+      if (!panelExtras) return;
+      panelExtras.innerHTML = OPTION_GROUPS.map(g => `
+        <div class="panel-extra" data-panel-group="${g.id}">
+          <label class="panel-extra__label">${g.label}${g.required ? '<span class="required">*</span>' : ''}</label>
+          <button type="button" class="panel-extra__select" data-panel-select>
+            <span data-panel-text>옵션을 선택해 주세요.</span>
+            <svg class="panel-extra__chev"><use href="#i-chevron-down"/></svg>
+          </button>
+          ${g.required ? '<p class="panel-extra__help">최소 한 개의 항목을 선택해 주세요.</p>' : ''}
+        </div>`).join('');
+    }
+    function refreshPanelExtras() {
+      if (!panelExtras) return;
+      OPTION_GROUPS.forEach(g => {
+        const field = panelExtras.querySelector('[data-panel-group="' + g.id + '"]');
+        if (!field) return;
+        const ids = Array.from(selected[g.id]);
+        const textEl = field.querySelector('[data-panel-text]');
+        const btn = field.querySelector('[data-panel-select]');
+        if (ids.length === 0) {
+          textEl.textContent = '옵션을 선택해 주세요.';
+          btn.classList.remove('panel-extra__select--value');
+        } else {
+          const firstName = findItem(g.id, ids[0]).name;
+          textEl.textContent = ids.length === 1 ? firstName : ids.length + '개 선택됨';
+          btn.classList.add('panel-extra__select--value');
+        }
+      });
+    }
+    // 패널 추가구성 필드 클릭 → 모달 오픈 + 해당 그룹 드롭다운 자동 오픈(클릭한 옵션에 포커스)
+    function openForGroup(groupId) {
+      if (window.__lkOpenPurchaseDialog) window.__lkOpenPurchaseDialog();  // 가격 컬럼 렌더 + 오버레이 표시(시나리오 엔진)
+      else openDialog();
+      requestAnimationFrame(function () {   // 오버레이를 연 같은 클릭에서 바깥클릭-닫기로 바로 닫히지 않도록 다음 프레임에 오픈
+        closeAllDropdowns();
+        const optEl = dialog.querySelector('.dialog-option[data-group="' + groupId + '"]');
+        if (!optEl) return;
+        optEl.classList.add('is-open');
+        refreshSelect(optEl);
+        optEl.scrollIntoView({ block: 'nearest' });
+      });
+    }
+    // 구매불가 판매조건 카드 선택 시: 셀렉터 전체 disabled + 클릭(모달 오픈) 차단.
+    // 시나리오 엔진이 선택 카드의 구매가능 여부를 판단해 __lkSetExtrasDisabled로 알려준다.
+    let extrasDisabled = false;
+    function applyExtrasDisabled() {
+      if (!panelExtras) return;
+      panelExtras.querySelectorAll('[data-panel-select]').forEach(function (btn) {
+        btn.disabled = extrasDisabled;
+        btn.setAttribute('aria-disabled', extrasDisabled ? 'true' : 'false');
+      });
+    }
+    window.__lkSetExtrasDisabled = function (disabled) {
+      extrasDisabled = !!disabled;
+      applyExtrasDisabled();
+    };
+    if (panelExtras) {
+      panelExtras.addEventListener('click', function (e) {
+        if (extrasDisabled) return;   // 구매불가 카드 선택 상태에선 모달 오픈 방지
+        const field = e.target.closest('[data-panel-group]');
+        if (!field) return;
+        openForGroup(field.dataset.panelGroup);
+      });
+    }
+
+    renderPanelExtras();
+    applyExtrasDisabled();
+    renderDropdownItems();
+    refreshAll();
+  })();
+
+  /* ===== 설정 페이지 입력값 반영 (preview.js가 #lk= 해시 + postMessage 로 전달) ===== */
+  (function () {
+    var TYPE = {
+      video:   { icon: 'i-video',     label: '동영상' },
+      digital: { icon: 'i-book',      label: '디지털 상품' },
+      live:    { icon: 'i-broadcast', label: '라이브' },
+      offline: { icon: 'i-pin',       label: '오프라인 모임' },
+    };
+    function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    function fmt(n) { return (Number(n) || 0).toLocaleString('en-US'); }
+    // mode: 'selected'(N개 첫카드·리본·큰가격) | 'plain'(N개 나머지·작은가격) | 'single'(1개·카드없음·큰가격) | 'free'(무료)
+    // 표시 방식은 판매설정 미리보기 패널(offerHTML)과 동일 — 배지 항상 표시, 할부 반영. 스타일만 상세페이지.
+    function offerCard(o, mode) {
+      var won = (o.cur === 'usd') ? '' : '원', cur = (o.cur === 'usd') ? '$' : '';
+      var big = (mode !== 'plain'), lg = big ? ' offer__discount--lg' : '', lgf = big ? ' offer__final--lg' : '';
+      var cls = 'offer' + (mode === 'selected' ? ' offer--selected' : '') + (mode === 'single' || mode === 'free' ? ' offer--single' : '');
+      var h = '<div class="' + cls + '">';
+      if (mode === 'selected') h += '<div class="offer__ribbon"><span>마감까지</span><span class="countdown">5일 15:24:53</span></div>';
+      h += '<div class="offer__body">';
+      if (o.discName) h += '<div><span class="badge badge--blue">' + esc(o.discName) + '</span></div>';
+      if (o.name) h += '<div class="offer__name">' + esc(o.name) + '</div>';
+      // 가격 (free / 할부 / 일반)
+      if (mode === 'free') {
+        h += '<div class="offer__price-row"><span class="offer__price-main"><span class="offer__final' + lgf + '"><span class="num">무료</span></span></span></div>';
+      } else if (o.install && o.months > 0) {
+        h += '<div class="offer__inst">' + o.months + '개월 할부 시' + (o.hasDisc ? ' <s>' + cur + fmt(Math.round(o.base / o.months)) + won + '</s>' : '') + '</div>'
+          + '<div class="offer__price-row">' + (o.hasDisc ? '<span class="offer__discount' + lg + '">' + o.rate + '%</span>' : '')
+          + '<span class="offer__price-main"><span class="offer__final' + lgf + '"><span class="num">월 ' + cur + fmt(Math.round(o.sale / o.months)) + '</span><span class="won">' + won + '</span></span></span></div>'
+          + '<div class="offer__total">총 ' + cur + fmt(o.sale) + won + '</div>';
+      } else {
+        h += '<div class="offer__price-row">'
+          + (o.hasDisc ? '<span class="offer__strike">' + cur + fmt(o.base) + won + '</span>' : '')
+          + '<span class="offer__price-main">' + (o.hasDisc ? '<span class="offer__discount' + lg + '">' + o.rate + '%</span>' : '')
+          + '<span class="offer__final' + lgf + '"><span class="num">' + cur + fmt(o.hasDisc ? o.sale : o.base) + '</span><span class="won">' + won + '</span></span></span></div>';
+      }
+      // 배지 — 항상 표시 (판매설정 미리보기 패널과 동일: 잔여→무제한 / 판매기간→상시 판매)
+      h += '<div class="offer__tags">'
+        + '<span class="badge badge--subtle"><svg class="ficon" width="12" height="12"><use href="#i-user-fill"/></svg>' + (o.qty != null ? '잔여 ' + fmt(o.qty) : '무제한') + '</span>'
+        + '<span class="badge badge--subtle"><svg class="ficon" width="12" height="12"><use href="#i-calendar"/></svg>' + (o.period ? esc(o.period) : '상시 판매') + '</span>'
+        + '</div>';
+      if (o.dur) h += '<div class="offer__note">' + esc(o.dur) + '</div>';
+      h += '</div></div>';
+      return h;
+    }
+    function renderOffers(listEl, offers) {
+      if (offers.length === 1) {
+        listEl.innerHTML = offerCard(offers[0], offers[0].free ? 'free' : 'single');
+      } else {
+        listEl.innerHTML = offers.map(function (o, i) { return offerCard(o, i === 0 ? 'selected' : 'plain'); }).join('');
+      }
+    }
+    function applyPreviewData(data) {
+      if (!data || typeof data !== 'object') return;
+      // 1) 상품명
+      if (data.name) {
+        document.querySelectorAll('.product-title, .price-panel__title, .dialog-total__product').forEach(function (el) { el.textContent = data.name; });
+        document.title = data.name + ' — LK 2.0 상품 상세';
+      }
+      // 2) 콘텐츠 구성 — 항목이 있으면 반영, 없으면 샘플 유지
+      if (data.contents && data.contents.length) {
+        var counts = {};
+        data.contents.forEach(function (c) { counts[c.type] = (counts[c.type] || 0) + 1; });
+        var sumEl = document.querySelector('.curri-summary__list');
+        if (sumEl) {
+          sumEl.innerHTML = Object.keys(TYPE).filter(function (t) { return counts[t]; }).map(function (t) {
+            var unit = (t === 'live' || t === 'offline') ? '회' : '개';
+            return '<div class="curri-summary__row"><svg class="curri-summary__icon"><use href="#' + TYPE[t].icon + '"/></svg>'
+              + '<span class="curri-summary__label">' + TYPE[t].label + '</span>'
+              + '<span class="curri-summary__value">' + counts[t] + unit + '</span></div>';
+          }).join('');
+        }
+        var listEl = document.querySelector('.curri-list');
+        if (listEl) {
+          var rows = data.contents.map(function (c) {
+            var m = TYPE[c.type] || TYPE.video;
+            return '<div class="curri-box__row curri-box__row--single"><div class="curri-box__row-info">'
+              + '<svg class="curri-box__row-icon"><use href="#' + m.icon + '"/></svg>'
+              + '<span class="curri-box__row-title">' + esc(c.title || '제목 없음') + '</span></div></div>';
+          }).join('');
+          listEl.innerHTML = '<div class="curri-box" data-curri="all">'
+            + '<div class="curri-box__head" onclick="toggleCurriBox(this)"><span class="curri-box__title">콘텐츠</span><svg class="curri-box__chev"><use href="#i-chevron-up"/></svg></div>'
+            + '<div class="curri-box__list">' + rows + '</div></div>';
+        }
+      }
+      // 3) 판매조건 카드 — 항목 있으면 가격패널 offer-list 렌더 (첫 카드 selected), 없으면 샘플 유지
+      if (data.offers && data.offers.length) {
+        var listEl = document.getElementById('offerList');
+        if (listEl) renderOffers(listEl, data.offers);
+      }
+      // 4) 판매중단 — 오퍼 숨김 + 비활성 "판매가 중단되었어요" 버튼
+      if (data.status === '판매중단') {
+        var ol = document.getElementById('offerList'); if (ol) { ol.innerHTML = ''; ol.style.display = 'none'; }
+        document.querySelectorAll('.cta-button').forEach(function (b) {
+          b.textContent = '판매가 중단되었어요'; b.disabled = true;
+          b.style.background = 'rgba(0,0,0,0.05)'; b.style.color = '#b2b2b2'; b.style.cursor = 'default';
+        });
+      }
+      // 5) 썸네일 — 기본정보 탭 그라데이션(CSS) + '이름 표시' 설정 시 상품명 오버레이
+      var thumbEl = document.querySelector('.thumbnail');
+      if (thumbEl) {
+        var showThumbName = !data.thumb || data.thumb.showName !== false;
+        thumbEl.innerHTML = (showThumbName && data.name) ? '<div class="thumbnail__title">' + esc(data.name) + '</div>' : '';
+      }
+    }
+    try { var m = (location.hash || '').match(/lk=([^&]*)/); if (m && m[1]) applyPreviewData(JSON.parse(decodeURIComponent(m[1]))); } catch (e) {}
+    window.addEventListener('message', function (e) { if (e.data && e.data.__lkPreview) applyPreviewData(e.data.__lkPreview); });
+  })();
+</script>
+
+<!-- ===================== 가격 패널 시나리오 엔진 (비교 뷰어 전용) =====================
+     셩 정적 카드 마크업을 빌더로 생성 — 단일/복수·선택/미선택·상태 원칙 반영.
+     복수: 선택=리본+파란테두리+큰가격 / 미선택=작은가격+상태배지, 클릭으로 선택 이동.
+     단일: 카드박스·리본 없음(offer--single), 상태만. CTA→가격/옵션 모달. -->
+<script>
+(function () {
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function fmt(n){ return (Number(n)||0).toLocaleString('en-US'); }
+
+  // 시나리오 데이터 (Figma 28-20375 신규 판매조건 카드 어휘 반영)
+  // 카드 스키마: tier(할인이름 배지)+duration(기간, 기본 '30일 수강권') 조합 또는 name(좌석형 등 조합 문구로 override)
+  //   status: {kind:'red'|'yellow', label, countdown?} — 상단 상태 배지(마감임박/매진임박=red, 오픈예정=yellow+카운트다운 내장)
+  //   nudge: 가격 옆 빨간 인라인 문구(잔여N/카운트다운) — 선택여부 무관하게 항상 노출
+  //   tags: 판매수량/판매기간/수강기간 3개를 항상 한 줄에(구분선으로 join, Figma 28-16009) — 무제한이어도 라벨로 노출(예:"무제한 모집"),
+  //         수강기간 항목만 아이콘 없이 텍스트만(Figma 확인) — {t}만 있고 {i} 없으면 아이콘 생략
+  var CD = {
+    '1': { single:false, cards:[   // 시나리오1: 모든 카드 12개월 할부
+      { tier:'슈퍼얼리버드', duration:'30일 수강권', base:240000, disc:30, sale:168000, hasDisc:true, install:true, months:12,
+        status:{kind:'red', label:'마감 임박'}, nudgeCd:487493,   // 5일 15:24:53 — 실시간 카운트다운(0 도달 시 루프)
+        tags:[{i:'i-user-fill',t:'무제한 모집'},{i:'i-calendar',t:'마감 D-5'},{t:'무제한 수강'}],
+        cta:{label:'수강 신청하기'} },
+      { tier:'얼리버드', duration:'30일 수강권', base:240000, disc:15, sale:204000, hasDisc:true, install:true, months:12,
+        tags:[{i:'i-user-fill',t:'무제한 모집'},{i:'i-calendar',t:'마감 D-15'},{t:'무제한 수강'}],
+        cta:{label:'수강 신청하기'} },
+      { tier:'정가', duration:'30일 수강권', base:240000, sale:240000, hasDisc:false, install:true, months:12,
+        status:{kind:'yellow', label:'오픈까지', countdownCd:487493},   // 5일 15:24:53 — 실시간 카운트다운(0 도달 시 루프)
+        dim:true,   // 오픈예정도 매진/마감처럼 상태배지 제외 전체 dim(Figma 28-16690)
+        tags:[{i:'i-user-fill',t:'무제한 모집'},{i:'i-calendar',t:'07.15 오픈 예정'},{t:'30일간 수강'}],
+        cta:{label:'아직 오픈 전이에요', disabled:true} },
+    ]},
+    '2': { single:true, cards:[   // 24h 이내 마감 — 복수카드의 '마감 임박' 카드와 동일한 배지+넛지 구조(Figma 72-23702), 별도 배너 없음
+      { tier:'얼리버드 특가', duration:'30일 수강권', base:240000, disc:15, sale:204000, hasDisc:true,
+        status:{kind:'red', label:'마감 임박'}, nudgeCd:55493,   // 0일 15:24:53
+        tags:[{i:'i-user-fill',t:'무제한 모집'},{i:'i-calendar',t:'마감 D-Day'},{t:'무제한 수강'}],
+        cta:{label:'수강 신청하기'} },
+    ]},
+    '3': { single:false, cards:[   // 정원 한정: 좌석 등급이 곧 제목(할인이름 배지 없음), 12개월 할부 표기
+      { name:'VIP석 (1:1 피드백 포함)', base:360000, sale:360000, hasDisc:false, install:true, months:12,
+        status:{kind:'dark', label:'매진'}, dim:true, disabled:true,   // 완전 매진: 검정 배지 + 나머지 dim(Figma 28-16693)
+        tags:[{i:'i-user-fill',t:'매진'},{i:'i-calendar',t:'상시 판매'},{t:'무제한 수강'}],
+        cta:{label:'정원이 다 찼어요', disabled:true} },
+      { name:'일반석', base:240000, sale:240000, hasDisc:false, install:true, months:12,
+        status:{kind:'red', label:'매진 임박'}, nudge:'잔여 3개',
+        tags:[{i:'i-user-fill',t:'잔여 3명'},{i:'i-calendar',t:'상시 판매'},{t:'무제한 수강'}],
+        cta:{label:'수강 신청하기'} },
+    ]},
+  };
+
+  function total(c){ return c.hasDisc ? c.sale : c.base; }
+
+  // 상단 배지 줄 — 상태 배지(마감임박/매진임박=red, 오픈예정=yellow, 매진/마감=dark) + 할인이름 배지(tier)
+  // 완전 매진/마감(dark)은 상태 배지는 그대로 두고 티어 배지만 dim(Figma 28-16693)
+  function badgesHTML(c){
+    var h = '';
+    if (c.status){
+      if (c.status.kind === 'yellow'){
+        // countdownCd(초) 있으면 실시간 틱, 없으면 고정 텍스트(countdown)
+        var cd = c.status.countdownCd != null
+          ? '<span class="countdown" data-cd="'+c.status.countdownCd+'"></span>'
+          : esc(c.status.countdown || '');
+        h += '<span class="status-badge status-badge--yellow"><svg class="ficon" width="12" height="12"><use href="#i-clock"/></svg>'
+          + esc(c.status.label) + (c.status.countdown || c.status.countdownCd != null ? ' ' + cd : '') + '</span>';
+      } else if (c.status.kind === 'dark'){
+        h += '<span class="status-badge status-badge--dark">'+esc(c.status.label)+'</span>';
+      } else if (c.status.kind === 'red'){
+        // OPT3: 마감임박/매진임박을 파랑 솔리드 배지로 상단 표시(가격 아래 파랑 줄 대신)
+        var rtxt;
+        if (c.nudgeCd != null) rtxt = '마감까지 <span class="countdown" data-cd="'+c.nudgeCd+'"></span>';
+        else if (c.nudge) rtxt = esc(c.status.label) + ' ' + esc(c.nudge);
+        else rtxt = esc(c.status.label);
+        h += '<span class="status-badge status-badge--blue-solid">'+rtxt+'</span>';
+      }
+    }
+    if (c.tier) h += '<span class="badge badge--blue'+(c.dim?' offer__dim':'')+'">'+esc(c.tier)+'</span>';
+    return '<div class="offer__badges">'+h+'</div>';
+  }
+  // 판매조건 이름 — "기간 - 티어" 조합, 또는 name으로 완전 override(좌석형 등). 매진/마감은 dim.
+  function nameHTML(c){
+    var text = c.name || ((c.duration || '30일 수강권') + (c.tier ? ' - ' + c.tier : ''));
+    return '<div class="offer__name'+(c.dim?' offer__dim':'')+'">'+esc(text)+'</div>';
+  }
+  // 가격 옆 넛지 — nudgeCd(초) 있으면 실시간 카운트다운, 없으면 고정 텍스트(잔여수량 등)
+  function nudgeHTML(c){
+    if (c.nudgeCd != null) return '<span class="offer__nudge-text"><span class="countdown" data-cd="'+c.nudgeCd+'"></span></span>';
+    if (c.nudge) return '<span class="offer__nudge-text">'+esc(c.nudge)+'</span>';
+    return '';
+  }
+  // OPT2 파랑 넛지 줄 — 마감임박/매진임박(red status) 카드만. 가격 아래 별도 줄, 파랑 볼드.
+  //   마감(카운트다운형) → "마감까지 {카운트다운}" / 매진임박(잔여형) → "{status.label} {nudge}"
+  function blueNudgeHTML(c){
+    if (!c.status || c.status.kind !== 'red') return '';
+    var txt;
+    if (c.nudgeCd != null) txt = '마감까지 <span class="countdown" data-cd="'+c.nudgeCd+'"></span>';
+    else if (c.nudge) txt = esc(c.status.label) + ' ' + esc(c.nudge);
+    else txt = esc(c.status.label);
+    return '<div class="offer__blue-nudge">'+txt+'</div>';
+  }
+  // 가격 블록(OPT2) — 할부 줄(할인율 제외, 정가 취소선) → [할인% · 월가격 · (총액)] 한 줄 → 파랑 넛지 줄.
+  function priceHTML(c){
+    var discPct = c.hasDisc ? '<span class="offer__disc-inline">'+c.disc+'%</span>' : '';
+    var totalInline = '<span class="offer__total-inline">(총 '+fmt(total(c))+'원)</span>';
+    var h = '<div class="offer__price-row'+(c.dim?' offer__dim':'')+'">';
+    if (c.install && c.months > 0){
+      var mBase = Math.round(c.base / c.months);
+      var mSale = Math.round(total(c) / c.months);
+      h += '<div class="offer__inst-row"><span class="offer__inst">'+c.months+'개월 할부 시</span>'
+        + (c.hasDisc ? ' <span class="offer__inst-strike">'+fmt(mBase)+'원</span>' : '')
+        + '</div>';
+      h += '<div class="offer__price-main">'+discPct
+        + '<span class="offer__final"><span class="won">월</span><span class="num">'+fmt(mSale)+'</span><span class="won">원</span></span>'
+        + totalInline + '</div>';
+    } else if (c.hasDisc){
+      h += '<div class="offer__inst-row"><span class="offer__inst-strike">'+fmt(c.base)+'원</span></div>';
+      h += '<div class="offer__price-main">'+discPct
+        + '<span class="offer__final"><span class="num">'+fmt(c.sale)+'</span><span class="won">원</span></span>'
+        + totalInline + '</div>';
+    } else {
+      h += '<div class="offer__price-main">'
+        + '<span class="offer__final"><span class="num">'+fmt(c.base)+'</span><span class="won">원</span></span>'
+        + totalInline + '</div>';
+    }
+    // OPT3: 긴급 넛지는 상단 파랑 배지로 이동 → 가격 아래 파랑 줄 없음
+    h += '</div>';
+    return h;
+  }
+  // 태그 줄(판매수량/판매기간/수강기간) — 선택·구매가능 여부와 무관하게 항상 동일하게 노출, 구분선으로 join. 매진/마감은 dim.
+  function tagsHTML(c){
+    if (!c.tags || !c.tags.length) return '';
+    var parts = c.tags.map(function(t){
+      var icon = t.i ? '<svg class="ficon" width="14" height="14"><use href="#'+t.i+'"/></svg>' : '';   // 수강기간은 아이콘 없음(Figma 28-16009)
+      return '<span class="offer__tag">'+icon+esc(t.t)+'</span>';
+    });
+    return '<div class="offer__tags'+(c.dim?' offer__dim':'')+'">'+ parts.join('<span class="offer__tag-divider"></span>') +'</div>';
+  }
+  // 공용 콘텐츠 — 배지·이름·가격·태그. selected/disabled와 무관하게 항상 동일(Figma 28-20375 확인).
+  function offerBodyHTML(c){
+    // OPT2: 그룹1(배지+이름)+그룹2(가격)을 pricegrp(gap 4)로 묶고, pricegrp↔그룹3(태그)는 body gap 8
+    return '<div class="offer__body">'
+      + '<div class="offer__pricegrp"><div class="offer__top">'+badgesHTML(c)+nameHTML(c)+'</div>'+priceHTML(c)+'</div>'
+      + tagsHTML(c) + '</div>';
+  }
+  // 복수 카드 — 라디오 + 구분선 리스트(박스 없음). 선택 시 배경 틴트 + 라디오 채움만 다름.
+  // radioDisabled: 모달에서 구매불가(오픈예정/매진/마감) 카드의 라디오를 비활성 표시할 때만 true로 전달(패널에선 항상 선택 가능하므로 미전달)
+  function cardHTML(c, selected, radioDisabled){
+    var radio = '<span class="offer-radio'+(selected?' offer-radio--checked':'')+(radioDisabled?' offer-radio--disabled':'')+'">'
+      + (selected ? '<span class="offer-radio__dot"></span>' : '') + '</span>';
+    return '<div class="offer-row'+(selected?' offer-row--selected':'')+(radioDisabled?' offer-row--radio-disabled':'')+'">'+radio+offerBodyHTML(c)+'</div>';
+  }
+  // 단일 카드 — 라디오·구분선 없이 콘텐츠만(24h 이내 등은 상단 배너 추가)
+  function singleHTML(c){
+    var h = '<div class="offer offer--single">';
+    h += offerBodyHTML(c);
+    h += '</div>';
+    return h;
+  }
+
+  var scenario = '1', selIdx = 0, listEl = null;
+
+  function updateCTA(){
+    var def = CD[scenario]; if (!def) return;
+    var c = def.single ? def.cards[0] : (def.cards[selIdx] || def.cards[0]);
+    var cta = (c && c.cta) || { label:'수강 신청하기' };
+    document.querySelectorAll('.cta-button').forEach(function(b){
+      b.textContent = cta.label || '수강 신청하기';
+      b.disabled = !!cta.disabled;
+      b.style.background = cta.disabled ? 'rgba(0,0,0,0.05)' : '';
+      b.style.color = cta.disabled ? '#b2b2b2' : '';
+      b.style.cursor = cta.disabled ? 'default' : 'pointer';
+    });
+    // 구매불가 카드(매진·마감·오픈예정 등) 선택 시 추가구성 셀렉터도 함께 disabled
+    var notBuyable = !!(c && (c.disabled || cta.disabled));
+    if (window.__lkSetExtrasDisabled) window.__lkSetExtrasDisabled(notBuyable);
+  }
+  function render(){
+    var def = CD[scenario]; if (!def || !listEl) return;
+    if (def.single){
+      listEl.innerHTML = singleHTML(def.cards[0]);
+    } else {
+      listEl.innerHTML = def.cards.map(function(c,i){ return cardHTML(c, i===selIdx); }).join('');
+      Array.prototype.forEach.call(listEl.querySelectorAll('.offer-row'), function(el,i){
+        el.style.cursor = 'pointer';                      // 매진 카드도 클릭해서 선택 가능(CTA로만 상태 반영)
+        el.addEventListener('click', function(){ selIdx = i; render(); });
+      });
+    }
+    updateCTA();
+    if (window.__lkUpdateScrollIndicator) window.__lkUpdateScrollIndicator();   // 카드 목록 갱신 후 스크롤 그림자 재계산
+  }
+  function setScenario(sc){
+    if (!CD[sc]) return;
+    // 시나리오 전환 시 모달이 열려 있으면 자동 닫기
+    var _dlg = document.getElementById('purchaseDialog');
+    if (_dlg && !_dlg.hidden){ _dlg.hidden = true; document.body.classList.remove('dialog-open'); }
+    scenario = sc;
+    var def = CD[sc];
+    // 기본 선택: single이면 0, 아니면 매진이 아닌 첫 카드(첫 카드가 매진이어도 활성 카드가 디폴트)
+    selIdx = def.single ? 0 : Math.max(0, def.cards.findIndex(function(c){ return !c.disabled; }));
+    listEl = document.getElementById('offerList');
+    render();
+  }
+  function readScenario(){
+    try { var m=(location.hash||'').match(/lk=([^&]*)/); if(m&&m[1]){ var d=JSON.parse(decodeURIComponent(m[1])); if(d&&d.scenario) return String(d.scenario); } } catch(e){}
+    return null;
+  }
+  setScenario(readScenario() || '1');
+  window.addEventListener('message', function(e){
+    if (e.data && e.data.__lkPreview && e.data.__lkPreview.scenario) setScenario(String(e.data.__lkPreview.scenario));
+  });
+
+  // ── 모달 가격 영역: 패널 시나리오/선택과 동기화 ──
+  var modalSelIdx = 0;
+  function renderModal(){
+    var col = document.querySelector('#purchaseDialog .dialog__col--price');
+    var def = CD[scenario];
+    if (!col || !def) return;
+    if (def.single){
+      col.innerHTML = cardHTML(def.cards[0], true);   // 모달에선 단일도 복수와 동일한 카드 형태(라디오)
+      if (window.__lkSetBase) window.__lkSetBase(total(def.cards[0]), def.cards[0].hasDisc);
+      return;
+    }
+    // 구매불가(오픈예정/매진) 카드는 모달에서 비활성·선택 불가
+    var mcards = def.cards.map(function(c){
+      var nb = c.disabled || (c.cta && c.cta.disabled);
+      return Object.assign({}, c, { disabled: nb });
+    });
+    col.innerHTML = mcards.map(function(c,i){ return cardHTML(c, i===modalSelIdx, c.disabled); }).join('');
+    Array.prototype.forEach.call(col.querySelectorAll('.offer-row'), function(el,i){
+      if (mcards[i].disabled) return;
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){ modalSelIdx = i; renderModal(); });
+    });
+    var selCard = def.cards[modalSelIdx] || def.cards[0];
+    if (window.__lkSetBase) window.__lkSetBase(total(selCard), selCard.hasDisc);
+  }
+
+  // 가격/옵션 모달 열기 — CTA + 패널 추가구성 필드가 공유(패널 선택 카드가 모달에 선택된 채로 열림)
+  window.__lkOpenPurchaseDialog = function(){
+    var dlg = document.getElementById('purchaseDialog');
+    if (!dlg) return;
+    modalSelIdx = CD[scenario] && CD[scenario].single ? 0 : selIdx;   // 패널 선택 동기화
+    renderModal();
+    dlg.hidden = false; document.body.classList.add('dialog-open');
+  };
+  // 수강 신청하기 → 모달 열기 (비활성 CTA는 무반응)
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('.cta-button');
+    if (!btn || btn.disabled) return;
+    window.__lkOpenPurchaseDialog();
+  });
+})();
+</script>
+</body>
+</html>

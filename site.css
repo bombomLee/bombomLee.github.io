@@ -436,6 +436,10 @@ body:has(#work:target) .work {
   margin-top: -40px;
 }
 
+.case-prototype-cta--top-gap {
+  margin-top: -28px;
+}
+
 .case-prototype-cta-inner {
   min-height: 64px;
   display: flex;
