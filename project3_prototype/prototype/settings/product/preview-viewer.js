@@ -7,29 +7,34 @@
    - 새 디자인 파일은 아직 없음(Figma 대기) → placeholder 로 연결.
    =========================================================================== */
 (function () {
+  const script = document.currentScript;
+  const PREVIEW_BASE = (script && script.dataset.previewBase) || 'preview/';
+  function previewFile(name) {
+    return PREVIEW_BASE + name;
+  }
 
   /* ── (design, view) → iframe 소스 매핑 ────────────────────────────────
      current: 기존 상세페이지. desktop / mobile 별도 파일.
      opt2:    최종 채택안. 기본 진입값.                                  */
   const CONTENT = {
     current: {
-      desktop: 'preview/figma-detail-page.html',
-      mobile:  'preview/figma-detail-page-mobile.html',
+      desktop: previewFile('figma-detail-page.html'),
+      mobile:  previewFile('figma-detail-page-mobile.html'),
     },
     opt1: {
-      desktop: 'preview/new-detail-page.html',         // 신규 OPT1 — 기존 새 판매조건 카드 디자인(유지)
-      mobile:  'preview/new-detail-page-mobile.html',  // 신규 OPT1 모바일 — 세로 플랫 리스트 + 3개초과 축약 + 옵션 모달
+      desktop: previewFile('new-detail-page.html'),         // 신규 OPT1 — 기존 새 판매조건 카드 디자인(유지)
+      mobile:  previewFile('new-detail-page-mobile.html'),  // 신규 OPT1 모바일 — 세로 플랫 리스트 + 3개초과 축약 + 옵션 모달
     },
     opt2: {
-      desktop: 'preview/new-detail-page-opt2.html',        // 신규 OPT2 — 카드 가격/넛지 재구성(할인율 인라인·괄호 총액·파랑 넛지 줄)
-      mobile:  'preview/new-detail-page-opt2-mobile.html', // 신규 OPT2 모바일 — 동일 카드 디자인 적용
+      desktop: previewFile('new-detail-page-opt2.html'),        // 신규 OPT2 — 카드 가격/넛지 재구성(할인율 인라인·괄호 총액·파랑 넛지 줄)
+      mobile:  previewFile('new-detail-page-opt2-mobile.html'), // 신규 OPT2 모바일 — 동일 카드 디자인 적용
     },
     opt3: {
-      desktop: 'preview/new-detail-page-opt3.html',        // 신규 OPT3 — OPT2와 동일하나 긴급 넛지를 상단 파랑 솔리드 배지로
-      mobile:  'preview/new-detail-page-opt3-mobile.html', // 신규 OPT3 모바일 — 동일 적용
+      desktop: previewFile('new-detail-page-opt3.html'),        // 신규 OPT3 — OPT2와 동일하나 긴급 넛지를 상단 파랑 솔리드 배지로
+      mobile:  previewFile('new-detail-page-opt3-mobile.html'), // 신규 OPT3 모바일 — 동일 적용
     },
   };
-  const CACHE_VERSION = '20260730-7';
+  const CACHE_VERSION = '20260730-8';
 
   /* ── 시나리오별 가격 패널 데이터 (best-scenario 기준) ──────────────────
      기준가 240,000원 · 12개월 할부(취소선 월 20,000). 배너 색: 마감임박2 연블루

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가격 패널 비교 뷰어 — LK 2.0</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="prototype/styles/tokens.css">
+<link rel="stylesheet" href="prototype/settings/product/preview-viewer.css?v=20260730-8">
+</head>
+<body data-view="desktop" data-design="opt2">
+
+  <header class="portfolio-header">
+    <div class="portfolio-wrap portfolio-header__inner">
+      <a class="portfolio-logo" href="../index.html#about" aria-label="Saebom Lee home">
+        <img src="../assets/logo.png" alt="" aria-hidden="true" />
+      </a>
+      <nav class="portfolio-nav" aria-label="Primary navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="pv-topbar">
+    <span class="pv-title">가격 패널 개선</span>
+
+    <div class="seg pv-design-seg" id="designSeg" role="tablist" aria-label="디자인 전환">
+      <button type="button" data-design="current" role="tab" aria-selected="false">As-Is</button>
+      <button type="button" data-design="opt1" role="tab" aria-selected="false">개선안 1</button>
+      <button type="button" data-design="opt2" class="is-active" role="tab" aria-selected="true">개선안 2 (최종)</button>
+      <button type="button" data-design="opt3" role="tab" aria-selected="false">개선안 3</button>
+    </div>
+
+    <span class="spacer"></span>
+
+    <div class="seg pv-view-seg" id="viewSeg" role="tablist" aria-label="뷰포트 전환">
+      <button type="button" data-view="desktop" class="is-active" role="tab" aria-selected="true">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" />
+        </svg>데스크톱
+      </button>
+      <button type="button" data-view="mobile" role="tab" aria-selected="false">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" />
+        </svg>모바일
+      </button>
+    </div>
+  </header>
+
+  <main class="pv-stage">
+    <iframe class="pv-frame" id="previewFrame" src="prototype/settings/product/preview/new-detail-page-opt2.html" title="상품 상세 미리보기"></iframe>
+  </main>
+
+  <aside class="scenario-panel" id="scenarioPanel">
+    <div class="sp-head">
+      <span class="sp-title">시나리오</span>
+      <button type="button" class="sp-icon-btn sp-collapse" id="spCollapse" title="접기/펼치기" aria-label="접기/펼치기">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <button type="button" class="sp-icon-btn sp-close" id="spClose" title="닫기" aria-label="닫기">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sp-body" id="scenarioList" role="radiogroup" aria-label="시나리오 선택">
+      <button type="button" class="sp-item is-active" data-scenario="1" role="radio" aria-checked="true">
+        <span class="sp-num">1</span>
+        <span class="sp-text">
+          <span class="sp-name">기간 얼리버드 래더</span>
+          <span class="sp-desc">복수 3카드 · 슈퍼얼리버드/얼리버드/정가 (대표)</span>
+        </span>
+      </button>
+      <button type="button" class="sp-item" data-scenario="2" role="radio" aria-checked="false">
+        <span class="sp-num">2</span>
+        <span class="sp-text">
+          <span class="sp-name">마감 D-day 라스트콜</span>
+          <span class="sp-desc">단일 1카드 · 마감임박1(24h) 다크 배너</span>
+        </span>
+      </button>
+      <button type="button" class="sp-item" data-scenario="3" role="radio" aria-checked="false">
+        <span class="sp-num">3</span>
+        <span class="sp-text">
+          <span class="sp-name">정원 한정</span>
+          <span class="sp-desc">등급 2카드 · 일반석(매진임박)/VIP석(매진)</span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <button type="button" class="scenario-fab" id="scenarioFab" hidden>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+    시나리오
+  </button>
+
+  <div class="mobile-guard">
+    <pre class="mobile-guard__character" aria-hidden="true">      .n------n_______
+      |  6  6         \
+   .--'               \
+  |"     |             )
+  |-----'    sorry    |*
+  .------+ __  _  __  |
+         |_| |_| |_| |_|</pre>
+    <div class="mobile-guard__title">넓은 화면에서 확인해 주세요.</div>
+    <div class="mobile-guard__desc">가격 패널 비교 화면입니다.<br />860px 이상 화면에서 확인해 주세요.</div>
+  </div>
+
+  <script src="prototype/settings/product/preview-viewer.js?v=20260730-8" data-preview-base="prototype/settings/product/preview/"></script>
+</body>
+</html>
