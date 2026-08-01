@@ -5,6 +5,7 @@
 html {
   scroll-behavior: smooth;
   overflow-y: scroll;
+  overflow-x: hidden;
 }
 
 body {
@@ -13,6 +14,7 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-ko);
   letter-spacing: 0;
+  overflow-x: hidden;
 }
 
 a {
@@ -67,6 +69,7 @@ a {
 
 .nav {
   display: flex;
+  flex: 0 0 auto;
   gap: 20px;
   font-family: var(--font-en);
   font-size: 18px;
@@ -186,6 +189,7 @@ body:has(#work:target) .work {
   width: 100%;
   max-width: var(--max-body);
   padding: 0 var(--container-padding-x);
+  min-width: 0;
 }
 
 .work__card {
@@ -639,8 +643,18 @@ body:has(#work:target) .work {
     gap: 16px;
   }
 
+  .about,
+  .work,
+  .footer {
+    scroll-margin-top: 88px;
+  }
+
   h1 {
     font-size: 17px;
+  }
+
+  .about {
+    padding-top: 16px;
   }
 
   .work__portfolio {
@@ -654,5 +668,40 @@ body:has(#work:target) .work {
   .case-prototype-cta-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .wrap,
+  .work__portfolio {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .site-header {
+    padding-top: 12px;
+  }
+
+  .header-wrap {
+    height: 68px;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav {
+    gap: 14px;
+  }
+
+  .about {
+    min-height: 220px;
+  }
+
+  .work {
+    margin-top: 28px;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
