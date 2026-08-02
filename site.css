@@ -169,6 +169,7 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 24px;
   font-family: var(--font-ko);
 }
 
@@ -180,6 +181,17 @@ body:has(#work:target) .work {
   margin-top: 0;
   padding-top: 40px;
   scroll-margin-top: 96px;
+}
+
+.work__title-heading {
+  width: 100%;
+  max-width: var(--max-body);
+  padding: 0 var(--container-padding-x);
+  font-family: var(--font-ko);
+  font-size: 18px;
+  line-height: 1.8;
+  font-weight: 700;
+  color: var(--color-text-primary);
 }
 
 .work__portfolio {
