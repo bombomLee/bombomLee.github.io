@@ -399,6 +399,10 @@ body:has(#work:target) .work {
   border-radius: 6px;
 }
 
+.case-image--tight-top {
+  margin-top: -28px;
+}
+
 .case-image img {
   width: 100%;
   height: auto;
