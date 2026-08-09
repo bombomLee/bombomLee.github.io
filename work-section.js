@@ -24,6 +24,7 @@
       const image = document.createElement("img");
       image.src = item.thumbnail;
       image.alt = "";
+      image.decoding = "async";
       thumbnail.append(image);
     }
 
