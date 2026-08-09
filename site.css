@@ -411,6 +411,14 @@ body:has(#work:target) .work {
   border-radius: 6px;
 }
 
+.case-hero-image {
+  margin-bottom: 0;
+}
+
+.case-hero-image + .case-paragraphs {
+  margin-top: -28px;
+}
+
 .case-image--tight-top {
   margin-top: -28px;
 }
