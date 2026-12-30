@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>라이브클래스 판매 설정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ink: #16181d;
+    --body: #3a3f47;
+    --sub: #6f7680;
+    --line: #e3e5e8;
+    --soft: #f5f6f7;
+    --accent: #1d4fd8;
+    --accent-soft: #eaf0fd;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--body);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 920px; margin: 0 auto; padding: 96px 32px 120px; }
+  p { margin: 0 0 14px; max-width: 680px; }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* 머리말 */
+  .eyebrow { font-size: 14px; color: var(--sub); margin-bottom: 20px; }
+  h1 {
+    margin: 0 0 24px;
+    font-size: 44px; line-height: 1.3; letter-spacing: -0.02em;
+    color: var(--ink); font-weight: 700;
+  }
+  .lead { font-size: 19px; max-width: 700px; }
+  .stats { display: flex; gap: 56px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--ink); }
+  .stat b { display: block; font-size: 40px; line-height: 1.2; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+  .stat span { font-size: 14px; color: var(--sub); }
+
+  /* 섹션 */
+  section { margin-top: 112px; }
+  .num { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  h2 {
+    margin: 0 0 24px; max-width: 760px;
+    font-size: 30px; line-height: 1.4; letter-spacing: -0.02em;
+    color: var(--ink); font-weight: 700;
+  }
+  h3 { margin: 64px 0 14px; font-size: 21px; line-height: 1.45; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+  h3 i { font-style: normal; color: var(--accent); margin-right: 8px; }
+  .block { margin-top: 36px; }
+  .caption { font-size: 13px; color: var(--sub); margin-top: 10px; }
+
+  /* 표 */
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 14px; font-weight: 600; color: var(--sub); border-bottom-color: var(--ink); }
+  td:first-child, th:first-child { padding-left: 0; }
+  td.key { color: var(--ink); font-weight: 600; }
+
+  /* 서비스 규모 */
+  .scale { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .scale div { padding: 22px 0; }
+  .scale b { display: block; font-size: 26px; color: var(--ink); font-weight: 700; line-height: 1.3; }
+  .scale span { font-size: 14px; color: var(--sub); }
+
+  /* 사용자 여정 */
+  .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .journey .step {
+    grid-row: 1; padding: 16px 10px; text-align: center; font-size: 15px; line-height: 1.45;
+    border: 1px solid var(--line); border-radius: 6px; color: var(--ink);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .journey .step.outside { border-style: dashed; color: var(--sub); }
+  .journey .step.focus { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .journey .range {
+    grid-row: 2; grid-column: 2 / 6; margin-top: 6px; padding-top: 8px;
+    border-top: 2px solid var(--ink); font-size: 13px; color: var(--sub); text-align: center;
+  }
+  .journey .mine { grid-row: 2; grid-column: 1; margin-top: 6px; padding-top: 8px; border-top: 2px solid var(--line); font-size: 13px; color: var(--sub); text-align: center; }
+
+  /* 상품 목록 예시 */
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .product { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .thumb {
+    aspect-ratio: 16 / 9; background: #23262d; color: #fff;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+  }
+  .thumb small { font-size: 11px; opacity: .6; letter-spacing: .04em; }
+  .thumb b { font-size: 17px; line-height: 1.35; font-weight: 600; }
+  .product .info { padding: 16px; }
+  .product .name { font-size: 15px; color: var(--ink); font-weight: 600; line-height: 1.45; }
+  .product .tag { display: inline-block; margin-top: 8px; padding: 2px 8px; font-size: 13px; background: var(--soft); border-radius: 4px; color: var(--body); }
+  .product .price { margin-top: 14px; font-size: 18px; color: var(--ink); font-weight: 700; }
+  .product .price s { display: block; font-size: 13px; font-weight: 400; color: var(--sub); }
+  .product .price em { font-style: normal; color: #d93025; margin-right: 6px; }
+
+  /* 가설 */
+  .hypo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hypo div { padding: 22px 24px; background: var(--soft); border-radius: 8px; }
+  .hypo span { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+  .hypo p { margin: 0; font-size: 16px; color: var(--ink); }
+  .result { margin-top: 36px; padding-left: 20px; border-left: 3px solid var(--accent); }
+  .result p { color: var(--ink); }
+
+  /* 구조 변화 도식 */
+  .structure { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { border: 1px solid var(--line); border-radius: 8px; padding: 22px; }
+  .panel > .label { font-size: 13px; font-weight: 600; color: var(--sub); margin-bottom: 16px; }
+  .panel.to > .label { color: var(--accent); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .tabs span { font-size: 13px; padding: 6px 12px; color: var(--sub); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs span.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 14px; line-height: 1.6; background: #fff; }
+  .box b { display: block; font-size: 12px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
+  .box.muted { background: var(--soft); }
+  .cond { border: 1px solid var(--accent); border-radius: 6px; padding: 12px 14px; background: var(--accent-soft); margin-bottom: 8px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .cond b { display: block; font-size: 12px; color: var(--accent); margin-bottom: 2px; }
+  .add { border: 1px dashed #aab4c5; border-radius: 6px; padding: 9px; font-size: 13px; color: var(--sub); text-align: center; }
+  .panel .note { margin: 14px 0 0; font-size: 13px; color: var(--sub); line-height: 1.6; }
+
+  /* 직접 제작 이미지 자리 (16:9) */
+  figure.shot { margin: 36px 0 0; }
+  figure.shot .frame {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    border: 1px dashed #b9bec6; border-radius: 8px; background: var(--soft); overflow: hidden;
+  }
+  figure.shot .frame.filled { border: 1px solid var(--line); background: #fff; }
+  figure.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  figure.shot .todo {
+    position: absolute; inset: 0; padding: 40px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  figure.shot .frame.filled .todo { display: none; }
+  .todo .kind { font-size: 12px; font-weight: 600; color: var(--sub); letter-spacing: .04em; }
+  .todo .title { margin-top: 6px; font-size: 20px; font-weight: 600; color: var(--ink); }
+  .todo ul { margin: 14px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: var(--body); max-width: 600px; }
+  .todo code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+  .todo .file { margin-top: 14px; font-size: 13px; color: var(--sub); }
+  figure.shot figcaption { font-size: 13px; color: var(--sub); margin-top: 10px; }
+
+  /* 효과 */
+  .effect { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+  .effect div { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .effect div:first-child { padding-right: 24px; }
+  .effect span { display: block; font-size: 13px; font-weight: 600; color: var(--sub); }
+  .effect p { margin: 4px 0 0; color: var(--ink); font-size: 17px; }
+
+  /* 성과 */
+  .outcome { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .outcome div { padding: 28px 24px 28px 0; border-bottom: 1px solid var(--line); }
+  .outcome b { display: block; font-size: 46px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); font-weight: 700; }
+  .outcome strong { display: block; margin-top: 12px; font-size: 16px; }
+  .outcome span { display: block; font-size: 13px; color: var(--sub); line-height: 1.6; margin-top: 2px; }
+
+  footer { margin-top: 112px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .page { padding: 56px 20px 80px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 23px; }
+    .lead { font-size: 17px; }
+    section { margin-top: 80px; }
+    .stats { gap: 32px; }
+    .stat b, .outcome b { font-size: 34px; }
+    .products, .hypo, .structure, .effect, .outcome, .scale { grid-template-columns: 1fr; }
+    .effect div:first-child { padding-right: 0; }
+    .journey { grid-template-columns: 1fr; }
+    .journey .step { grid-row: auto; }
+    .journey .range, .journey .mine { display: none; }
+    figure.shot .todo { padding: 16px; justify-content: flex-start; overflow: auto; }
+    .todo .title { font-size: 16px; }
+    .todo ul { font-size: 12px; margin-top: 8px; }
+    table { font-size: 14px; }
+    th, td { padding: 12px 10px; }
+  }
+  @media print {
+    figure.shot, .products, .structure, .outcome, table { break-inside: avoid; }
+  }
+
+  /* ===== 아티클 톤 ===== */
+  :root { --ink:#191f28; --body:#333d4b; --sub:#6b7684; --line:#e5e8eb; --soft:#f2f4f6; --accent:#3182f6; --accent-soft:#e8f3ff; }
+  .page { max-width:760px; padding:72px 32px 96px; }
+  p { max-width:none; margin-bottom:16px; }
+  body { font-size:17px; line-height:1.8; }
+  .eyebrow { display:none; }
+  h1 { font-size:36px; line-height:1.4; margin-bottom:16px; }
+  .meta { font-size:15px; color:var(--sub); margin-bottom:40px; }
+  .lead { font-size:17px; max-width:none; }
+  .stats { border-top:0; padding-top:0; margin-top:28px; gap:0; background:var(--soft); border-radius:12px; }
+  .stat { flex:1; padding:20px 24px; }
+  .stat b { font-size:28px; }
+  section { margin-top:72px; }
+  .num { display:none; }
+  h2 { font-size:26px; line-height:1.45; margin-bottom:18px; max-width:none; }
+  h3 { font-size:20px; margin-top:52px; }
+  h3 i { color:var(--ink); margin-right:4px; }
+  h3 i::after { content:"."; }
+  .block { margin-top:28px; }
+  .scale b { font-size:22px; }
+  .journey .step { font-size:14px; padding:14px 6px; }
+  .journey .step.focus { background:var(--accent); border-color:var(--accent); }
+  .thumb b { font-size:15px; } .thumb { padding:14px; }
+  .product .name { font-size:14px; } .product .price { font-size:17px; }
+  .hypo div { padding:18px 20px; } .hypo p { font-size:15px; }
+  .result { border-left-color:var(--line); }
+  .panel { padding:18px; }
+  .cond { border-color:var(--accent); background:var(--accent-soft); } .cond b { color:var(--accent); }
+  .panel.to > .label, .hypo span { color:var(--accent); }
+  figure.shot { margin-top:28px; }
+  figure.shot .frame { border-radius:12px; }
+  figure.shot .todo { padding:24px 32px; }
+  .todo .title { font-size:18px; } .todo ul { font-size:13px; margin-top:10px; } .todo .file { margin-top:10px; }
+  .effect p { font-size:16px; }
+  .outcome { border-top:0; background:var(--soft); border-radius:12px; }
+  .outcome div { border-bottom:0; padding:24px; }
+  .outcome b { font-size:32px; }
+  .outcome strong { font-size:15px; margin-top:8px; line-height:1.5; }
+  footer { display:none; }
+  @media (max-width:720px) { .page { padding:48px 20px 72px; } h1 { font-size:28px; } h2 { font-size:22px; } .stats { flex-direction:column; } }
+
+  /* 표에서 강조하는 판매 조건 */
+  td.pick { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+
+  /* 대표 이미지 */
+  img.hero { display:block; width:100%; height:auto; border-radius:12px; margin:0 0 32px; }
+
+  /* 서비스 규모: 건조한 표 */
+  table.facts { font-size:15px; table-layout:fixed; }
+  table.facts th { font-size:13px; font-weight:500; color:var(--sub); padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+  table.facts td { padding:10px 12px 10px 0; color:var(--body); border-bottom:1px solid var(--line); }
+
+  /* 사용자 여정: 제목, 낮은 높이, 오른쪽으로 흐르는 화살표 */
+  .journey-title { margin-top:48px; margin-bottom:22px; font-size:15px; font-weight:600; color:var(--ink); }
+  .journey { gap:0 26px; }
+  .journey + .caption { margin-top:26px; }
+  .journey .step { padding:8px 4px; line-height:1.35; min-height:52px; }
+  .journey .step:not(:nth-child(5))::after {
+    content:""; position:absolute; right:-17px; top:50%; width:7px; height:7px;
+    border-top:1.5px solid #8b95a1; border-right:1.5px solid #8b95a1; transform:translateY(-50%) rotate(45deg);
+  }
+  .journey .range, .journey .mine { margin-top:8px; padding-top:6px; }
+  @media (max-width:720px) { .journey { gap:8px; } .journey .step { min-height:0; } .journey .step::after { display:none; } }
+
+  /* 사용자 유형별 어려움 */
+  .pain { border-top:1px solid var(--ink); }
+  .pain div { display:grid; grid-template-columns:150px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .pain span { font-size:15px; font-weight:600; color:var(--ink); }
+  .pain p { margin:0; font-size:16px; }
+  @media (max-width:720px) { .pain div { grid-template-columns:1fr; gap:4px; } }
+
+  /* 그룹 라벨과 왼쪽 목차 */
+  html { scroll-behavior:smooth; }
+  section { scroll-margin-top:48px; }
+  .num { display:block; font-size:14px; font-weight:600; color:var(--accent); margin-bottom:8px; }
+  .toc { position:fixed; top:50%; transform:translateY(-50%); left:calc(50% - 380px - 150px); width:110px; display:flex; flex-direction:column; border-left:1px solid var(--line); }
+  .toc a { padding:7px 0 7px 16px; margin-left:-1px; border-left:2px solid transparent; font-size:14px; color:var(--sub); text-decoration:none; }
+  .toc a:hover { color:var(--ink); }
+  .toc a.on { color:var(--ink); font-weight:600; border-left-color:var(--ink); }
+  @media (max-width:1100px) { .toc { display:none; } }
+  @media print { .toc { display:none; } }
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="목차">
+  <a href="#bg" data-target="bg">배경</a>
+  <a href="#problem" data-target="problem">문제</a>
+  <a href="#hypothesis" data-target="hypothesis">가설</a>
+  <a href="#solution" data-target="solution">해결</a>
+  <a href="#result" data-target="result">결과</a>
+</nav>
+<main class="page">
+
+  <!-- 01. 프로젝트 소개 -->
+  <header>
+    <div class="eyebrow">라이브클래스 · 프로덕트 디자인</div>
+    <h1>상위 고객사의 판매 노하우를,<br>모든 크리에이터의 기능으로</h1>
+    <div class="meta">이새봄 · Product Designer · 라이브클래스</div>
+    <img class="hero" src="images/main.png" alt="라이브클래스 판매 설정 화면 위에 프로젝트 제목이 놓인 대표 이미지">
+    <p class="lead">상위 고객사의 판매 전략에서 제품의 성장 기회를 발견하고, 하나의 상품에 다양한 가격과 판매 조건을 구성할 수 있도록 판매 설정을 재설계했습니다.</p>
+  </header>
+
+  <!-- 02. 서비스 이해 -->
+  <section id="bg" data-group="bg">
+    <div class="num">배경</div>
+    <h2>크리에이터의 콘텐츠 수익화 전 과정을 지원하는 라이브클래스</h2>
+    <p>라이브클래스는 크리에이터가 자신의 판매 사이트를 만들고, 지식 콘텐츠를 판매하며, 수강생을 관리할 수 있는 B2B SaaS입니다.</p>
+
+    <table class="facts block">
+      <thead><tr><th>월간 활성 사용자</th><th>누적 크리에이터</th><th>누적 클래스</th></tr></thead>
+      <tbody><tr><td>80만 명</td><td>2.7만 명</td><td>30만 개</td></tr></tbody>
+    </table>
+
+    <div class="journey-title">크리에이터의 사용자 여정</div>
+    <div class="journey">
+      <div class="step outside">강의 기획</div>
+      <div class="step">판매 사이트 개설</div>
+      <div class="step focus">상품 판매 설계</div>
+      <div class="step">마케팅</div>
+      <div class="step">강의 운영 및<br>수강생 관리</div>
+      <div class="mine">크리에이터</div>
+      <div class="range">라이브클래스 제공 영역</div>
+    </div>
+    <div class="caption">이번 프로젝트의 목표는 '상품 판매 설계' 단계의 가치를 키우는 것이었습니다.</div>
+  </section>
+
+  <!-- 03. 비즈니스 배경 -->
+  <section data-group="bg">
+    <h2>높은 매출을 내는 크리에이터를 더 많이 만들 수 없을까?</h2>
+    <p>라이브클래스 전체 매출의 약 70%는 일부 상위 고객사에서 나왔습니다. 그런데 고객사의 매출이 커질수록 이용 수수료를 내는 것보다 자체 사이트를 만드는 편이 저렴해질 수 있어, 이들이 이탈할 위험이 늘 있었습니다.</p>
+    <p>상위 고객사를 붙잡기 위해 전용 기능을 만들 수도 있었지만, 제품팀은 다른 기회에 주목했습니다. <strong>상위 고객사의 다양한 판매 전략을 누구나 쓸 수 있는 기능으로 제공하는 것</strong>입니다. 이를 통해 다른 크리에이터의 매출을 키우고, 소수에 편중된 매출 구조를 완화하고자 했습니다.</p>
+  </section>
+
+  <!-- 04. 상위 고객사의 매출 전략 분석 -->
+  <section data-group="bg">
+    <h2>상위 고객사는 같은 콘텐츠를 다양한 판매 전략으로 팔고 있었습니다.</h2>
+    <p>같은 강의를 여러 상품으로 복제한 뒤, 판매 기간·수강 기간·수량에 따라 가격을 다르게 매겨 구매자의 다양한 수요에 대응했습니다.</p>
+
+    <div class="block">
+      <table>
+        <thead><tr><th>판매 전략</th><th>상품 A</th><th>상품 B</th></tr></thead>
+        <tbody>
+          <tr><td class="key">판매 기간 차등</td><td class="pick">얼리버드 8만 원</td><td>일반 판매 10만 원</td></tr>
+          <tr><td class="key">수강 기간 차등</td><td>30일 10만 원</td><td class="pick">무제한 20만 원</td></tr>
+          <tr><td class="key">판매 수량 차등</td><td class="pick">선착순 30명 9만 원</td><td>일반 판매 10만 원</td></tr>
+        </tbody>
+      </table>
+      <div class="caption">판매 전략을 설명하기 위한 예시입니다.</div>
+      <p class="block">여러 선택지를 나란히 두면 구매자는 조건을 서로 비교하게 되고, 한 가지 조건이 더 매력적으로 느껴져 구매로 이어집니다.</p>
+    </div>
+  </section>
+
+  <!-- 05. 제품의 구조적 한계 -->
+  <section id="problem" data-group="problem">
+    <div class="num">문제</div>
+    <h2>판매 전략은 다양했지만, 제품은 하나의 판매 방식만 지원했습니다.</h2>
+    <p>하나의 상품에는 하나의 가격과 판매 속성만 설정할 수 있었습니다. 판매 전략을 하나 더할 때마다 같은 상품을 다시 만들어야 했습니다.</p>
+
+    <figure class="shot">
+      <div class="frame filled"><img src="images/problem.png" alt="같은 강의가 슈퍼 얼리버드, 얼리버드, 정가 상품 세 개로 따로 만들어진 상품 목록"></div>
+      <figcaption>같은 강의가 판매 방식마다 별도 상품으로 만들어진 상품 목록 (강의명과 가격은 예시)</figcaption>
+    </figure>
+
+    <h3>같은 강의가 여러 상품으로 나뉘면서 생긴 불편</h3>
+    <div class="pain">
+      <div><span>크리에이터(판매자)</span><p>같은 콘텐츠를 중복으로 관리해야 하고, 페이지마다 마케팅 비용도 따로 내야 하고, 성과가 흩어져요.</p></div>
+      <div><span>구매자</span><p>여러 페이지를 오가며 상품을 봐야 해서 피로하고, 조건을 한 번에 볼 수 없어서 불편해요.</p></div>
+    </div>
+  </section>
+
+  <!-- 06. 가설 및 PoC -->
+  <section id="hypothesis" data-group="hypothesis">
+    <div class="num">가설</div>
+    <h2>다양한 판매 조건을 한 페이지에 제공하면 매출을 높일 수 있을까?</h2>
+
+    <div class="hypo">
+      <div><span>크리에이터</span><p>판매 페이지를 하나로 통합하면, 성과 관리와 운영이 효율적일 것이다.</p></div>
+      <div><span>구매자</span><p>다양한 가격 조건을 한 페이지에서 보여주면, 선택지가 넓어져 구매 전환이 늘어날 것이다.</p></div>
+    </div>
+
+    <p class="block">먼저 이 구조가 가치 있는지부터 확인했습니다. 관리자 기능 없이, 일부 고객사가 따로 운영하던 상품들을 하나의 판매 페이지로 묶어 일정 기간 판매했습니다.</p>
+
+    <!-- 이미지 1: images/poc.png -->
+    <figure class="shot">
+      <div class="frame">
+        <img src="images/poc.png" alt="PoC로 구성한 통합 판매 페이지" onload="this.parentNode.classList.add('filled')" onerror="this.remove()">
+        <div class="todo">
+          <div class="kind">이미지 자리 1 · 16:9</div>
+          <div class="title">PoC 판매 페이지</div>
+          <ul>
+            <li>여러 판매 조건을 한 페이지에 모아 놓은 PoC 당시의 구매자 화면</li>
+            <li>구매자가 가격과 조건을 고르는 영역이 가장 잘 보이게 크롭</li>
+            <li>가능하면 통합 전(상품이 여러 개로 나뉜 상태)을 작게 곁들이기</li>
+          </ul>
+          <div class="file">파일: <code>images/poc.png</code></div>
+        </div>
+      </div>
+      <figcaption>PoC에서는 기존 개별 상품들을 하나의 판매 페이지에 결합했습니다.</figcaption>
+    </figure>
+
+    <div class="result">
+      <p><strong>PoC 적용 상품의 매출은 비교 상품 대비 1.2배 높았습니다.</strong> 구매자에게 매력적인 선택지라는 것을 확인하고, 모든 크리에이터가 직접 쓸 수 있는 정식 기능으로 확장했습니다.</p>
+    </div>
+  </section>
+
+  <!-- 07. UX 설계 -->
+  <section id="solution" data-group="solution">
+    <div class="num">해결</div>
+    <h2>가격과 속성을 조합해 판매 전략을 만드는 구조로</h2>
+
+    <h3 style="margin-top:8px"><i>1</i>흩어져 있던 가격과 속성을 한곳에</h3>
+    <p>기존에는 모집 기간, 정원, 수강 기간 같은 콘텐츠 속성을 가격과 관련 없는 탭에서 따로 관리했습니다. 이 속성들을 가격을 정하는 '판매 설정' 안으로 옮겨, <strong>가격과 속성의 조합이 곧 판매 전략이 되는 구조</strong>로 바꿨습니다.</p>
+
+    <!-- 이미지 2: images/admin-asis.png -->
+    <figure class="shot">
+      <div class="frame">
+        <img src="images/admin-asis.png" alt="개편 전 관리자 화면" onload="this.parentNode.classList.add('filled')" onerror="this.remove()">
+        <div class="todo">
+          <div class="kind">이미지 자리 2 · 16:9</div>
+          <div class="title">관리자 화면 As-Is</div>
+          <ul>
+            <li>강의 설정 탭(모집 기간·정원·수강 기간)과 결제 설정 탭(가격·할인)을 좌우로 나란히</li>
+            <li>두 탭이 떨어져 있다는 게 보이도록 탭 이름에 표시</li>
+          </ul>
+          <div class="file">파일: <code>images/admin-asis.png</code></div>
+        </div>
+      </div>
+      <figcaption>As-Is. 속성은 강의 설정 탭에서, 가격은 결제 설정 탭에서 따로 설정했습니다.</figcaption>
+    </figure>
+
+    <!-- 이미지 3: images/admin-tobe.png -->
+    <figure class="shot">
+      <div class="frame">
+        <img src="images/admin-tobe.png" alt="개편 후 판매 설정 화면" onload="this.parentNode.classList.add('filled')" onerror="this.remove()">
+        <div class="todo">
+          <div class="kind">이미지 자리 3 · 16:9</div>
+          <div class="title">관리자 화면 To-Be</div>
+          <ul>
+            <li>판매 설정 탭 전체 화면. 판매 조건 카드 하나가 온전히 보이게</li>
+            <li>카드 안에서 가격 영역과 속성 영역을 구분해 표시</li>
+          </ul>
+          <div class="file">파일: <code>images/admin-tobe.png</code></div>
+        </div>
+      </div>
+      <figcaption>To-Be. 가격과 판매 속성을 하나의 판매 조건 카드로 통합했습니다.</figcaption>
+    </figure>
+
+    <h3><i>2</i>익숙한 설정 방식은 그대로, 전략은 필요한 만큼</h3>
+    <p>가격을 설정하는 방식은 기존과 같습니다. 그 아래에서 필요한 속성만 On/Off로 켤 수 있게 해, <strong>기존 경험을 크게 벗어나지 않으면서 판매 전략을 확장</strong>할 수 있도록 했습니다.</p>
+    <p>출시 전 주요 고객사와 진행한 UT에서 기능이 어렵다는 의견은 없었고, "원래 있던 기능 같다"는 평가를 받았습니다.</p>
+
+    <!-- 이미지 4: images/toggle.png -->
+    <figure class="shot">
+      <div class="frame">
+        <img src="images/toggle.png" alt="판매 조건 카드에서 판매 기간 토글을 켜고 끄는 모습" onload="this.parentNode.classList.add('filled')" onerror="this.remove()">
+        <div class="todo">
+          <div class="kind">이미지 자리 4 · 16:9</div>
+          <div class="title">속성 On/Off</div>
+          <ul>
+            <li>같은 판매 조건 카드를 좌우로 비교: 속성이 모두 꺼진 상태 / 일부를 켠 상태</li>
+            <li>꺼진 상태가 기존 가격 설정 화면과 거의 같다는 점이 드러나게</li>
+            <li>켰을 때 펼쳐지는 입력 영역(예: 모집 기간)을 강조</li>
+          </ul>
+          <div class="file">파일: <code>images/toggle.png</code></div>
+        </div>
+      </div>
+      <figcaption>가격 설정은 이전과 같은 경험 그대로, 새 기능은 필요할 때 레고 블록처럼 조립합니다.</figcaption>
+    </figure>
+
+    <h3><i>3</i>하나의 콘텐츠에 여러 개의 판매 조건</h3>
+    <p>새로운 판매 전략이 필요하면 상품을 복제하는 대신 판매 조건을 추가합니다. 하나의 콘텐츠 안에 가격과 속성이 조합된 판매 조건이 여러 개 만들어집니다.</p>
+
+    <!-- 이미지 5: images/conditions.png -->
+    <figure class="shot">
+      <div class="frame">
+        <img src="images/conditions.png" alt="여러 개의 판매 조건 카드" onload="this.parentNode.classList.add('filled')" onerror="this.remove()">
+        <div class="todo">
+          <div class="kind">이미지 자리 5 · 16:9</div>
+          <div class="title">판매 조건 추가 (관리자)</div>
+          <ul>
+            <li>판매 조건 카드가 2~3개 쌓여 있고, 아래에 '판매 조건 추가' 버튼이 보이는 화면</li>
+            <li>카드마다 다른 전략이 읽히게: 얼리버드 / 한정 수량 / 30일 수강 (05의 상품 목록 예시와 같은 구성)</li>
+          </ul>
+          <div class="file">파일: <code>images/conditions.png</code></div>
+        </div>
+      </div>
+      <figcaption>상품을 복제할 필요 없이, 버튼 한 번으로 판매 방식을 하나 더 추가합니다.</figcaption>
+    </figure>
+
+    <!-- 이미지 6: images/buyer.png -->
+    <figure class="shot">
+      <div class="frame">
+        <img src="images/buyer.png" alt="구매자 화면의 가격 패널. 세 가지 판매 조건이 나란히 보이고 마감 타이머가 흘러간다" onload="this.parentNode.classList.add('filled')" onerror="this.remove()">
+        <div class="todo">
+          <div class="kind">이미지 자리 6 · 16:9</div>
+          <div class="title">구매자 화면</div>
+          <ul>
+            <li>위 관리자 설정이 반영된 판매 페이지. 구매자가 판매 조건을 고르는 영역 중심</li>
+            <li>이미지 5와 같은 조건 이름·가격을 써서 설정과 결과가 이어져 보이게</li>
+          </ul>
+          <div class="file">파일: <code>images/buyer.png</code></div>
+        </div>
+      </div>
+      <figcaption>구매자는 한 페이지에서 조건을 비교하고 고릅니다. 판매 조건에 설정한 기간과 수량은 마감 타이머, 잔여 수량 같은 요소로 표시해 구매 결정을 돕습니다.</figcaption>
+    </figure>
+
+    <h3>사용자의 문제를 이렇게 해결했습니다</h3>
+    <div class="pain">
+      <div><span>크리에이터(판매자)</span><p>콘텐츠를 한 번만 관리하면 되고, 마케팅도 한 페이지에 집중할 수 있고, 성과가 한곳에 모여요.</p></div>
+      <div><span>구매자</span><p>페이지를 오갈 필요 없이, 한 화면에서 조건을 비교하고 고를 수 있어요.</p></div>
+    </div>
+  </section>
+
+  <!-- 08. 출시 성과 -->
+  <section id="result" data-group="result">
+    <div class="num">결과</div>
+    <h2>출시 2주 만에 신규 기능 채택률 25.6%를 기록했습니다.</h2>
+    <div class="outcome">
+      <div><b>25.6%</b><strong>신규 기능 채택률</strong><span>출시 후 2주</span></div>
+      <div><b>3.7배</b><strong>신규 기능 미적용 상품 대비 평균 누적 매출</strong><span>신규 기능 적용 상품 기준</span></div>
+      <div><b>1.5배</b><strong>VIP 고객사 객단가 상승</strong><span>세일즈 매니저를 통한 고객사 피드백</span></div>
+    </div>
+  </section>
+
+  <!-- 09. 회고 -->
+  <section data-group="result">
+    <h2>사용자의 우회 행동에서 구조적 문제를 찾았습니다</h2>
+    <p>상위 고객사가 제품의 제약을 우회하며 실행하던 판매 전략에서 새로운 기회를 발견했습니다. 그 뒤에 있던 구조적인 문제를 기능으로 풀어내, 크리에이터와 구매자의 불편을 해소하는 데서 나아가 '상품 판매 설계' 단계의 가치를 키웠습니다.</p>
+  </section>
+
+  <footer>이새봄 · Product Designer</footer>
+
+</main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=[].slice.call(document.querySelectorAll('section[data-group]'));
+  function update(){
+    var line=window.innerHeight*0.35, cur=null;
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=line) cur=s.dataset.group; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2) cur=secs[secs.length-1].dataset.group;
+    links.forEach(function(a){ a.classList.toggle('on', a.dataset.target===cur); });
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+</body>
+</html>
